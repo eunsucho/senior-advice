@@ -166,6 +166,15 @@ describe('finishActs', () => {
     expect(out.flat()).toEqual(expect.arrayContaining(['toy', 'oss_contrib', 'intern_co', 'sanhak_co']));
     expect([...out[0], ...out[1]]).not.toContain('sanhak_co');
   });
+  it('설명이 도착하기 전과 뒤에 졸업 요건의 학기가 같다', () => {
+    const at = (details: AiStageViews['details']) =>
+      finishActs(buildAiSeniorPlan(result('J'), [], { ...v, details }), { app: 'S' }, { entryYear: 24, taken: [], doneActs: [] })
+        .semesters.flatMap((s) => s.items.filter((i) => ['intern_co', 'sanhak_co'].includes(i.id)).map((i) => i.key));
+    const want = ['3-2:intern_co', '4-1:sanhak_co'];
+    expect(at({})).toEqual(want);
+    expect(at({ '3-2': v.details['3-2'] })).toEqual(want);
+    expect(at(v.details)).toEqual(want);
+  });
   it('끝낸 졸업 요건은 넣지 않는다', () => {
     const out = acts(['req_intern', 'req_sanhak']).flat();
     expect(out).not.toContain('intern_co');

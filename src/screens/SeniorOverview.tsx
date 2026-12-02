@@ -21,7 +21,7 @@ export function morph(go: () => void) {
 /** 내 축 하나: 양 끝 사이에서 내가 어디쯤인지 */
 function Axis({ left, right, sum, plus }: { left: string; right: string; sum: number; plus: boolean }) {
   return (
-    <div className="so-axis" role="img" aria-label={`${left}와 ${right} 사이, ${plus ? left : right} 쪽`}>
+    <div className="so-axis" role="img" aria-label={`${left}, ${right} 사이, ${plus ? left : right} 쪽`}>
       <span className={plus ? 'on' : ''}>{left}</span>
       <div>
         <i style={{ left: `${50 - (axisAt(sum, plus) / 10) * 46}%` }} />

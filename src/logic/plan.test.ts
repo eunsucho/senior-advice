@@ -143,6 +143,6 @@ describe('학기 배치 규칙', () => {
     const taken = COURSE_BY_ID[pre.id].pre!;
     const again = courses(planOf(prof, taken)).find(({ i }) => i.id === pre.id);
     if (again) expect(again.i.prereqNotice).toBeUndefined();
-    expect(prereqNoticeText(['A', 'B'])).toContain('선이수과목으로 A, B을(를)');
+    expect(prereqNoticeText(['자료구조개론', '디지털논리회로'])).toContain('자료구조개론, 디지털논리회로를 안내');
   });
 });

@@ -129,19 +129,21 @@ export function finishActs(plan: SeniorPlan, r: Pick<Result, 'app'>, opts: { ent
     }),
   }));
   const doneCats = finishedReqs(opts.taken, opts.doneActs).map((id) => ACTIVITY_BY_ID[id].cat);
-  const add = (cat: ActCat, id: string, fits: SemesterPlan[]) => {
-    if (doneCats.includes(cat) || semesters.some((s) => s.items.some((i) => ACTIVITY_BY_ID[i.id]?.cat === cat))) return;
-    const acts = (s: SemesterPlan) => s.items.filter((i) => i.kind === 'activity').length;
-    const s = [...fits].sort((a, b) => acts(a) - acts(b))[0];
-    if (!s) return;
+  // 설명이 학기마다 따로 도착해도 자리가 옮겨 다니지 않게, 넣을 학기는 학기 순서로만 정한다
+  const add = (cat: ActCat, id: string, s: SemesterPlan | undefined) => {
+    const same = (i: PlanItem) => ACTIVITY_BY_ID[i.id]?.cat === cat;
+    if (!s || doneCats.includes(cat) || semesters.some((x) => x.items.some((i) => same(i) && i.liked))) return;
+    for (const x of semesters) x.items = x.items.filter((i) => !same(i));
+    const acts = (x: SemesterPlan) => x.items.filter((i) => i.kind === 'activity').length;
     const a = ACTIVITY_BY_ID[id];
     const item: PlanItem = { kind: 'activity', id, name: a.name, why: a.why, key: `${s.term}:${id}`, tag: '비교과', shared: false };
     const free = s.items.map((i) => i.kind === 'activity' && !i.liked && !ACTIVITY_BY_ID[i.id]?.tags.includes('졸업 요건')).lastIndexOf(true);
     if (acts(s) >= 2 && free >= 0) s.items[free] = item;
     else s.items.push(item);
   };
-  add('industry', r.app === 'M' ? 'sanhak_free' : 'sanhak_co', semesters.filter((s) => s.term.startsWith('4')));
-  if (getGraduationRequirement(opts.entryYear)?.internshipRequired) add('intern', plan.main === 'industry' ? 'intern_co' : 'intern_lab', semesters.length > 1 ? semesters.slice(0, -1) : semesters);
+  const early = semesters.length > 1 ? semesters.slice(0, -1) : semesters;
+  add('industry', r.app === 'M' ? 'sanhak_free' : 'sanhak_co', semesters.find((s) => s.term.startsWith('4')));
+  if (getGraduationRequirement(opts.entryYear)?.internshipRequired) add('intern', plan.main === 'industry' ? 'intern_co' : 'intern_lab', early.filter((s) => !s.term.startsWith('4')).pop() ?? early[0]);
   return { ...plan, semesters };
 }
 
