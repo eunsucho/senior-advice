@@ -334,6 +334,8 @@ html[data-nav='down']::view-transition-new(root) { animation-name: nv-stay; }
 .so-card { border-radius: 20px; background: var(--surface); padding: 16px 18px 18px; }
 .so-term { font-size: 13px; line-height: 18px; font-weight: 700; color: var(--key-text); }
 .so-card h2 { margin-top: 2px; font-size: 17px; line-height: 1.4; word-break: keep-all; }
+.so-card ul:empty { display: none; }
+.so-card ul:empty + dl { padding-top: 0; border-top: 0; }
 .so-card ul { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 14px; }
 .so-card li b { font-size: 15px; }
 .so-card li p { margin-top: 2px; font-size: 14px; line-height: 1.5; color: var(--why); word-break: keep-all; }

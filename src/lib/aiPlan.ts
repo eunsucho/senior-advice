@@ -94,7 +94,7 @@ function refreshPlan(first: boolean) {
     const more = [...(sem.otherOnly ?? [])];
     for (const i of sem.items) {
       if (i.kind !== 'course') continue;
-      if (!chosen.has(i.id)) i.fills = COURSE_BY_ID[i.id]?.cat;
+      if (!chosen.has(i.id) && COURSE_BY_ID[i.id]?.cat !== '교양') i.fills = COURSE_BY_ID[i.id]?.cat;
       // 요건을 채우는 과목은 '대신' 들을 과목을 권하지 않는다
       if (i.alt && (i.fills || planned.has(i.alt.id))) {
         more.push(i.alt);
