@@ -5,7 +5,7 @@
 import { finishedReqs } from '../data/catalog';
 import { SCENES } from '../data/survey';
 import { TYPES, type Persona } from '../data/profiles';
-import { buildAiSeniorPlan, finishPath, mergeAiPlan, type AiStageViews, type ExplainView, type PlanView, type SelectView } from '../logic/aiPlan';
+import { buildAiSeniorPlan, finishActs, finishPath, mergeAiPlan, type AiStageViews, type ExplainView, type PlanView, type SelectView } from '../logic/aiPlan';
 import { applyLikes, type Profile } from '../logic/plan';
 import { isComplete } from '../logic/scoring';
 import { getState, setState, type AiRunState, type AppState } from '../state/store';
@@ -91,7 +91,7 @@ function refreshPlan(first: boolean) {
       if (!skip.has(i.id)) return [{ ...i, alt }];
       return alt ? [{ ...alt, key: `${sem.term}:${alt.id}`, tag: i.tag, shared: false }] : [];
     });
-  const next = applyLikes(built, s.likedActs);
+  const next = finishActs(applyLikes(built, s.likedActs), s.result, { ...opts, doneActs: s.doneActs });
   if (first || !s.plan || s.plan.source !== 'ai') setState({ plan: next, changes: [] });
   else setState({ plan: mergeAiPlan(s.plan, next, new Set(s.changes.map((c) => c.term))) });
 }

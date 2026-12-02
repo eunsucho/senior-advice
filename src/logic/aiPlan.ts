@@ -1,7 +1,8 @@
 // AI 추천(Edge 단계 결과) -> 웹 SeniorPlan 변환. 순수 함수.
 // Edge 는 웹 slug 로 된 view 만 돌려준다. 여기서 두 선배의 경로를 하나의 학기 카드(공통/선배별/상대 선배 대안)로 합치고,
 // AI 출력에 없는 값(제목·개설 안내·선수과목 안내)은 코드로 계산한다.
-import { ACTIVITY_BY_ID, COURSE_BY_ID, gradReqFor } from '../data/catalog';
+import { ACTIVITY_BY_ID, COURSE_BY_ID, finishedReqs, gradReqFor, type ActCat } from '../data/catalog';
+import { getGraduationRequirement } from '../data/graduation';
 import type { Persona } from '../data/profiles';
 import { prereqNoticeText, semesterTitle, termLabel, type CourseRec, type PlanItem, type PreStatus, type Ref, type SemesterPlan, type SeniorPlan } from './plan';
 import type { Result } from './scoring';
@@ -113,6 +114,35 @@ export function finishPath(path: PlanView, opts: { entryYear: number; taken: str
         break;
       }
   return { ...path, semesters: path.semesters.map((s, i) => ({ ...s, courses: slots[i] })) };
+}
+
+/** 학기마다 되풀이된 활동은 처음 것만 남기고, 아직 안 한 졸업 요건(인턴십·산학협력)이 없으면 넣는다. 하트를 누른 활동은 건드리지 않는다 */
+export function finishActs(plan: SeniorPlan, r: Pick<Result, 'app'>, opts: { entryYear: number; taken: string[]; doneActs: string[] }): SeniorPlan {
+  const seen = new Set<string>();
+  const semesters = plan.semesters.map((s) => ({
+    ...s,
+    items: s.items.filter((i) => {
+      if (i.kind !== 'activity') return true;
+      if (seen.has(i.id)) return false;
+      seen.add(i.id);
+      return true;
+    }),
+  }));
+  const doneCats = finishedReqs(opts.taken, opts.doneActs).map((id) => ACTIVITY_BY_ID[id].cat);
+  const add = (cat: ActCat, id: string, fits: SemesterPlan[]) => {
+    if (doneCats.includes(cat) || semesters.some((s) => s.items.some((i) => ACTIVITY_BY_ID[i.id]?.cat === cat))) return;
+    const acts = (s: SemesterPlan) => s.items.filter((i) => i.kind === 'activity').length;
+    const s = [...fits].sort((a, b) => acts(a) - acts(b))[0];
+    if (!s) return;
+    const a = ACTIVITY_BY_ID[id];
+    const item: PlanItem = { kind: 'activity', id, name: a.name, why: a.why, key: `${s.term}:${id}`, tag: '비교과', shared: false };
+    const free = s.items.map((i) => i.kind === 'activity' && !i.liked && !ACTIVITY_BY_ID[i.id]?.tags.includes('졸업 요건')).lastIndexOf(true);
+    if (acts(s) >= 2 && free >= 0) s.items[free] = item;
+    else s.items.push(item);
+  };
+  add('industry', r.app === 'M' ? 'sanhak_free' : 'sanhak_co', semesters.filter((s) => s.term.startsWith('4')));
+  if (getGraduationRequirement(opts.entryYear)?.internshipRequired) add('intern', plan.main === 'industry' ? 'intern_co' : 'intern_lab', semesters.length > 1 ? semesters.slice(0, -1) : semesters);
+  return { ...plan, semesters };
 }
 
 export function buildAiSeniorPlan(r: Result, taken: string[], views: AiStageViews): SeniorPlan {
