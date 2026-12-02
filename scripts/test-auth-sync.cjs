@@ -55,7 +55,7 @@ function harness() {
     fn((spec) => {
       if (spec === '@supabase/supabase-js') return { createClient: () => client };
       if (spec === 'react') return { useSyncExternalStore() {} };
-      if (spec === '../logic/aiPlan') return { buildAiSeniorPlan: () => ({ source:'ai', semesters:[] }), finishPath: (p) => p, finishActs: (p) => p, mergeAiPlan: (_old,next) => next };
+      if (spec === '../logic/aiPlan') return { buildAiSeniorPlan: () => ({ source:'ai', semesters:[] }), finishPath: (p) => p, extendPath: () => ({ semesters:[] }), fillPath: (p) => p, finishActs: (p) => p, mergeAiPlan: (_old,next) => next };
       return load(path.resolve(path.dirname(file), spec));
     }, mod, mod.exports);
     return mod.exports;

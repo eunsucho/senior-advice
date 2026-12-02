@@ -307,17 +307,23 @@ html[data-nav='down']::view-transition-new(root) { animation-name: nv-stay; }
 .pm::-webkit-scrollbar { display: none; }
 .pm-now { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 14px; background: var(--key-4); transition: transform .35s cubic-bezier(.3, .7, .2, 1); }
 .pm svg { position: absolute; inset: 0; }
-.pm svg path { fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linejoin: round; }
+.pm svg path { fill: none; stroke: var(--key-2); stroke-width: 1.5; stroke-linejoin: round; }
 .pm-term { position: absolute; top: 0; z-index: 2; display: flex; justify-content: center; padding-top: 8px; font-size: 13px; line-height: 18px; color: var(--sub); }
 .pm-term.on { font-weight: 800; color: var(--key-text); }
 .pm-box { position: absolute; display: flex; align-items: center; justify-content: center; padding: 0 5px; border-radius: 9px; font-size: 12px; line-height: 1.2; font-weight: 700; text-align: center; }
 .pm-box em { font-style: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; word-break: keep-all; }
 .pm-box.l { font-size: 10.8px; }
-.pm-box.core { background: var(--key); color: #fff; }
-.pm-box.adv { background: var(--key-2); }
-.pm-box.lab { background: var(--key-3); }
-.pm-box.act { background: #fff; box-shadow: inset 0 0 0 1.5px var(--key-2); font-weight: 500; }
-.so-senior { display: flex; align-items: flex-end; gap: 16px; height: 122px; padding: 0 26px 0 var(--pad); overflow: hidden; border-bottom: 1px solid var(--line); }
+.pm-box.course { background: var(--surface); }
+.pm-box.course.on { background: #fff; color: var(--key-text); }
+.pm-box.activity { font-weight: 500; color: var(--why); }
+.so-req { padding: 14px var(--pad) 16px; border-top: 1px solid var(--line); }
+.so-req h1 { font-size: 17px; line-height: 1.4; font-weight: 700; word-break: keep-all; }
+.so-req dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px 12px; margin: 10px 0 0; }
+.so-req dt { font-size: 12.5px; line-height: 17px; color: var(--sub); }
+.so-req dd { margin: 1px 0 0; font-size: 15px; line-height: 21px; font-weight: 700; }
+.so-req dd.less { color: var(--key-text); }
+.so-req p { margin-top: 10px; font-size: 12.5px; line-height: 1.5; color: var(--sub); word-break: keep-all; }
+.so-senior { display: flex; align-items: flex-end; gap: 16px; height: 122px; padding: 0 26px 0 var(--pad); overflow: hidden; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .so-senior h1 { font-size: 17px; line-height: 1.4; font-weight: 700; word-break: keep-all; }
 .so-me { flex: 1; min-width: 0; align-self: center; }
 .so-axis { display: grid; grid-template-columns: 52px 1fr 52px; align-items: center; gap: 8px; margin-top: 9px; font-size: 12.5px; line-height: 16px; color: var(--sub); }
@@ -338,7 +344,6 @@ html[data-nav='down']::view-transition-new(root) { animation-name: nv-stay; }
 .so-term { display: flex; gap: 7px; font-size: 13px; line-height: 18px; font-weight: 700; color: var(--key-text); }
 .so-term span { font-weight: 500; color: var(--sub); }
 .so-card h2 { margin-top: 2px; font-size: 17px; line-height: 1.4; word-break: keep-all; }
-.so-sum { margin-top: 6px; font-size: 14px; line-height: 1.55; color: var(--why); word-break: keep-all; }
 .so-card ul { list-style: none; margin: 8px 0 0; padding: 0; }
 .so-card li { padding: 11px 0 12px; border-top: 1px solid #e3e6ee; }
 .so-card li b { font-size: 15px; }
@@ -347,7 +352,7 @@ html[data-nav='down']::view-transition-new(root) { animation-name: nv-stay; }
 /* 다른 선배라면: 같은 학기에 무엇을 다르게 고르는지 */
 .so-other { display: flex; align-items: flex-start; gap: 10px; margin: 4px -6px 12px; padding: 13px 14px; border-radius: 16px; background: #fff; }
 .so-other > img { flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--key-4); }
-.so-other h3 { font-size: 14.5px; line-height: 20px; font-weight: 700; color: var(--key-text); }
+.so-other h3 { font-size: 14.5px; line-height: 20px; font-weight: 700; }
 .so-other p { margin-top: 5px; font-size: 14px; line-height: 1.5; word-break: keep-all; }
 .so-other small { display: block; font-size: 13px; color: var(--why); }
 .so-card > .so-note { padding: 10px 0 12px; border-top: 1px solid #e3e6ee; line-height: 1.5; }

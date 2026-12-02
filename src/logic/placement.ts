@@ -44,7 +44,7 @@ export function placementOf(plan: SeniorPlan, si: number, it: PlanItem, taken: s
   const link = { before: prev?.i.name ?? (got ? COURSE_BY_ID[got]?.name : undefined), after: next?.i.name };
   if (it.whyNow) return { ...link, text: it.whyNow };
 
-  const parts: string[] = it.liked ? ['하트를 누른 과목이라 먼저 넣었어요.'] : [];
+  const parts: string[] = it.liked ? ['하트를 누른 과목이라 먼저 넣었어요.'] : it.fills ? [`졸업에 필요한 ${it.fills} 과목 수를 채우려고 넣었어요.`] : [];
   if (prev) parts.push(`${termLabel(prev.s.term)}에 듣는 ${prev.i.name} 다음이라 여기에 두었어요.`);
   else if (got) parts.push(`${josa(COURSE_BY_ID[got].name, '을', '를')} 이미 들어서 바로 이어 들을 수 있어요.`);
   if (next) parts.push(`${termLabel(next.s.term)} ${next.i.name}의 바탕이 돼서 그 전에 끝내요.`);

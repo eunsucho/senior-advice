@@ -2,11 +2,11 @@
 //  - Supabase 가 설정된 라이브 모드에서만 쓴다. 데모 모드(LIVE=false)는 기존 규칙 엔진(SeniorLoading)을 그대로 쓴다.
 //  - 실패해도 규칙 엔진 결과로 조용히 바꾸지 않는다. 오류를 상태(ai.error)에 남기고 사용자가 다시 시도한다.
 //  - 단계 결과는 서버 DB 에도 있으므로 재시도하면 끝난 단계는 다시 계산하지 않는다.
-import { finishedReqs } from '../data/catalog';
+import { COURSE_BY_ID, finishedReqs } from '../data/catalog';
 import { SCENES } from '../data/survey';
 import { TYPES, type Persona } from '../data/profiles';
-import { buildAiSeniorPlan, finishActs, finishPath, mergeAiPlan, type AiStageViews, type ExplainView, type PlanView, type SelectView } from '../logic/aiPlan';
-import { applyLikes, type Profile } from '../logic/plan';
+import { buildAiSeniorPlan, extendPath, fillPath, finishActs, finishPath, mergeAiPlan, type AiStageViews, type ExplainView, type PlanView, type SelectView } from '../logic/aiPlan';
+import { applyLikes, planTerms, type Profile } from '../logic/plan';
 import { isComplete } from '../logic/scoring';
 import { getState, setState, type AiRunState, type AppState } from '../state/store';
 import { callFunction, flushUserState, requireAccessToken, LIVE } from './supabase';
@@ -80,8 +80,29 @@ function refreshPlan(first: boolean) {
   if (!v || !s.result) return;
   const react = (to: string) => Object.keys(s.courseReact).filter((id) => s.courseReact[id] === to);
   const opts = { entryYear: (s.profile ?? DEFAULT_PROFILE).entryYear, taken: s.taken, liked: react('like'), passed: react('pass') };
-  const paths = { industry: finishPath(v.paths.industry, opts), grad: finishPath(v.paths.grad, opts) };
+  const main = s.result.car === 'J' ? 'industry' : 'grad';
+  const other = main === 'industry' ? 'grad' : 'industry';
+  const terms = planTerms(s.profile ?? DEFAULT_PROFILE, 8);
+  const ready = (p: Persona) => finishPath(extendPath(v.paths[p], terms), opts);
+  const base = ready(main);
+  const path = fillPath(base, { ...opts, field: s.result.field, subs: s.result.tags });
+  const paths = { [main]: path, [other]: ready(other) } as Record<Persona, PlanView>;
   const built = buildAiSeniorPlan(s.result, s.taken, { ...v, paths });
+  const chosen = new Set(base.semesters.flatMap((x) => x.courses));
+  const planned = new Set(path.semesters.flatMap((x) => x.courses));
+  for (const sem of built.semesters) {
+    const more = [...(sem.otherOnly ?? [])];
+    for (const i of sem.items) {
+      if (i.kind !== 'course') continue;
+      if (!chosen.has(i.id)) i.fills = COURSE_BY_ID[i.id]?.cat;
+      // 요건을 채우는 과목은 '대신' 들을 과목을 권하지 않는다
+      if (i.alt && (i.fills || planned.has(i.alt.id))) {
+        more.push(i.alt);
+        delete i.alt;
+      }
+    }
+    sem.otherOnly = more.filter((x) => !planned.has(x.id));
+  }
   // 끝낸 졸업 요건과 넘긴 활동은 빼고, 다른 선배의 활동이 있으면 그걸로 채운다
   const skip = new Set([...finishedReqs(s.taken, s.doneActs), ...s.passedActs]);
   for (const sem of built.semesters)

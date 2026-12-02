@@ -12,7 +12,7 @@ export interface Profile {
 }
 
 const TERMS: Term[] = ['1-1', '1-2', '2-1', '2-2', '3-1', '3-2', '4-1', '4-2'];
-const termIndex = (t: string) => TERMS.indexOf(t as Term);
+export const termIndex = (t: string) => TERMS.indexOf(t as Term);
 export const termLabel = (t: string) => `${t[0]}학년 ${t[2]}학기`;
 
 export function currentTerm(p: Profile): Term {
@@ -172,6 +172,8 @@ export interface PlanItem extends Ref {
   shared?: boolean;
   /** 비교과 화면에서 하트를 누른 활동 */
   liked?: boolean;
+  /** 졸업요건 과목 수를 맞추려고 넣은 과목이면 그 구분 이름 */
+  fills?: string;
   /** AI 플랜 전용: 이 학기에 둔 이유 (why 안의 시기 설명만) */
   whyNow?: string;
 }
@@ -235,14 +237,16 @@ function activitySeq(r: Result, persona: Persona): { main: string; alt?: string 
   ];
 }
 
+const FIRST = ['대학 공부에 적응하는 학기', '프로그래밍 기초를 다지는 학기', '전공 기초를 시작하는 학기', '전공 기초를 마무리하는 학기'];
+/** 1-1 부터 4-2 까지 학기마다 하나씩 */
 export const TITLES: Record<Persona, string[]> = {
-  industry: ['{F} 기초를 다지는 학기', '배운 걸 작은 프로젝트로 묶어 보는 학기', '배운 걸 현업에 붙여 보는 학기', '서비스를 끝까지 출시해 보는 학기'],
-  grad: ['{F} 기초를 다지는 학기', '연구에 쓰는 이론을 쌓는 학기', '연구실을 직접 겪어 보는 학기', '연구 주제를 좁혀 보는 학기'],
+  industry: [...FIRST, '{F} 기초를 다지는 학기', '배운 걸 작은 프로젝트로 묶어 보는 학기', '배운 걸 현업에 붙여 보는 학기', '서비스를 끝까지 출시해 보는 학기'],
+  grad: [...FIRST, '{F} 기초를 다지는 학기', '연구에 쓰는 이론을 쌓는 학기', '연구실을 직접 겪어 보는 학기', '연구 주제를 좁혀 보는 학기'],
 };
 
 /** 학기 카드 제목 (규칙 엔진·AI 플랜 공용) */
-export const semesterTitle = (main: Persona, ti: number, nTerms: number, field: keyof typeof FIELDS) =>
-  TITLES[main][Math.min(ti + Math.max(0, 4 - nTerms), 3)].replace('{F}', FIELDS[field].name);
+export const semesterTitle = (main: Persona, term: string, field: keyof typeof FIELDS) =>
+  TITLES[main][termIndex(term)].replace('{F}', FIELDS[field].name);
 
 export function buildSeniorPlan(r: Result, takenIds: string[], profile: Profile, recs: CourseRec[], doneActs: string[] = [], likedCourses: string[] = []): SeniorPlan {
   const main: Persona = r.car === 'J' ? 'industry' : 'grad';
@@ -328,7 +332,7 @@ export function buildSeniorPlan(r: Result, takenIds: string[], profile: Profile,
     return {
       term,
       label: termLabel(term),
-      title: TITLES[main][Math.min(ti + Math.max(0, 4 - terms.length), 3)].replace('{F}', FIELDS[r.field].name),
+      title: semesterTitle(main, term, r.field),
       items,
       ...(offerNotice || (ti > 0 && items.some((i) => i.alt && i.kind === 'course' && COURSE_BY_ID[i.alt.id]?.offered !== 'confirmed')) ? { offerNotice: true } : {}),
     };

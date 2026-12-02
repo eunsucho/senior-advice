@@ -3,11 +3,13 @@ import { flushSync } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
 import { PlanMap } from '../components/PlanMap';
 import { Cta, Icon, TopBar, Upper } from '../components/ui';
+import { ACTIVITY_BY_ID, finishedReqs } from '../data/catalog';
+import { getGraduationRequirement } from '../data/graduation';
 import { SENIORS } from '../data/profiles';
 import { missingDetails, runAiPlan } from '../lib/aiPlan';
 import { placementOf } from '../logic/placement';
 import { axisAt } from '../logic/scoring';
-import { OFFER_UNCERTAIN_NOTICE, type SeniorPlan } from '../logic/plan';
+import { gradStatus, OFFER_UNCERTAIN_NOTICE, type SeniorPlan } from '../logic/plan';
 import { useApp } from '../state/store';
 
 /** 화면 전환을 View Transition으로 이어 붙인다 (지원 안 하는 브라우저는 그냥 이동) */
@@ -60,6 +62,42 @@ function Other({ plan, si }: { plan: SeniorPlan; si: number }) {
   );
 }
 
+/** 이 계획대로 들었을 때 전공 졸업요건이 얼마나 차는지 */
+function Requirements({ plan }: { plan: SeniorPlan }) {
+  const taken = useApp((s) => s.taken);
+  const doneActs = useApp((s) => s.doneActs);
+  const entryYear = useApp((s) => s.profile?.entryYear ?? 24);
+  const items = plan.semesters.flatMap((s) => s.items);
+  const g = gradStatus([...taken, ...items.filter((i) => i.kind === 'course').map((i) => i.id)], entryYear);
+  const done = finishedReqs(taken, doneActs).map((id) => ACTIVITY_BY_ID[id].cat);
+  const act = (cat: 'intern' | 'industry') => ({ done: Number(done.includes(cat) || items.some((i) => ACTIVITY_BY_ID[i.id]?.cat === cat)), total: 1 });
+  const rows = [
+    { name: '기초필수', ...g.basics },
+    { name: '전공코어', ...g.core },
+    { name: '전공심화', ...g.adv },
+    { name: '1만라인', ...g.tenK },
+    ...(getGraduationRequirement(entryYear)?.internshipRequired ? [{ name: '인턴십', ...act('intern') }] : []),
+    ...(entryYear >= 22 ? [{ name: '산학협력', ...act('industry') }] : []),
+  ].filter((r) => r.total);
+  const short = rows.filter((r) => r.done < r.total);
+  return (
+    <section className="so-req">
+      <h1>{short.length ? `${short.map((r) => `${r.name} ${r.total - r.done}개`).join(', ')}가 더 필요해요` : '이대로 들으면 전공 졸업요건을 다 채워요'}</h1>
+      <dl>
+        {rows.map((r) => (
+          <div key={r.name}>
+            <dt>{r.name}</dt>
+            <dd className={r.done < r.total ? 'less' : ''}>
+              {r.done}/{r.total}
+            </dd>
+          </div>
+        ))}
+      </dl>
+      <p>이미 들은 과목까지 센 숫자예요. 교양과 총 학점은 세지 않았어요.</p>
+    </section>
+  );
+}
+
 /** 한 학기 카드: 무엇인지보다 왜 이때인지를 쓴다 */
 function TermCard({ plan, si }: { plan: SeniorPlan; si: number }) {
   const taken = useApp((s) => s.taken);
@@ -71,7 +109,6 @@ function TermCard({ plan, si }: { plan: SeniorPlan; si: number }) {
         {si === 0 && <span>지금</span>}
       </p>
       <h2>{s.title}</h2>
-      {s.summary && <p className="so-sum">{s.summary}</p>}
       <ul>
         {s.items.map((it) => {
           const p = placementOf(plan, si, it, taken);
@@ -120,6 +157,7 @@ export default function SeniorOverview() {
       <TopBar title="선배가 추천하는 학기 계획" wide />
       <div className="so-map">
         <PlanMap plan={plan} page={page} onPage={setPage} />
+        <Requirements plan={plan} />
         <div className="so-senior">
           <div className="so-me">
             <h1>나는 이쯤에 있어요</h1>

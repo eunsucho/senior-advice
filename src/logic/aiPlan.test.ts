@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { ACT_TO_WEB, buildAiSeniorPlan, finishActs, finishPath, mergeAiPlan, type AiStageViews, type ExplainView, type PlanView } from './aiPlan';
+import { ACT_TO_WEB, buildAiSeniorPlan, extendPath, fillPath, finishActs, finishPath, mergeAiPlan, type AiStageViews, type ExplainView, type PlanView } from './aiPlan';
 import { ACTIVITY_BY_ID, COURSE_BY_ID } from '../data/catalog';
 import { computeResult, emptyAnswers } from './scoring';
-import { prereqNoticeText } from './plan';
+import { gradStatus, prereqNoticeText } from './plan';
 import { candidates } from '../lib/chat';
 import { mentioned, seniorFacts } from '../lib/seniorFacts';
 import { initialState } from '../state/store';
@@ -198,5 +198,40 @@ describe('선배에게 보내는 학사 자료', () => {
     const ids = Object.values(candidates({ plan, result: result('J'), text: '컴퓨터구조로 바꾸고 싶어요' }, s.taken)).flat().map((r) => r.id);
     expect(ids).toContain('arch');
     expect(ids).not.toContain('db');
+  });
+});
+
+describe('fillPath: 졸업 학기까지 늘리고 전공 요건을 채운다', () => {
+  const T = ['1-1', '1-2', '2-1', '2-2', '3-1', '3-2', '4-1', '4-2'];
+  const ids = (p: PlanView) => p.semesters.flatMap((s) => s.courses);
+  const make = (entryYear: number, start: string, taken: string[], passed: string[] = []) => {
+    const terms = T.slice(T.indexOf(start));
+    const path: PlanView = { persona: 'industry', goal: '', dropped: [], semesters: terms.slice(0, 4).map((term) => ({ term, intent: '', note: '', courses: [] })) };
+    const out = fillPath(finishPath(extendPath(path, terms), { entryYear, taken, passed }), { entryYear, taken, passed, field: 'W' });
+    return { out, g: gradStatus([...taken, ...ids(out)], entryYear) };
+  };
+  for (const [year, start, taken] of [
+    [24, '1-1', []],
+    [24, '3-1', ['cprog', 'cppprog', 'ds', 'sysprog', 'algo']],
+    [24, '3-2', ['ds', 'sysprog', 'algo', 'db']],
+    [23, '2-1', ['cprog', 'ds']],
+    [21, '3-1', ['ds', 'sysprog', 'algo', 'arch', 'db']],
+  ] as [number, string, string[]][])
+    it(`${year}학번 ${start}`, () => {
+      const { out, g } = make(year, start, taken);
+      expect(out.semesters.map((s) => s.term)).toEqual(T.slice(T.indexOf(start)));
+      for (const k of ['basics', 'core', 'adv', 'tenK'] as const) expect([k, g[k].done]).toEqual([k, g[k].total]);
+      expect(new Set(ids(out)).size).toBe(ids(out).length);
+      out.semesters.forEach((s, i) => {
+        expect(s.courses.length).toBeLessThanOrEqual(5);
+        for (const id of s.courses) {
+          expect(COURSE_BY_ID[id].term <= s.term).toBe(true);
+          if (i === 0) expect(COURSE_BY_ID[id].offered).toBe('confirmed');
+          for (const pre of COURSE_BY_ID[id].pre ?? []) expect([id, out.semesters.slice(i).some((x) => x.courses.includes(pre))]).toEqual([id, false]);
+        }
+      });
+    });
+  it('넘긴 과목은 넣지 않는다', () => {
+    expect(ids(make(24, '1-1', [], ['hci', 'graphics']).out)).not.toContain('hci');
   });
 });

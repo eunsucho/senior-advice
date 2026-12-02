@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { COURSE_BY_ID } from '../data/catalog';
-import type { PlanItem, SeniorPlan } from '../logic/plan';
+import type { SeniorPlan } from '../logic/plan';
 import { reduceMotion } from '../abtest/variant';
 
 const CW = 122;
@@ -10,14 +10,7 @@ const CH = 34;
 const ROW = 41;
 const HEAD = 34;
 
-/** 교과목 로드맵과 같은 진하기: 코어가 가장 진하고, 비교과는 테두리만 */
-const tone = (it: PlanItem) => {
-  if (it.kind === 'activity') return 'act';
-  const cat = COURSE_BY_ID[it.id]?.cat ?? '';
-  return cat.startsWith('전공코어') ? 'core' : cat === '전공심화' ? 'adv' : 'lab';
-};
-
-/** 학기를 옆으로 늘어놓은 한눈 보기. 학기를 누르면 아래 카드가 그 학기로 바뀐다 */
+/** 학기를 옆으로 늘어놓은 한눈 보기. 색은 지금 보는 학기를 가리킬 때만 쓰고, 비교과는 칸 없이 글자만 둔다. 학기를 누르면 아래 카드가 그 학기로 바뀐다 */
 export function PlanMap({ plan, page, onPage }: { plan: SeniorPlan; page: number; onPage: (i: number) => void }) {
   const ref = useRef<HTMLDivElement>(null);
   const rows = Math.max(...plan.semesters.map((s) => s.items.length));
@@ -59,7 +52,7 @@ export function PlanMap({ plan, page, onPage }: { plan: SeniorPlan; page: number
         ))}
         {plan.semesters.flatMap((s, i) =>
           s.items.map((it) => (
-            <span key={it.key} className={`pm-box ${tone(it)}${i === page ? ' on' : ''}${it.name.length > 10 ? ' l' : ''}`} style={{ left: at[it.key].x, top: at[it.key].y, width: CW, height: CH }}>
+            <span key={it.key} className={`pm-box ${it.kind}${i === page ? ' on' : ''}${it.name.length > 10 ? ' l' : ''}`} style={{ left: at[it.key].x, top: at[it.key].y, width: CW, height: CH }}>
               <em>{it.name}</em>
             </span>
           )),

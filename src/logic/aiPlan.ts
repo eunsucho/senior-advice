@@ -1,10 +1,10 @@
 // AI 추천(Edge 단계 결과) -> 웹 SeniorPlan 변환. 순수 함수.
 // Edge 는 웹 slug 로 된 view 만 돌려준다. 여기서 두 선배의 경로를 하나의 학기 카드(공통/선배별/상대 선배 대안)로 합치고,
 // AI 출력에 없는 값(제목·개설 안내·선수과목 안내)은 코드로 계산한다.
-import { ACTIVITY_BY_ID, COURSE_BY_ID, finishedReqs, gradReqFor, type ActCat } from '../data/catalog';
+import { ACTIVITY_BY_ID, COURSE_BY_ID, COURSES, finishedReqs, gradReqFor, type ActCat, type Course } from '../data/catalog';
 import { getGraduationRequirement } from '../data/graduation';
 import type { Persona } from '../data/profiles';
-import { prereqNoticeText, semesterTitle, termLabel, type CourseRec, type PlanItem, type PreStatus, type Ref, type SemesterPlan, type SeniorPlan } from './plan';
+import { gradStatus, prereqNoticeText, semesterTitle, termIndex, termLabel, type CourseRec, type PlanItem, type PreStatus, type Ref, type SemesterPlan, type SeniorPlan } from './plan';
 import type { Result } from './scoring';
 
 export interface SelectView {
@@ -116,6 +116,77 @@ export function finishPath(path: PlanView, opts: { entryYear: number; taken: str
   return { ...path, semesters: path.semesters.map((s, i) => ({ ...s, courses: slots[i] })) };
 }
 
+/** 서버는 4학기까지만 짠다. 졸업 학기까지 빈 학기를 이어 붙인다 (과목은 finishPath 와 fillPath 가 채운다) */
+export const extendPath = (path: PlanView, terms: string[]): PlanView => ({
+  ...path,
+  semesters: [...path.semesters, ...terms.filter((t) => !path.semesters.some((s) => s.term === t)).map((term) => ({ term, intent: '', note: '', courses: [] }))],
+});
+
+const CAP = 5;
+
+/**
+ * 남은 전공코어·1만라인·전공심화 과목 수만큼 과목을 더 넣는다.
+ * 한 학기 3과목부터 채우고, 자리가 모자라면 5과목까지 늘린다. 그래도 모자라면 졸업요건에 세지 않는 과목과 바꾼다.
+ */
+export function fillPath(path: PlanView, opts: { entryYear: number; taken: string[]; liked?: string[]; passed?: string[]; field?: string; subs?: string[] }): PlanView {
+  const req = gradReqFor(opts.entryYear);
+  const terms = path.semesters.map((s) => s.term);
+  const slots = path.semesters.map((s) => [...s.courses]);
+  const all = () => [...opts.taken, ...slots.flat()];
+  const left = (k: 'core' | 'adv' | 'tenK') => {
+    const g = gradStatus(all(), opts.entryYear)[k];
+    return g.total - g.done;
+  };
+  const counts = { core: (c: Course) => req.coreCats.includes(c.cat), tenK: (c: Course) => !!c.tenK, adv: (c: Course) => c.cat === '전공심화' };
+  const open = (c: Course, ti: number) => c.term <= terms[ti] && (ti > 0 || c.offered === 'confirmed');
+  const inOrder = (c: Course, ti: number) =>
+    slots.every((s, j) => s.every((id) => !(c.pre?.includes(id) && j >= ti) && !(COURSE_BY_ID[id]?.pre?.includes(c.id) && j <= ti)));
+  const score = (c: Course) =>
+    (c.offered === 'confirmed' ? 4 : 0) +
+    (c.field && c.field === opts.field ? 3 : 0) +
+    (c.subs?.some((x) => opts.subs?.includes(x)) ? 2 : 0) +
+    (c.tenK && left('tenK') > 0 ? 3 : 0) +
+    // 다른 과목의 바탕이 되는 과목을 먼저 놓아야 뒤 과목이 들어갈 자리가 남는다
+    COURSES.filter((x) => counts.core(x) && x.pre?.includes(c.id)).length -
+    // 한참 지난 저학년 과목은 마지막에 고른다
+    (termIndex(c.term) < termIndex(terms[0]) - 3 ? 6 : 0) -
+    ((c.pre ?? []).some((id) => !all().includes(id)) ? 3 : 0);
+  const cost = (c: Course, ti: number) => slots[ti].length + (termIndex(terms[ti]) - termIndex(c.term)) * 0.8 + (c.term.slice(-1) !== terms[ti].slice(-1) ? 0.5 : 0);
+  const pool = (k: keyof typeof counts) =>
+    COURSES.filter((c) => counts[k](c) && !c.excludeFromRec && !all().includes(c.id) && !opts.passed?.includes(c.id)).sort((a, b) => score(b) - score(a));
+  const put = (k: keyof typeof counts, room: (c: Course, ti: number) => boolean) => {
+    for (const c of pool(k)) {
+      const ti = terms.map((_, i) => i).filter((i) => fits(c, i) && room(c, i)).sort((a, b) => cost(c, a) - cost(c, b))[0];
+      if (ti !== undefined) return { c, ti };
+    }
+    return null;
+  };
+  const spare = (id: string) => {
+    const c = COURSE_BY_ID[id];
+    return !!c && !opts.liked?.includes(id) && !c.tenK && !counts.core(c) && !counts.adv(c) && c.cat !== '전공코어 기초필수';
+  };
+  const fits = (c: Course, ti: number) => open(c, ti) && inOrder(c, ti);
+  // 새내기는 전공의 바탕인 프로그래밍 과목부터 권장 학기에 둔다
+  for (const id of ['cprog', 'cppprog']) {
+    const ti = terms.indexOf(COURSE_BY_ID[id].term);
+    if (ti >= 0 && !all().includes(id) && !opts.passed?.includes(id)) slots[ti].unshift(id);
+  }
+  for (const k of ['core', 'tenK', 'adv'] as const) {
+    for (let cap = MAX_PER_TERM; cap <= CAP; cap++)
+      while (left(k) > 0) {
+        const hit = put(k, (_, ti) => slots[ti].length < cap);
+        if (!hit) break;
+        slots[hit.ti].push(hit.c.id);
+      }
+    while (left(k) > 0) {
+      const hit = put(k, (_, ti) => slots[ti].some(spare));
+      if (!hit) break;
+      slots[hit.ti][slots[hit.ti].map(spare).lastIndexOf(true)] = hit.c.id;
+    }
+  }
+  return { ...path, semesters: path.semesters.map((s, i) => ({ ...s, courses: slots[i] })) };
+}
+
 /** 학기마다 되풀이된 활동은 처음 것만 남기고, 아직 안 한 졸업 요건(인턴십·산학협력)이 없으면 넣는다. 하트를 누른 활동은 건드리지 않는다 */
 export function finishActs(plan: SeniorPlan, r: Pick<Result, 'app'>, opts: { entryYear: number; taken: string[]; doneActs: string[] }): SeniorPlan {
   const seen = new Set<string>();
@@ -211,7 +282,7 @@ export function buildAiSeniorPlan(r: Result, taken: string[], views: AiStageView
     return {
       term,
       label: termLabel(term),
-      title: semesterTitle(main, ti, terms.length, r.field),
+      title: semesterTitle(main, term, r.field),
       items,
       ...(offerNotice ? { offerNotice: true } : {}),
       summary: det?.summary ?? views.paths[main].semesters[ti].intent,
@@ -224,5 +295,7 @@ export function buildAiSeniorPlan(r: Result, taken: string[], views: AiStageView
 
 /** 이미 채팅으로 바뀐 학기는 건드리지 않고, 나머지 학기만 새 플랜 값으로 바꾼다 (상세 설명이 뒤늦게 도착해 합칠 때 쓴다) */
 export function mergeAiPlan(current: SeniorPlan, next: SeniorPlan, changedTerms: Set<string>): SeniorPlan {
-  return { ...next, semesters: next.semesters.map((s) => (changedTerms.has(s.term) ? (current.semesters.find((c) => c.term === s.term) ?? s) : s)) };
+  const kept = current.semesters.filter((s) => changedTerms.has(s.term));
+  const ids = new Set(kept.flatMap((s) => s.items.map((i) => i.id)));
+  return { ...next, semesters: next.semesters.map((s) => kept.find((c) => c.term === s.term) ?? { ...s, items: s.items.filter((i) => !ids.has(i.id)) }) };
 }

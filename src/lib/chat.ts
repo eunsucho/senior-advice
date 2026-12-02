@@ -39,10 +39,12 @@ export function candidates(input: Pick<ChatInput, 'plan' | 'result' | 'text'>, t
   const asked = new Set(mentioned(input.text).map((c) => c.id));
   const first = (r: Ref) => Number(asked.has(r.id)) * 2 + Number(COURSE_BY_ID[r.id]?.cat === '전공코어 기초필수');
   const out: Record<string, Ref[]> = {};
+  // 남은 학기가 많으면 항목도 많아져서, 후보를 줄여 보낸다
+  const max = input.plan.semesters.flatMap((s) => s.items).length > 18 ? 4 : 8;
   for (const s of input.plan.semesters)
     for (const it of s.items) {
       const all = swapCandidates(input.result, input.plan, s.term, it.kind, asked).filter((r) => !taken.includes(r.id) && r.id !== it.alt?.id);
-      out[it.key] = [...(it.alt ? [it.alt] : []), ...all.sort((a, b) => first(b) - first(a)).slice(0, 8)];
+      out[it.key] = [...(it.alt ? [it.alt] : []), ...all.sort((a, b) => first(b) - first(a)).slice(0, max)];
     }
   return out;
 }
