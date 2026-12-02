@@ -2,13 +2,12 @@ import { useLayoutEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
 import { PlanMap } from '../components/PlanMap';
-import { Cta, Icon, TopBar, Upper } from '../components/ui';
-import { ACTIVITY_BY_ID, finishedReqs } from '../data/catalog';
+import { Cta, Icon, TopBar } from '../components/ui';
+import { ACTIVITY_BY_ID, COURSE_BY_ID, finishedReqs } from '../data/catalog';
 import { getGraduationRequirement } from '../data/graduation';
 import { SENIORS } from '../data/profiles';
 import { missingDetails, runAiPlan } from '../lib/aiPlan';
 import { placementOf } from '../logic/placement';
-import { axisAt } from '../logic/scoring';
 import { gradStatus, OFFER_UNCERTAIN_NOTICE, type SeniorPlan } from '../logic/plan';
 import { useApp } from '../state/store';
 
@@ -20,53 +19,12 @@ export function morph(go: () => void) {
   d.startViewTransition(() => flushSync(go));
 }
 
-/** 내 축 하나: 양 끝 사이에서 내가 어디쯤인지 */
-function Axis({ left, right, sum, plus }: { left: string; right: string; sum: number; plus: boolean }) {
-  return (
-    <div className="so-axis" role="img" aria-label={`${left}, ${right} 사이, ${plus ? left : right} 쪽`}>
-      <span className={plus ? 'on' : ''}>{left}</span>
-      <div>
-        <i style={{ left: `${50 - (axisAt(sum, plus) / 10) * 46}%` }} />
-      </div>
-      <span className={plus ? '' : 'on'}>{right}</span>
-    </div>
-  );
-}
-
-/** 다른 선배라면 이 학기를 어떻게 다르게 보낼지 */
-function Other({ plan, si }: { plan: SeniorPlan; si: number }) {
-  const s = plan.semesters[si];
-  const other = SENIORS[plan.main === 'industry' ? 'grad' : 'industry'];
-  const swaps = s.items.filter((i) => i.alt);
-  const more = s.otherOnly ?? [];
-  return (
-    <div className="so-other">
-      <img src={other.face} alt="" />
-      <div>
-        <h3>{other.name}라면?</h3>
-        {swaps.map((i) => (
-          <p key={i.key}>
-            {i.name} 대신 <b>{i.alt!.name}</b>
-            <small>{i.alt!.why}</small>
-          </p>
-        ))}
-        {more.map((a) => (
-          <p key={a.id}>
-            <b>{a.name}</b>도 함께
-            <small>{a.why}</small>
-          </p>
-        ))}
-        {!swaps.length && !more.length && <p>이 학기는 똑같이 골라요.</p>}
-      </div>
-    </div>
-  );
-}
-
 /** 이 계획대로 들었을 때 전공 졸업요건이 얼마나 차는지 */
 function Requirements({ plan }: { plan: SeniorPlan }) {
   const taken = useApp((s) => s.taken);
   const doneActs = useApp((s) => s.doneActs);
   const entryYear = useApp((s) => s.profile?.entryYear ?? 24);
+  const [open, setOpen] = useState(false);
   const items = plan.semesters.flatMap((s) => s.items);
   const g = gradStatus([...taken, ...items.filter((i) => i.kind === 'course').map((i) => i.id)], entryYear);
   const done = finishedReqs(taken, doneActs).map((id) => ACTIVITY_BY_ID[id].cat);
@@ -82,47 +40,74 @@ function Requirements({ plan }: { plan: SeniorPlan }) {
   const short = rows.filter((r) => r.done < r.total);
   return (
     <section className="so-req">
-      <h1>{short.length ? `${short.map((r) => `${r.name} ${r.total - r.done}개`).join(', ')}가 더 필요해요` : '이대로 들으면 전공 졸업요건을 다 채워요'}</h1>
-      <dl>
-        {rows.map((r) => (
-          <div key={r.name}>
-            <dt>{r.name}</dt>
-            <dd className={r.done < r.total ? 'less' : ''}>
-              {r.done}/{r.total}
-            </dd>
-          </div>
-        ))}
-      </dl>
-      <p>이미 들은 과목까지 센 숫자예요. 교양과 총 학점은 세지 않았어요.</p>
+      <button onClick={() => setOpen((v) => !v)} aria-expanded={open}>
+        {short.length ? `${short.map((r) => `${r.name} ${r.total - r.done}개`).join(', ')}가 더 필요해요` : '이대로 들으면 전공 졸업요건을 다 채워요'}
+        {Icon.down}
+      </button>
+      {open && (
+        <>
+          <dl>
+            {rows.map((r) => (
+              <div key={r.name}>
+                <dt>{r.name}</dt>
+                <dd className={r.done < r.total ? 'less' : ''}>
+                  {r.done}/{r.total}
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <p>이미 들은 과목까지 센 숫자예요. 교양과 총 학점은 세지 않았어요.</p>
+        </>
+      )}
     </section>
   );
 }
 
-/** 한 학기 카드: 무엇인지보다 왜 이때인지를 쓴다 */
+/** 이유는 한 문장만. AI 가 쓴 글은 첫 문장이 결론이고, 규칙으로 만든 글은 뒤로 갈수록 구체적이다 */
+const brief = (text: string, ai: boolean) => {
+  const all = text.split(/(?<=[.!?])\s+/).filter(Boolean);
+  return (ai ? all[0] : all[all.length - 1]) ?? '';
+};
+
+/** 한 학기 카드: 고른 과목은 이유 한 줄, 요건을 채우는 과목과 비교과는 이름만 */
 function TermCard({ plan, si }: { plan: SeniorPlan; si: number }) {
   const taken = useApp((s) => s.taken);
   const s = plan.semesters[si];
+  const other = SENIORS[plan.main === 'industry' ? 'grad' : 'industry'];
+  const before = new Set([...taken, ...plan.semesters.slice(0, si).flatMap((x) => x.items.map((i) => i.id))]);
+  const names = (list: { name: string }[]) => list.map((i) => i.name).join(', ');
+  const picks = s.items.filter((i) => i.kind === 'course' && !i.fills);
+  const groups = [
+    { label: '졸업요건을 채우는 과목', text: names(s.items.filter((i) => i.fills)) },
+    { label: '비교과', text: names(s.items.filter((i) => i.kind === 'activity')) },
+    { label: `${other.name}라면`, text: names([...s.items.flatMap((i) => (i.alt ? [i.alt] : [])), ...(s.otherOnly ?? [])]) },
+  ].filter((g) => g.text);
   return (
     <article className="so-card">
-      <p className="so-term">
-        {s.label}
-        {si === 0 && <span>지금</span>}
-      </p>
+      <p className="so-term">{s.label}</p>
       <h2>{s.title}</h2>
       <ul>
-        {s.items.map((it) => {
-          const p = placementOf(plan, si, it, taken);
+        {picks.map((it) => {
+          const miss = (COURSE_BY_ID[it.id]?.pre ?? []).filter((id) => !before.has(id)).map((id) => COURSE_BY_ID[id]?.name ?? id);
           return (
-            <li key={it.key} className={it.kind}>
+            <li key={it.key}>
               <b>{it.name}</b>
-              <p>{p.text}</p>
-              {it.prereqNotice && <p className="so-note">{it.prereqNotice}</p>}
+              <p>{brief(placementOf(plan, si, it, taken).text, !!it.whyNow)}</p>
+              {miss.length > 0 && <small>아직 안 들은 선이수: {miss.join(', ')}</small>}
             </li>
           );
         })}
       </ul>
-      <Other plan={plan} si={si} />
-      {s.offerNotice && <p className="so-note">{OFFER_UNCERTAIN_NOTICE}</p>}
+      {groups.length > 0 && (
+        <dl>
+          {groups.map((g) => (
+            <div key={g.label}>
+              <dt>{g.label}</dt>
+              <dd>{g.text}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
     </article>
   );
 }
@@ -131,10 +116,8 @@ function TermCard({ plan, si }: { plan: SeniorPlan; si: number }) {
 export default function SeniorOverview() {
   const nav = useNavigate();
   const plan = useApp((s) => s.plan)!;
-  const r = useApp((s) => s.result)!;
   const ai = useApp((s) => s.ai);
   const [page, setPage] = useState(0);
-  const [all, setAll] = useState(false);
   const missing = missingDetails(ai);
   const row = useRef<HTMLDivElement>(null);
   const fromScroll = useRef(false);
@@ -150,7 +133,7 @@ export default function SeniorOverview() {
       return;
     }
     row.current?.scrollTo({ left: page * step(), behavior: 'smooth' });
-  }, [page, all]);
+  }, [page]);
 
   return (
     <div className="so">
@@ -158,14 +141,6 @@ export default function SeniorOverview() {
       <div className="so-map">
         <PlanMap plan={plan} page={page} onPage={setPage} />
         <Requirements plan={plan} />
-        <div className="so-senior">
-          <div className="so-me">
-            <h1>나는 이쯤에 있어요</h1>
-            <Axis left="취업" right="대학원" sum={r.carSum} plus={r.car === 'J'} />
-            <Axis left="문제 정의" right="문제 해결" sum={r.appSum} plus={r.app === 'M'} />
-          </div>
-          <Upper persona={plan.main} height={112} />
-        </div>
       </div>
       {plan.source === 'ai' && missing.length > 0 && (
         <p className="so-wait">
@@ -180,34 +155,25 @@ export default function SeniorOverview() {
         </p>
       )}
       <div className="so-head">
-        <b>{SENIORS[plan.main].name}가 이렇게 놓은 이유</b>
-        <button onClick={() => setAll((v) => !v)} aria-expanded={all}>
-          {all ? '한 학기씩 보기' : '모두 펼치기'}
-        </button>
+        <img src={SENIORS[plan.main].face} alt="" />
+        <b>{SENIORS[plan.main].name}가 이렇게 짠 이유</b>
       </div>
-      {all ? (
-        <div className="so-all">
-          {plan.semesters.map((s, i) => (
-            <TermCard key={s.term} plan={plan} si={i} />
-          ))}
-        </div>
-      ) : (
-        <div
-          className="so-row vt-deck"
-          ref={row}
-          onScroll={() => {
-            const i = Math.max(0, Math.min(plan.semesters.length - 1, Math.round(row.current!.scrollLeft / step())));
-            if (i !== page && Math.abs(row.current!.scrollLeft - i * step()) < 24) {
-              fromScroll.current = true;
-              setPage(i);
-            }
-          }}
-        >
-          {plan.semesters.map((s, i) => (
-            <TermCard key={s.term} plan={plan} si={i} />
-          ))}
-        </div>
-      )}
+      <div
+        className="so-row vt-deck"
+        ref={row}
+        onScroll={() => {
+          const i = Math.max(0, Math.min(plan.semesters.length - 1, Math.round(row.current!.scrollLeft / step())));
+          if (i !== page && Math.abs(row.current!.scrollLeft - i * step()) < 24) {
+            fromScroll.current = true;
+            setPage(i);
+          }
+        }}
+      >
+        {plan.semesters.map((s, i) => (
+          <TermCard key={s.term} plan={plan} si={i} />
+        ))}
+      </div>
+      {plan.semesters[page]?.offerNotice && <p className="so-note">{OFFER_UNCERTAIN_NOTICE}</p>}
       <Cta>
         <button className="btn btn-primary vt-ask" onClick={() => morph(() => nav('/chat', { state: { vt: true, page } }))}>
           {Icon.chat()} 선배에게 자세히 물어보기
