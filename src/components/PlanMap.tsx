@@ -3,12 +3,12 @@ import { COURSE_BY_ID } from '../data/catalog';
 import type { SeniorPlan } from '../logic/plan';
 import { reduceMotion } from '../abtest/variant';
 
-const CW = 122;
-const GAP = 14;
+const CW = 104;
+const GAP = 10;
 const PAD = 24;
-const CH = 34;
-const ROW = 41;
-const HEAD = 34;
+const CH = 26;
+const ROW = 31;
+const HEAD = 32;
 
 /** 학기를 옆으로 늘어놓은 한눈 보기. 색은 지금 보는 학기를 가리킬 때만 쓰고, 비교과는 칸 없이 글자만 둔다. 학기를 누르면 아래 카드가 그 학기로 바뀐다 */
 export function PlanMap({ plan, page, onPage }: { plan: SeniorPlan; page: number; onPage: (i: number) => void }) {
@@ -39,7 +39,7 @@ export function PlanMap({ plan, page, onPage }: { plan: SeniorPlan; page: number
   return (
     <div className="pm" ref={ref}>
       <div style={{ position: 'relative', width, height }}>
-        <i className="pm-now" style={{ width: CW + 12, transform: `translateX(${PAD - 6 + page * (CW + GAP)}px)` }} />
+        <i className="pm-now" style={{ width: CW + 8, transform: `translateX(${PAD - 4 + page * (CW + GAP)}px)` }} />
         <svg width={width} height={height} aria-hidden>
           {links.map((d) => (
             <path key={d} d={d} />
@@ -52,7 +52,7 @@ export function PlanMap({ plan, page, onPage }: { plan: SeniorPlan; page: number
         ))}
         {plan.semesters.flatMap((s, i) =>
           s.items.map((it) => (
-            <span key={it.key} className={`pm-box ${it.kind}${i === page ? ' on' : ''}${it.name.length > 10 ? ' l' : ''}`} style={{ left: at[it.key].x, top: at[it.key].y, width: CW, height: CH }}>
+            <span key={it.key} className={`pm-box ${it.kind}${i === page ? ' on' : ''}`} style={{ left: at[it.key].x, top: at[it.key].y, width: CW, height: CH }}>
               <em>{it.name}</em>
             </span>
           )),

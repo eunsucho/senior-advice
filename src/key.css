@@ -310,10 +310,8 @@ html[data-nav='down']::view-transition-new(root) { animation-name: nv-stay; }
 .pm svg path { fill: none; stroke: var(--key-2); stroke-width: 1.5; stroke-linejoin: round; }
 .pm-term { position: absolute; top: 0; z-index: 2; display: flex; justify-content: center; padding-top: 8px; font-size: 13px; line-height: 18px; color: var(--sub); }
 .pm-term.on { font-weight: 800; color: var(--key-text); }
-.pm-box { position: absolute; display: flex; align-items: center; justify-content: center; padding: 0 5px; border-radius: 9px; font-size: 12px; line-height: 1.2; font-weight: 700; text-align: center; }
-.pm-box em { font-style: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; word-break: keep-all; }
-.pm-box.l { font-size: 10.8px; }
-.pm-box em { overflow-wrap: anywhere; }
+.pm-box { position: absolute; display: flex; align-items: center; justify-content: center; padding: 0 4px; border-radius: 7px; font-size: 11px; line-height: 1.2; font-weight: 600; text-align: center; }
+.pm-box em { font-style: normal; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .pm-box.course { background: var(--surface); }
 .pm-box.course.on { background: #fff; color: var(--key-text); }
 .pm-box.activity { font-weight: 500; color: var(--why); }
