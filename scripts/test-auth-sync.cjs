@@ -1,0 +1,142 @@
+// Offline regression test of the actual TS modules using a fake Supabase client.
+// Run: node scripts/test-auth-sync.cjs (requires project devDependency typescript).
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const ts = require(process.env.TYPESCRIPT_PATH || 'typescript');
+const root = path.resolve(__dirname, '..');
+function harness() {
+  let session = null, cb, inside = false, failSave = false, failRead = false, sessionError = null, deny401 = 0, refreshed = 0, reads = 0, writes = 0, inFlight = 0, maxFlight = 0;
+  const db = new Map(), dbAt = new Map(), plans = [], requests = [], trace = [], timers = new Set(), storage = new Map();
+  const clone = (v) => JSON.parse(JSON.stringify(v));
+  const delay = (ms = 0) => new Promise((resolve) => setTimeout(resolve, ms));
+  const guarded = () => assert(!inside, 'Supabase API called inside auth callback');
+  function emit(next, event = 'SIGNED_IN') {
+    session = next;
+    inside = true;
+    try { assert.equal(cb?.(event, next), undefined, 'auth callback must be synchronous'); }
+    finally { inside = false; }
+  }
+  const client = {
+    auth: {
+      onAuthStateChange: (f) => { cb = f; },
+      getSession: async () => { guarded(); return sessionError ? { data: { session: null }, error: sessionError } : { data: { session }, error: null }; },
+      refreshSession: async () => { refreshed++; return { data: { session }, error: null }; },
+      signOut: async () => { emit(null, 'SIGNED_OUT'); return { error: null }; },
+    },
+    from: (table) => {
+      guarded();
+      if (table === 'plans') return { insert: (row) => ({ abortSignal: async () => { if (failSave) return { error: { code: '42501' } }; plans.push(row); return { error: null }; } }) };
+      assert.equal(table, 'user_state');
+      let owner, row;
+      const query = {
+        select() { return this; }, eq(_k, id) { owner = id; return this; }, abortSignal() { return this; },
+        async maybeSingle() { guarded(); reads++; await delay(); return failRead ? { data: null, error: { code: '42501' } } : { data: db.has(owner) ? { state: clone(db.get(owner)), updated_at: dbAt.get(owner) ?? '2026-01-01T00:00:00Z' } : null, error: null }; },
+        upsert(v) { row = clone(v); return this; },
+        then(resolve, reject) { (async () => { guarded(); writes++; inFlight++; maxFlight = Math.max(maxFlight, inFlight); try { await delay(5); if (failSave) return { error: { code: 'TEST' } }; assert.equal(row.user_id, session?.user.id); db.set(row.user_id, row.state); dbAt.set(row.user_id, row.updated_at); trace.push('saved'); return { error: null }; } finally { inFlight--; } })().then(resolve, reject); },
+      };
+      return query;
+    },
+  };
+  const window = { setTimeout(fn, ms) { const id = setTimeout(() => { timers.delete(id); fn(); }, ms); timers.add(id); return id; }, clearTimeout(id) { clearTimeout(id); timers.delete(id); }, addEventListener() {} };
+  const document = { addEventListener() {} };
+  const localStorage = { getItem: (k) => storage.get(k) ?? null, setItem: (k,v) => storage.set(k,v) };
+  const ctx = vm.createContext({ window, document, localStorage, console: { info() {}, error() {} }, Date, AbortSignal, performance, __env: { VITE_SUPABASE_URL: 'https://mock.invalid', VITE_SUPABASE_ANON_KEY: 'public-mock' }, fetch: async (url, opts) => { if (deny401 > 0) { deny401--; return { ok: false, status: 401, json: async () => ({}) }; } trace.push('fetch'); const stage = url.split('/').pop(); requests.push({ stage, opts }); const body = JSON.parse(opts.body); assert.equal(opts.headers.Authorization, 'Bearer token-A'); return { ok: true, status: 200, json: async () => stage === 'ai-select' ? { run_id: 'run-1', terms: ['3-1'], view: { courses: [] } } : stage === 'ai-plan' ? { view: { persona: body.persona, semesters: [] } } : { view: { term: body.term } } }; } });
+  const cache = new Map();
+  function load(file) {
+    file = path.resolve(root, file); if (!path.extname(file)) file += '.ts';
+    if (cache.has(file)) return cache.get(file).exports;
+    const mod = { exports: {} }; cache.set(file, mod);
+    if (file.endsWith('.json')) return (mod.exports = JSON.parse(fs.readFileSync(file, 'utf8')));
+    const text = fs.readFileSync(file, 'utf8').replaceAll('import.meta.env', '__env');
+    const code = ts.transpileModule(text, { compilerOptions: { target: ts.ScriptTarget.ES2020, module: ts.ModuleKind.CommonJS, esModuleInterop: true } }).outputText;
+    const fn = vm.runInContext('(function(require,module,exports){'+code+'\n})', ctx, {filename:file});
+    fn((spec) => {
+      if (spec === '@supabase/supabase-js') return { createClient: () => client };
+      if (spec === 'react') return { useSyncExternalStore() {} };
+      if (spec === '../logic/aiPlan') return { buildAiSeniorPlan: () => ({ source:'ai', semesters:[] }), finishPath: (p) => p, mergeAiPlan: (_old,next) => next };
+      return load(path.resolve(path.dirname(file), spec));
+    }, mod, mod.exports);
+    return mod.exports;
+  }
+  const store = load('src/state/store.ts');
+  const scoring = load('src/logic/scoring.ts');
+  const survey = load('src/data/survey.ts');
+  const api = load('src/lib/supabase.ts');
+  const ai = load('src/lib/aiPlan.ts');
+  const sess = (id) => ({ user:{id,email:id+'@example.test',user_metadata:{}}, access_token:'token-'+id, expires_at:Date.now()/1000+3600 });
+  const answers = scoring.emptyAnswers();
+  for (const it of [...survey.MS_ITEMS, ...survey.JG_ITEMS, survey.TIEBREAK]) answers.bip[it.id]=3;
+  answers.scenes=[survey.SCENES[0].id]; for(const q of survey.ROLE_QUESTIONS) answers.roles[q.id]=0;
+  assert(scoring.isComplete(answers));
+  const progress = { profile:{entryYear:24,grade:3,semester:1}, taken:['course1','course2'], answers, result:scoring.computeResult(answers) };
+  const cleanup = () => { for (const id of timers) clearTimeout(id); };
+  return { store, api, ai, db, requests, trace, progress, sess, emit, delay, cleanup, setFailSave(v){failSave=v}, setFailRead(v){failRead=v}, setSessionError(e){sessionError=e}, deny(n){deny401=n}, refreshes:()=>refreshed, plans, storage, dbAt, stats:()=>({reads,writes,maxFlight}) };
+}
+(async()=>{
+  const h=harness(); const {store,api,ai,db,requests,trace,progress}=h;
+  try {
+    store.setState({...progress,user:{id:'A'}}); db.set('A',{...store.initialState(),profile:progress.profile});
+    api.startSync(); h.emit(h.sess('A'), 'INITIAL_SESSION');
+    await api.flushUserState();
+    assert.equal(db.get('A').taken.length,2); assert.equal(db.get('A').result.code,progress.result.code);
+    assert.equal(h.stats().reads,1); console.log('PASS A: synchronous auth callback, deferred hydration, same-account local progress preserved');
+    h.emit(h.sess('A'),'TOKEN_REFRESHED'); await h.delay(60); assert.equal(h.stats().reads,1); console.log('PASS A: token refresh does not rehydrate/overwrite state');
+    store.setState({taken:['one']}); const w1=api.flushUserState(); await h.delay(1); store.setState({taken:['one','two','three']}); const w2=api.flushUserState(); await Promise.all([w1,w2]); assert.equal(h.stats().maxFlight,1); assert.equal(db.get('A').taken.length,3); console.log('PASS B: serialized upserts preserve latest state');
+    h.setFailSave(true); store.setState({taken:['one','two']}); await ai.runAiPlan(); assert.equal(requests.length,4); assert.match(api.getSyncError(),/TEST/); console.log('PASS B/C: failed write is reported with its code but does not block AI');
+    h.setFailSave(false); requests.length=0; trace.length=0; await ai.runAiPlan({fresh:true}); assert.equal(requests.length,4); assert.equal(trace[0],'saved'); assert.equal(api.getSyncError(),null); assert.equal(db.get('A').taken.length,2); assert.equal(store.getState().plan.source,'ai'); console.log('PASS C: save precedes select/plan/explain, retry clears error');
+    requests.length=0; h.deny(1); await ai.runAiPlan({fresh:true}); assert.equal(h.refreshes(),1); assert.equal(requests.length,4); console.log('PASS C: rejected token is refreshed once and the call is retried');
+    const calls=requests.length; store.setState({answers:store.initialState().answers}); await assert.rejects(ai.runAiPlan({fresh:true}),e=>e.stage==='input'); assert.equal(requests.length,calls); console.log('PASS C: incomplete survey blocks AI');
+    db.set('B',{...store.initialState(),taken:['B-only']}); h.emit(h.sess('B')); await h.delay(20); assert.equal(store.getState().user.id,'B'); assert.equal(store.getState().taken[0],'B-only'); await api.flushUserState(); assert.equal(db.get('B').taken.length,1); console.log('PASS A/B: account switch isolates stored data');
+    h.emit(null,'SIGNED_OUT'); await h.delay(60); assert.equal(store.getState().user,null); assert.equal(await api.accessToken(),null); console.log('PASS A/C: signout clears account state and denies token');
+  } finally { h.cleanup(); }
+
+  // 새로 고칠 때 연결이 안 돼 '세션 없음'이 와도 로그아웃시키지 않는다
+  const n=harness();
+  try {
+    n.store.setState({...n.progress,user:{id:'A'}}); n.setSessionError({name:'AuthRetryableFetchError',status:0});
+    n.api.startSync(); n.emit(null,'INITIAL_SESSION'); await n.api.ensureSession(); await n.delay(60);
+    assert.equal(n.store.getState().user.id,'A'); assert.equal(n.store.getState().taken.length,2); assert(n.api.getSyncError()); console.log('PASS D: offline reload keeps the login and the answers');
+    n.setSessionError(null); n.emit(n.sess('A'),'TOKEN_REFRESHED'); await n.delay(60); await n.api.resync(); assert.equal(n.db.get('A').taken.length,2); assert.equal(n.api.getSyncError(),null); console.log('PASS D: reconnecting uploads the answers');
+  } finally { n.cleanup(); }
+
+  // user_state 를 못 읽어도 로그인은 된다. 읽기 전에는 쓰지 않는다
+  const r=harness();
+  try {
+    r.db.set('A',{...r.store.initialState(),...r.progress}); r.setFailRead(true);
+    r.api.startSync(); r.emit(r.sess('A')); await r.delay(60);
+    assert.equal(r.store.getState().user.id,'A'); assert.match(r.api.getSyncError(),/42501/);
+    r.store.setState({profile:{entryYear:25,grade:1,semester:1}}); await r.api.resync(); assert.equal(r.stats().writes,0);
+    r.setFailRead(false); await r.api.resync(); assert.equal(r.store.getState().result.code,r.progress.result.code); assert.equal(r.db.get('A').taken.length,2); console.log('PASS E: unreadable state does not block login or overwrite a finished survey');
+  } finally { r.cleanup(); }
+
+  // 세션이 만료돼도 못 올린 답은 남고, 같은 계정으로 들어오면 이어진다. 다른 계정에는 보이지 않는다
+  const x=harness();
+  try {
+    x.api.startSync(); x.emit(x.sess('A')); await x.delay(60); x.store.setState(x.progress); await x.api.flushUserState();
+    x.setFailSave(true); x.store.setState({taken:['1','2','3']}); x.emit(null,'SIGNED_OUT'); await x.delay(60);
+    assert.equal(x.store.getState().user,null); assert.equal(x.store.getState().taken.length,3); assert.match(x.api.getSyncError(),/만료/);
+    x.setFailSave(false); x.emit(x.sess('A')); await x.delay(60); await x.api.flushUserState(); assert.equal(x.db.get('A').taken.length,3); console.log('PASS F: expired session keeps unsaved answers for the same account');
+    x.setFailSave(true); x.store.setState({taken:['secret']}); x.emit(null,'SIGNED_OUT'); await x.delay(60); x.setFailSave(false); x.emit(x.sess('B')); await x.delay(60); assert.equal(x.store.getState().taken.length,0); console.log('PASS F: another account never sees them');
+  } finally { x.cleanup(); }
+
+  // 다른 기기에서 더 진행했으면 서버 것을 쓴다. 확정 플랜은 실패하면 다시 보낸다
+  const m=harness();
+  try {
+    m.api.startSync(); m.emit(m.sess('A')); await m.delay(60); m.store.setState(m.progress); await m.api.flushUserState();
+    m.db.set('A',{...m.db.get('A'),taken:['p1','p2','p3','p4']}); m.dbAt.set('A','2030-01-01T00:00:00+00:00');
+    m.emit(null,'SIGNED_OUT'); await m.delay(60); m.emit(m.sess('A')); await m.delay(60); assert.equal(m.store.getState().taken.length,4); console.log('PASS G: newer answers from another device win over a clean local copy');
+    m.store.setState({saved:{at:'t',persona:'industry',plan:{main:'industry',semesters:[]},changes:0}}); m.setFailSave(true); await m.api.exportPlan(); assert.match(m.api.getSyncError(),/플랜/);
+    m.setFailSave(false); await m.api.resync(); assert.equal(m.plans.length,1); assert.equal(m.api.getSyncError(),null); console.log('PASS G: failed plan save is reported and resent');
+  } finally { m.cleanup(); }
+
+  // 미리 시작한 추천을 로딩 화면이 이어받는다. 도중에 입력이 바뀌면 새 입력으로 다시 시작한다
+  const l=harness();
+  try {
+    l.api.startSync(); l.emit(l.sess('A')); await l.delay(60); l.store.setState(l.progress);
+    const first=l.ai.runAiPlan(); assert.equal(l.ai.runAiPlan(),first); await first; assert(l.ai.hasAiPlan()); console.log('PASS H: a second caller joins the running plan and sees it finish');
+    const old=l.ai.runAiPlan({fresh:true}); l.store.setState({taken:['course3']}); const now=l.ai.runAiPlan(); assert.notEqual(now,old);
+    await assert.rejects(old); await now; assert(l.ai.hasAiPlan()); assert.equal(l.store.getState().ai.error,null); console.log('PASS H: changed input starts a new plan instead of waiting for the old one');
+  } finally { l.cleanup(); }
+})().catch(e=>{console.error(e);process.exitCode=1;});

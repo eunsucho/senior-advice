@@ -1,0 +1,6 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": { "allowImportingTsExtensions": true, "noEmit": true, "types": ["vite/client"], "composite": false, "incremental": false },
+  "include": ["functions/_shared/**/*.ts", "functions/_shared/**/*.d.mts", "../src/**/*.ts", "../src/**/*.tsx"],
+  "exclude": ["functions/_shared/serve.ts", "functions/_shared/supabase-store.ts"]
+}

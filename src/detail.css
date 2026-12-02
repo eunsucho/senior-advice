@@ -1,0 +1,60 @@
+/* 과목·비교과 상세. 위 그림이 펼쳐지고 그 위로 흰 종이가 올라온다. 하트는 종이 모서리에 걸친다 */
+.dt { min-height: 100dvh; display: flex; flex-direction: column; background: #fff; }
+.dt-hero { position: relative; flex: none; overflow: hidden; background: var(--key-4); }
+.dt-back { position: absolute; z-index: 2; left: 12px; top: 10px; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: #fff; }
+.dt-hero.course { height: 236px; }
+.dt-hero.course > img { position: absolute; right: 78px; top: 46px; width: 128px; }
+.dt-hero-t { position: absolute; z-index: 1; left: 24px; bottom: 50px; width: calc(100% - 226px); }
+.dt-hero-t p { font-size: 14px; font-weight: 700; color: var(--key-text); }
+.dt-hero-t h1 { margin-top: 4px; font-size: 25px; line-height: 1.3; font-weight: 800; letter-spacing: -.02em; word-break: keep-all; overflow-wrap: anywhere; }
+.dt-hero-t h1.long { font-size: 18px; }
+.dt-hero.act { height: min(46dvh, 350px); }
+.dt-hero.act img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+.dt-sheet { position: relative; flex: 1; margin-top: -26px; padding: 26px 24px 48px; border-radius: 26px 26px 0 0; background: #fff; animation: dt-up .5s .06s cubic-bezier(.2, .8, .25, 1) both; }
+.dt-sheet.bar { padding-bottom: calc(104px + env(safe-area-inset-bottom)); }
+@keyframes dt-up { from { transform: translateY(70px); } to { transform: none; } }
+.dt-like { position: absolute; right: 24px; top: -28px; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: #6f7688; box-shadow: 0 4px 14px rgba(38, 48, 92, .18); transition: background .2s, color .2s; }
+.dt-like.on { background: var(--key); color: #fff; }
+.dt-like.on svg { animation: dot-pop .4s cubic-bezier(.3, 1.5, .5, 1); }
+.dt-sheet h1 { padding-right: 8px; font-size: 25px; line-height: 1.35; font-weight: 800; letter-spacing: -.02em; word-break: keep-all; }
+.dt-tags { display: flex; flex-wrap: wrap; gap: 4px 12px; padding-right: 72px; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--sub); }
+.dt-tags .key { font-weight: 700; color: var(--key-text); }
+.dt-sheet h1 + .dt-tags { margin-top: 6px; padding-right: 0; }
+.dt-sheet section { padding: 22px 0; border-bottom: 1px solid var(--line); }
+.dt-sheet section:last-of-type { border-bottom: 0; }
+.dt-sheet h2 { margin-bottom: 8px; font-size: 17px; line-height: 1.4; font-weight: 700; }
+.dt-sheet section > p { font-size: 15px; line-height: 1.65; color: #3a3e48; word-break: keep-all; overflow-wrap: anywhere; }
+.dt-goals { margin: 14px 0 0; padding: 0; list-style: none; counter-reset: g; display: grid; gap: 9px; }
+.dt-goals li { position: relative; padding-left: 30px; font-size: 14.5px; line-height: 22px; word-break: keep-all; counter-increment: g; }
+.dt-goals li::before { content: counter(g); position: absolute; left: 0; top: 1px; width: 20px; height: 20px; border-radius: 50%; background: var(--key-3); color: var(--key-text); text-align: center; font-size: 12px; line-height: 20px; font-weight: 700; }
+
+/* 한 학기 흐름: 막대가 길수록 오래 다룬다 */
+.dt-part + .dt-part { margin-top: 18px; }
+.dt-part h3 { margin-bottom: 4px; font-size: 13.5px; font-weight: 700; color: var(--key-text); }
+.dt-part ul { margin: 0; padding: 0; list-style: none; }
+.dt-part li { display: grid; grid-template-columns: 64px 1fr 72px; align-items: center; min-height: 36px; font-size: 14.5px; line-height: 1.4; }
+.dt-part small { font-size: 13px; color: var(--sub); }
+.dt-part i { height: 8px; border-radius: 4px; background: var(--key-4); overflow: hidden; }
+.dt-part i b { display: block; height: 100%; border-radius: 4px; background: var(--key-2); }
+
+.dt-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+.dt-chips span { display: inline-flex; align-items: center; gap: 5px; padding: 7px 12px; border-radius: 17px; background: var(--surface); font-size: 14px; line-height: 20px; font-weight: 500; }
+.dt-chips .ok { background: var(--key-3); color: var(--key-text); font-weight: 700; }
+.dt-chips small { font-size: 12px; font-weight: 500; }
+.dt-info { margin: 0; display: grid; gap: 9px; font-size: 14.5px; line-height: 1.5; }
+.dt-info div { display: grid; grid-template-columns: 62px 1fr; }
+.dt-info dt { color: var(--sub); }
+.dt-info dd { margin: 0; word-break: keep-all; overflow-wrap: anywhere; }
+.dt-src { font-size: 12.5px; color: var(--sub); }
+.dt-empty { padding: 80px 24px; color: var(--sub); }
+
+/* 비교과: 시기와 방식 두 칸, 아래 고정된 링크 칸 */
+.dt-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 16px 0 0; }
+.dt-facts div { padding: 12px 14px; border-radius: 14px; background: var(--surface); }
+.dt-facts dt { font-size: 12.5px; color: var(--sub); }
+.dt-facts dd { margin: 2px 0 0; font-size: 15px; line-height: 1.4; font-weight: 700; word-break: keep-all; }
+.dt-bar { position: fixed; z-index: 15; left: 50%; bottom: 0; transform: translateX(-50%); width: 100%; max-width: 430px; padding: 12px 24px calc(14px + env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid var(--line); }
+.dt-bar .btn { display: flex; align-items: center; justify-content: center; text-decoration: none; }
+.dt-bar p { height: 52px; border-radius: 16px; border: 1.5px dashed #cdd2dd; display: grid; place-items: center; font-size: 14.5px; color: var(--sub); }
+@media (prefers-reduced-motion: reduce) { html:not(.motion-ok) .dt-sheet { animation: none; } }
