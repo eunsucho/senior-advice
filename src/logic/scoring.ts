@@ -105,13 +105,13 @@ export function computeResult(a: Answers): Result {
   const ms = sum(MS_ITEMS, a);
   const jg = sum(JG_ITEMS, a);
   const sQ1 = itemScore(MS_ITEMS[0], a.bip.Q1) ?? 0;
-  const sQ7 = itemScore(JG_ITEMS[0], a.bip.Q7) ?? 0;
 
   const app: 'M' | 'S' = ms.s > 0 ? 'M' : ms.s < 0 ? 'S' : sQ1 < 0 ? 'S' : 'M';
 
   const tbNeed = jg.n === JG_ITEMS.length && Math.abs(jg.s) <= 2;
   const tb = tbNeed ? itemScore(TIEBREAK, a.bip[TIEBREAK.id]) ?? 0 : 0;
-  const car: 'J' | 'G' = tb > 0 ? 'J' : tb < 0 ? 'G' : jg.s > 0 ? 'J' : jg.s < 0 ? 'G' : sQ7 < 0 ? 'G' : 'J';
+  // 추가 문항도 가운데고 합계도 0이면 취업(현직자 선배)으로 본다
+  const car: 'J' | 'G' = tb > 0 ? 'J' : tb < 0 ? 'G' : jg.s < 0 ? 'G' : 'J';
 
   const pick = (items: BipolarItem[], id: string) => items.find((i) => i.id === id)!;
   const appLevel = level(ms.s, inconsistent(a, pick(MS_ITEMS, CONSISTENCY_PAIRS.app[0]), pick(MS_ITEMS, CONSISTENCY_PAIRS.app[1])));

@@ -33,6 +33,11 @@ describe('computeResult (검사 v6 판정)', () => {
     expect(r).toMatchObject({ appSum: -5, carSum: 0, car: 'G', type: 'GS', field: 'X', role1: 'P', role2: 'K', usedTiebreak: true, carLevel: 1, appLevel: 2 });
   });
 
+  it('추가 문항도 가운데고 진로 합계가 0이면 취업', () => {
+    const a = make([2, 2, 2, 2, 2], [1, 1, 2, 2, 2], ['SC04', 'SC09'], [0, 2], 2); // Q7은 대학원 쪽, Q8은 취업 쪽
+    expect(computeResult(a)).toMatchObject({ carSum: 0, car: 'J' });
+  });
+
   it('SC07을 고르고 웹이면 데이터·백엔드 보조 태그', () => {
     const r = computeResult(make([4, 0, 4, 0, 4], [4, 0, 4, 0, 0], ['SC03', 'SC07', 'SC08'], [2, 2]));
     expect(r.field).toBe('W');
@@ -46,7 +51,7 @@ describe('computeResult (검사 v6 판정)', () => {
     expect(isComplete(a)).toBe(true);
     const r = computeResult(a);
     expect(r.field).toBe('S');
-    expect(r.type).toBe('JM'); // 합계 0 → Q1 반반 → M, 진로 0 → Q7 반반 → J
+    expect(r.type).toBe('JM'); // 합계 0 → Q1 반반 → M, 진로 0 → J
   });
 
   it('반대로 묻는 쌍(Q1↔Q4)이 정반대 끝이면 선명도 한 단계 낮춤', () => {
