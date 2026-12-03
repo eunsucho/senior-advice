@@ -11,16 +11,16 @@ const ONE_LINE: Record<TypeCode, string> = {
   GS: '주어진 연구 문제를\n끝까지 파고들어요',
 };
 
-/** 결과 화면 아래 「4가지 유형」 — 옆으로 넘기는 카드. 내 유형이 맨 앞에 오고 테두리로 표시 */
+/** 결과 화면 아래 「다른 유형 보기」 — 옆으로 넘기는 카드. 내 유형은 위에서 이미 봤으므로 뺀다 */
 export function TypeCards({ mine }: { mine: TypeCode }) {
-  const list = [mine, ...ORDER.filter((c) => c !== mine)];
+  const list = ORDER.filter((c) => c !== mine);
   const [page, setPage] = useState(0);
   const ref = useRef<HTMLDivElement>(null);
 
   return (
     <section className="types">
       <div className="types-head">
-        <h2 className="h3">4가지 유형</h2>
+        <h2 className="h3">다른 유형 보기</h2>
         <span className="sub">옆으로 넘겨 보기</span>
       </div>
       <div
@@ -35,14 +35,13 @@ export function TypeCards({ mine }: { mine: TypeCode }) {
         {list.map((code) => {
           const t = TYPES[code];
           return (
-            <article key={code} className={`type-card${code === mine ? ' mine' : ''}`}>
+            <article key={code} className="type-card">
               <div className="type-art" style={{ background: t.heroBg }}>
                 <img src={`img/${code}.webp`} alt="" />
               </div>
               <div className="type-name">
                 <b>{t.name}</b>
                 <span className="type-code" style={{ color: t.accent }}>{code}</span>
-                {code === mine && <span className="type-mine">내 유형</span>}
               </div>
               <p className="type-axis">{t.axis}</p>
               <p className="type-one">{ONE_LINE[code]}</p>

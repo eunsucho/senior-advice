@@ -5,6 +5,7 @@ import App from './App';
 import { ensureSession, startSync } from './lib/supabase';
 import './styles.css';
 import './key.css';
+import './opener.css';
 import { readNowParam } from './lib/term';
 import { setState } from './state/store';
 

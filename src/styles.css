@@ -318,7 +318,7 @@ img { display: block; }
 .ring .seg { transition: stroke .3s; }
 .ring .seg.off { stroke: var(--line); }
 .ring .seg.on.base { stroke: var(--ink); }
-.ring .seg.on.pick { stroke: #4a6fd8; }
+.ring .seg.on.pick { stroke: #14235c; }
 .ring .seg.on { animation: seg-in .6s cubic-bezier(.2,.9,.25,1.1) both; }
 @keyframes seg-in { from { stroke-dasharray: 0 999; } }
 .ring-c { position: absolute; top: 0; left: 50%; width: 104px; height: 104px; margin-left: -52px; display: grid; place-items: center; }
@@ -330,7 +330,7 @@ img { display: block; }
 .legend span { display: inline-flex; align-items: center; gap: 5px; }
 .legend i { width: 10px; height: 10px; border-radius: 3px; }
 .legend i.base { background: var(--ink); }
-.legend i.pick { background: #4a6fd8; }
+.legend i.pick { background: #14235c; }
 .legend i.off { background: var(--line); }
 .taken-toggle { display: flex; align-items: center; gap: 8px; text-align: left; }
 .taken-groups { display: flex; flex-direction: column; gap: 14px; margin-top: -4px; }
@@ -338,7 +338,7 @@ img { display: block; }
 .tg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .tg-card { background: var(--surface); border-radius: 14px; padding: 12px 14px; min-height: 58px; display: flex; flex-direction: column; justify-content: center; gap: 4px; animation: rise .4s cubic-bezier(.2,.9,.25,1.1) both; }
 .tg-card b { font-size: 14px; line-height: 1.35; word-break: keep-all; }
-.tg-card small { font-size: 11px; color: #4a6fd8; font-weight: 700; }
+.tg-card small { font-size: 11px; color: #14235c; font-weight: 700; }
 .rec { display: flex; gap: 14px; padding: 16px 0; }
 .rec + .rec { border-top: 1px solid var(--line); }
 .rank { flex: none; width: 30px; font-size: 22px; font-weight: 800; color: var(--line2); text-align: center; line-height: 1.15; letter-spacing: -0.03em; }
@@ -347,11 +347,11 @@ img { display: block; }
 .rec-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .rec-head b { font-size: 16px; font-weight: 700; margin-right: 2px; }
 .pill { font-size: 11px; font-weight: 700; padding: 3px 7px; border-radius: 6px; background: var(--soft); color: var(--why); white-space: nowrap; }
-.pill.cat-전공코어 { background: #e8edfb; color: #3651a8; }
+.pill.cat-전공코어 { background: #e9edf5; color: #14235c; }
 .pill.cat-기초필수 { background: #1d1f24; color: #fff; }
 .pill.cat-전공실험 { background: #fbefdc; color: #a5600f; }
 .pill.cat-학석공통, .pill.cat-프로젝트, .pill.cat-창업, .pill.cat-교양 { background: #eceef2; color: #4b5260; }
-.pill.tenk { background: #e3efdb; color: var(--green-text); }
+.pill.tenk { background: #e9f7c0; color: var(--green-text); }
 .rec-why { font-size: 14px; color: var(--why); line-height: 1.55; margin-top: 6px; word-break: keep-all; }
 
 /* ── 비교과: 졸업 요건 카드 (작게, 추천 시기·이유가 먼저 보이게) ── */
@@ -452,7 +452,7 @@ img { display: block; }
 .wheel-item.on { font-size: 21px; font-weight: 800; color: var(--ink); }
 
 /* ── 선배 색 ── */
-.p-industry { --pc: #3651a8; --pc-bg: #e8edfa; }
+.p-industry { --pc: #14235c; --pc-bg: #e9edf5; }
 .p-grad { --pc: #a5600f; --pc-bg: #fbefdc; }
 
 /* ── 15 선배가 추천하는 학기 계획: 학기 단계 + 설명 + 옆으로 넘기는 카드(채팅 카드와 같은 모양) ── */
@@ -571,7 +571,7 @@ img { display: block; }
 .ob-row { display: flex; align-items: center; gap: 10px; background: var(--surface); border-radius: 14px; padding: 12px 14px; box-shadow: 0 6px 14px rgba(28,31,36,.06); }
 .ob-row b { font-size: 18px; font-weight: 800; width: 16px; }
 .ob-row span { flex: 1; font-size: 13.5px; font-weight: 700; white-space: nowrap; }
-.ob-row small { font-size: 10.5px; font-weight: 700; color: #3651a8; background: #e8edfa; border-radius: 5px; padding: 2px 5px; }
+.ob-row small { font-size: 10.5px; font-weight: 700; color: #14235c; background: #e9edf5; border-radius: 5px; padding: 2px 5px; }
 .ob-tiles { position: absolute; left: 0; top: 20px; display: flex; flex-direction: column; gap: 10px; width: 54%; }
 .ob-tile { display: flex; align-items: center; gap: 10px; border-radius: 18px; padding: 12px; }
 .ob-tile img { width: 64px; height: 64px; }
@@ -658,22 +658,22 @@ img { display: block; }
 .pt-sec { margin-top: 22px; }
 .pt-head { display: flex; justify-content: space-between; align-items: center; margin: 0 2px 10px; }
 .pt-head h2 { display: flex; align-items: center; gap: 8px; }
-.pt-ic { width: 28px; height: 28px; border-radius: 9px; background: #e8edfa; display: grid; place-items: center; font-size: 15px; }
-.pt-ic.act { background: #e3efdb; }
+.pt-ic { width: 28px; height: 28px; border-radius: 9px; background: #e9edf5; display: grid; place-items: center; font-size: 15px; }
+.pt-ic.act { background: #e9f7c0; }
 .pt-count { font-size: 13px; color: var(--sub); }
 .pt-count b { color: var(--ink); font-size: 15px; }
 .pt-row { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: var(--pad); scrollbar-width: none; margin: 0 calc(-1 * var(--pad)); padding: 2px var(--pad) 10px; }
 .pt-row::-webkit-scrollbar { display: none; }
 .pt-card { flex: 0 0 148px; min-height: 150px; scroll-snap-align: start; background: var(--surface); border-radius: 20px; padding: 14px 14px 12px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 6px 16px rgba(28,31,36,.05); border: 1.5px solid transparent; transition: border-color .2s, background .2s; }
-.pt-card.act { background: #f1f7ec; }
+.pt-card.act { background: #f4fbe0; }
 .pt-card.now { border-color: var(--ink); }
 .pt-term { align-self: flex-start; font-size: 11px; font-weight: 800; color: var(--why); background: var(--soft); border-radius: 6px; padding: 3px 7px; }
 .pt-card.now .pt-term { background: var(--ink); color: #fff; }
-.pt-card.act .pt-term { background: #e3efdb; color: var(--green-text); }
+.pt-card.act .pt-term { background: #e9f7c0; color: var(--green-text); }
 .pt-card.act.now .pt-term { background: var(--green); color: #fff; }
 .pt-card b { flex: 1; font-size: 15.5px; font-weight: 800; line-height: 1.35; word-break: keep-all; }
 .pt-check { height: 34px; border-radius: 11px; background: var(--soft); font-size: 12.5px; font-weight: 700; color: var(--why); display: flex; align-items: center; justify-content: center; gap: 4px; transition: background .2s, color .2s; }
-.pt-card.act .pt-check { background: #e3efdb; color: var(--green-text); }
+.pt-card.act .pt-check { background: #e9f7c0; color: var(--green-text); }
 .pt-card.on .pt-check { background: var(--ink); color: #fff; }
 .pt-card.act.on .pt-check { background: var(--green); color: #fff; }
 .pt-card.on b { color: var(--sub); }
@@ -688,7 +688,7 @@ img { display: block; }
 /* 비교과: 공고 링크 */
 .act-a { display: block; color: inherit; text-decoration: none; }
 .act-a:active { opacity: .7; }
-.act-link { display: inline-block; margin-top: 8px; font-size: 12.5px; font-weight: 700; color: #3651a8; }
+.act-link { display: inline-block; margin-top: 8px; font-size: 12.5px; font-weight: 700; color: #14235c; }
 
 /* 졸업요건: 링 3개 (전공코어 · 전공심화 · 1만라인) */
 .rings { grid-template-columns: repeat(3, 1fr); gap: 4px; }

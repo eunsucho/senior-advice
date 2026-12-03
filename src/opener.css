@@ -1,0 +1,15 @@
+/* 추천 화면 표지 */
+.op { position: absolute; inset: 0; z-index: 60; display: grid; place-items: center; padding-bottom: 8%; background: #fff; cursor: pointer; user-select: none; -webkit-user-select: none; }
+.op-box { position: relative; width: 100%; max-width: 400px; padding: 112px 0 100px; display: grid; justify-items: center; }
+.op-box svg { position: absolute; animation: op-in .4s ease-out backwards; animation-delay: calc(.4s + .26s * var(--i)); }
+.op h1 { display: grid; font-size: 26px; line-height: 1.42; font-weight: 700; letter-spacing: -.03em; white-space: pre; }
+.op h1 > span { grid-area: 1 / 1; }
+.op-ghost { visibility: hidden; }
+.op b { font-weight: inherit; color: var(--name); }
+.op i { display: inline-block; width: 2px; height: 1em; margin: 0 -5px 0 3px; vertical-align: -.12em; background: var(--name); }
+.op i.rest { animation: op-blink .9s steps(1) infinite; }
+@keyframes op-in { from { opacity: 0; transform: translateY(8px) scale(.9); } }
+@keyframes op-blink { 50% { opacity: 0; } }
+.op.out { pointer-events: none; animation: op-out .32s ease-in both; }
+@keyframes op-out { to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { html:not(.motion-ok) .op, html:not(.motion-ok) .op * { animation: none !important; } }

@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Cta, TopBar } from '../components/ui';
 import { JobCards } from '../components/JobCards';
-import { FIELD_GUIDE, SUB_GUIDE } from '../data/fieldGuide';
+import { FIELD_GUIDE, SUB_GUIDE, SUB_NAME } from '../data/fieldGuide';
 import { FIELDS, ROLES, TYPES } from '../data/profiles';
 import { AI_ENABLED, hasAiPlan, runAiPlan } from '../lib/aiPlan';
 import { axisAt, LEVEL_NAME, neighborTypes } from '../logic/scoring';
@@ -16,8 +16,8 @@ export default function ResultScreen() {
   const t = TYPES[r.type];
   const f = FIELDS[r.field];
   // 사분면 위치: 가로 = 취업(왼쪽)↔대학원(오른쪽), 세로 = 문제 정의(위)↔문제 해결(아래)
-  const x = 50 - (axisAt(r.carSum, r.car === 'J') / 10) * 36;
-  const y = 50 - (axisAt(r.appSum, r.app === 'M') / 10) * 36;
+  const x = 50 - (axisAt(r.carSum, r.car === 'J') / 10) * 30;
+  const y = 50 - (axisAt(r.appSum, r.app === 'M') / 10) * 30;
   const nb = neighborTypes(r);
 
   // 라이브 모드: 결과를 읽는 동안 AI 1차 선택을 미리 시작한다 (교과목 가이드·선배 플랜이 이어받는다)
@@ -27,8 +27,8 @@ export default function ResultScreen() {
 
   return (
     <div className="screen flush">
+      <TopBar title="검사 결과" right="1 / 3" bg={t.heroBg} />
       <div style={{ background: t.heroBg }}>
-        <TopBar title="검사 결과" right="1 / 3" transparent />
         <div className="hero">
           <p style={{ color: t.accent, fontSize: 14, fontWeight: 500, marginTop: 6 }}>나의 SW 유형</p>
           <h1 style={{ fontSize: 46, fontWeight: 900, letterSpacing: '-0.02em', display: 'flex', alignItems: 'baseline', gap: 12, marginTop: 4 }}>
@@ -42,16 +42,17 @@ export default function ResultScreen() {
             <div className="quad" aria-label="내 위치">
               <span style={{ position: 'absolute', top: 8, left: 0, right: 0, textAlign: 'center' }}>문제 정의</span>
               <span style={{ position: 'absolute', bottom: 8, left: 0, right: 0, textAlign: 'center' }}>문제 해결</span>
-              <span style={{ position: 'absolute', left: 6, top: '42%' }}>취업</span>
-              <span style={{ position: 'absolute', right: 6, top: '42%' }}>대학원</span>
+              <span style={{ position: 'absolute', left: 8, top: '50%', transform: 'translateY(-50%)' }}>취업</span>
+              <span style={{ position: 'absolute', right: 8, top: '50%', transform: 'translateY(-50%)' }}>대학원</span>
               <i className="vx" />
               <i className="hx" />
               <i className="pt" style={{ left: `${x}%`, top: `${y}%`, background: t.accent }} />
-              {/* 점이 위쪽 끝이면 꼬리표를 아래에, 좌우 끝이면 안쪽으로 */}
-              <b className={`pt-tag${y < 34 ? ' below' : ''}`} style={{ left: `${Math.max(22, Math.min(78, x))}%`, top: `${y}%`, background: t.accent }}>
-                나의 위치
-              </b>
             </div>
+            {/* 이름표를 점에 붙이면 축 이름을 가려서 그림 아래에 따로 적는다 */}
+            <p className="pt-key">
+              <i style={{ background: t.accent }} />
+              나의 위치
+            </p>
             <div className="res-char">
               <i className="char-shadow" />
               <img src={`img/${t.code}.webp`} alt={t.name} />
@@ -75,7 +76,7 @@ export default function ResultScreen() {
         <section className="card card-pad" style={{ padding: '4px 20px' }}>
           <div className="kv"><span className="sub" style={{ fontSize: 14 }}>진로</span><b>{r.car === 'J' ? '취업' : '대학원'} · {LEVEL_NAME[r.carLevel]}</b></div>
           <div className="kv"><span className="sub" style={{ fontSize: 14 }}>문제 접근</span><b>{r.app === 'M' ? '문제 정의형' : '문제 해결형'} · {LEVEL_NAME[r.appLevel]}</b></div>
-          <div className="kv"><span className="sub" style={{ fontSize: 14 }}>분야</span><b>{f.name}{r.tags.length ? ` · ${r.tags.join(', ')}` : ''}</b></div>
+          <div className="kv"><span className="sub" style={{ fontSize: 14 }}>분야</span><b>{f.name}{r.tags.length ? ` · ${r.tags.map((t) => SUB_NAME[t]).join(', ')}` : ''}</b></div>
           <div className="kv"><span className="sub" style={{ fontSize: 14 }}>맡고 싶은 역할</span><b>{ROLES[r.role1].name}{r.role2 ? ` · ${ROLES[r.role2].name}` : ''}</b></div>
         </section>
 
@@ -90,12 +91,12 @@ export default function ResultScreen() {
 
         <section className="card card-pad" style={{ padding: 20 }}>
           <h2 className="h3">{f.name}, 어떤 분야인가요?</h2>
-          <p className="fg-what">{FIELD_GUIDE[r.field].what}</p>
+          <p className="fg-what">{FIELD_GUIDE[r.field]}</p>
           {r.tags.length > 0 && (
             <dl className="fg">
               {r.tags.map((tag) => (
                 <div key={tag}>
-                  <dt>{tag}</dt>
+                  <dt>{SUB_NAME[tag]}</dt>
                   <dd>{SUB_GUIDE[tag]}</dd>
                 </div>
               ))}

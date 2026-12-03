@@ -10,7 +10,7 @@ const CH = 26;
 const ROW = 31;
 const HEAD = 32;
 
-/** 학기를 옆으로 늘어놓은 한눈 보기. 색은 지금 보는 학기를 가리킬 때만 쓰고, 비교과는 칸 없이 글자만 둔다. 학기를 누르면 아래 카드가 그 학기로 바뀐다 */
+/** 학기를 옆으로 늘어놓은 한눈 보기. 색은 지금 보는 학기에만 쓴다. 그 학기의 교과는 파란 테두리, 비교과는 흰 칸으로 아래 카드와 맞춘다. 학기를 누르면 아래 카드가 그 학기로 바뀐다 */
 export function PlanMap({ plan, page, onPage }: { plan: SeniorPlan; page: number; onPage: (i: number) => void }) {
   const ref = useRef<HTMLDivElement>(null);
   const rows = Math.max(...plan.semesters.map((s) => s.items.length));

@@ -1,11 +1,12 @@
 // E 로드맵: 위는 과목 로드맵(층 = 코어 → 심화 → 실험 순, 진할수록 먼저), 아래는 좌우로 넘기는 폴더 카드.
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as RPointerEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { Opener } from '../components/Opener';
 import { COURSES, tileName, type Category, type Course, type Term } from '../data/catalog';
-import { SENIORS, type Persona } from '../data/profiles';
+import { FIELDS, SENIORS, type Persona } from '../data/profiles';
 import { SYLLABI } from '../data/syllabus';
 import { currentTerm, termLabel } from '../logic/plan';
-import { toggleReact, useApp } from '../state/store';
+import { getState, markGuided, toggleReact, useApp } from '../state/store';
 import { Heart, type Rec } from './Variants';
 import { openCourse, reduceMotion } from './variant';
 
@@ -37,6 +38,72 @@ interface Cell {
 const topFor = (m: HTMLElement, c: Cell) =>
   c.y - HEAD >= m.scrollTop && c.y + CH + 4 <= m.scrollTop + m.clientHeight ? m.scrollTop : c.y - HEAD - (m.clientHeight - HEAD - CH) / 2;
 
+const focusOnce = (el: HTMLElement | null) => el?.focus({ preventScroll: true });
+
+/** 자세히 보기와 좋아요가 무엇인지 한 번만 알려 준다. 두 버튼 자리만 밝게 남긴다 */
+function ButtonTips({ card, onClose }: { card: () => HTMLElement | undefined; onClose: () => void }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [at, setAt] = useState<{ w: number; h: number; like: DOMRect; more: DOMRect } | null>(null);
+  useLayoutEffect(() => {
+    const measure = () => {
+      const o = ref.current!.getBoundingClientRect();
+      const of = (sel: string) => {
+        const b = card()!.querySelector(sel)!.getBoundingClientRect();
+        return new DOMRect(b.x - o.x, b.y - o.y, b.width, b.height);
+      };
+      setAt({ w: o.width, h: o.height, like: of('.rm-like'), more: of('.rm-more-btn') });
+    };
+    measure();
+    // 카드가 아직 올라오는 중이거나 화면 크기가 바뀌면 다시 잰다
+    const ro = new ResizeObserver(measure);
+    ro.observe(card()!);
+    ro.observe(ref.current!);
+    return () => ro.disconnect();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  const hole = (b: DOMRect, pad: number) => {
+    const [x, y, w, h] = [b.x - pad, b.y - pad, b.width + pad * 2, b.height + pad * 2];
+    const r = h / 2;
+    return `M${x + r} ${y}h${w - h}a${r} ${r} 0 0 1 0 ${h}h${h - w}a${r} ${r} 0 0 1 0 ${-h}z`;
+  };
+  return (
+    <div className="rm-tips" ref={ref} role="dialog" aria-label="버튼 안내" onClick={onClose}>
+      {at && (
+        <>
+          <svg width={at.w} height={at.h} aria-hidden>
+            <path fillRule="evenodd" d={`M0 0H${at.w}V${at.h}H0Z${hole(at.like, 4)}${hole(at.more, 2)}`} />
+          </svg>
+          <i className="rm-ring" style={{ left: at.like.x - 4, top: at.like.y - 4, width: at.like.width + 8, height: at.like.height + 8 }} />
+          <i className="rm-ring" style={{ left: at.more.x - 2, top: at.more.y - 2, width: at.more.width + 4, height: at.more.height + 4 }} />
+          <div className="rm-tip r" style={{ right: at.w - at.like.right - 4, bottom: at.h - at.like.top + 18 }}>
+            <i>
+              <Heart on size={18} />
+            </i>
+            <p>
+              <b>좋아요</b>
+              저장하고 학기 계획에 먼저 넣어요
+            </p>
+          </div>
+          <div className="rm-tip" style={{ left: at.more.left - 2, bottom: at.h - at.more.top + 16 }}>
+            <i>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden>
+                <path d="M6 3.5h8.5L19 8v12.5H6zM9.5 12h6M9.5 16h6" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </i>
+            <p>
+              <b>{card()!.querySelector('.rm-more-btn')!.textContent}</b>
+              강의 상세 자료를 볼 수 있어요
+            </p>
+          </div>
+          <button style={{ top: at.more.bottom + 12 > at.h - 48 ? at.more.top - 2 : at.more.bottom + 12 }} ref={focusOnce}>
+            확인
+          </button>
+        </>
+      )}
+    </div>
+  );
+}
+
 /** 상세 화면에 다녀와도 보던 카드로 돌아오게 */
 let lastIndex = 0;
 
@@ -53,6 +120,20 @@ export function RoadmapView({ recs: ranked, palette }: { recs: Rec[]; palette: s
   const details = useApp((s) => s.ai?.details);
   const persona: Persona = useApp((s) => (s.result?.car === 'G' ? 'grad' : 'industry'));
   const now = profile ? currentTerm(profile) : '3-1';
+  const result = useApp((s) => s.result);
+
+  // 첫 안내: 학과 로드맵만 크게(intro) → 색칠한 과목을 누르면 줄어들며 카드가 올라오고(shrink) → 버튼 설명(tips)
+  const [phase, setPhase] = useState<'intro' | 'shrink' | 'tips' | ''>(() => (getState().guided.includes('roadmap') ? '' : 'intro'));
+  const intro = phase === 'intro';
+  const [opening] = useState(intro);
+  const [covered, setCovered] = useState(intro);
+  /** 로드맵을 크게 볼 때의 세로 배율 */
+  const [zoom, setZoom] = useState(1);
+  useEffect(() => {
+    if (phase !== 'shrink') return;
+    const t = window.setTimeout(() => setPhase('tips'), reduceMotion() ? 0 : 900);
+    return () => window.clearTimeout(t);
+  }, [phase]);
 
   const [idx, setIdx] = useState(() => Math.min(lastIndex, recs.length - 1));
   const [open, setOpen] = useState<Record<string, boolean>>({});
@@ -61,6 +142,7 @@ export function RoadmapView({ recs: ranked, palette }: { recs: Rec[]; palette: s
 
   // ── 로드맵 배치 ──
   const { layers, cells, height } = useMemo(() => {
+    const row = ROW * zoom;
     const recIds = new Set(recs.map((r) => r.course.id));
     const tk = new Set(taken);
     const cells: Record<string, Cell> = {};
@@ -84,17 +166,17 @@ export function RoadmapView({ recs: ranked, palette }: { recs: Rec[]; palette: s
         const x = LEFT + 4 + ci * (CW + GAP);
         const shown = list.length > limit ? list.slice(0, limit - 1) : list;
         shown.forEach((course, ri) => {
-          cells[course.id] = { course, x, y: top + 5 + ri * ROW };
+          cells[course.id] = { course, x, y: top + 5 + ri * row };
         });
-        if (shown.length < list.length) more.push({ x, y: top + 5 + shown.length * ROW, n: list.length - shown.length });
+        if (shown.length < list.length) more.push({ x, y: top + 5 + shown.length * row, n: list.length - shown.length });
       });
-      const h = limit * ROW + 5;
+      const h = limit * row + 5;
       const out = { ...l, top, h, more };
       top += h + 4;
       return [out];
     });
     return { layers, cells, height: top };
-  }, [recs, taken, open]);
+  }, [recs, taken, open, zoom]);
   const width = LEFT + 4 + TERMS.length * (CW + GAP);
 
   /** 지금 과목과 선수과목 관계인 추천·이수 과목을 잇는 선 */
@@ -183,6 +265,7 @@ export function RoadmapView({ recs: ranked, palette }: { recs: Rec[]; palette: s
     const measure = () => {
       const total = boxRef.current!.parentElement!.clientHeight;
       // 기본 높이: 로드맵 층이 다 보이고 남는 만큼. 작은 폰에서도 글이 읽히게 46%와 262px 는 지킨다
+      if (intro) setZoom(Math.max(1, Math.min(1.5, (total - 176) / height)));
       setFit({ small: Math.min(400, Math.max(total * 0.46, 262, total - height - 4)), large: total * 0.78 });
     };
     measure();
@@ -256,11 +339,11 @@ export function RoadmapView({ recs: ranked, palette }: { recs: Rec[]; palette: s
       const m = mapRef.current;
       const c = cells[cur.course.id];
       if (m && c) m.scrollTo({ top: topFor(m, c), behavior: reduceMotion() ? 'auto' : 'smooth' });
-    }, 300);
+    }, phase === 'shrink' ? 600 : 300);
     return () => window.clearTimeout(t);
     // 크기가 바뀌었을 때만
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [big, fit]);
+  }, [big, fit, phase === 'shrink']);
 
   /** 학기별 상세 설명이 오면 그것을, 없으면 1차 추천 이유를 보여 준다 */
   const whyOf = (r: Rec): string[] => {
@@ -271,11 +354,19 @@ export function RoadmapView({ recs: ranked, palette }: { recs: Rec[]; palette: s
     return [r.why ?? r.course.why];
   };
 
+  /** 첫 안내에서 색칠한 과목을 눌렀을 때 */
+  const start = (i: number) => {
+    markGuided('roadmap');
+    go(i, false);
+    setZoom(1);
+    setPhase('shrink');
+  };
+
   const recAt = new Map(recs.map((r, i) => [r.course.id, i]));
   const tk = new Set(taken);
 
   return (
-    <div className={`rm rm-p${palette}`}>
+    <div className={`rm rm-p${palette}${phase ? ` ${phase}` : ''}`}>
       <div className="rm-map" ref={mapRef} tabIndex={0} role="region" aria-label="과목 로드맵">
         <div className="rm-canvas" style={{ width: `calc(max(100%, ${LEFT + 4 + 3 * (CW + GAP)}px) + ${(TERMS.length - 3) * (CW + GAP)}px)`, height }}>
           <div className="rm-terms">
@@ -305,13 +396,18 @@ export function RoadmapView({ recs: ranked, palette }: { recs: Rec[]; palette: s
             const len = name.length > 11 ? ' xl' : name.length > 9 ? ' l' : '';
             if (i === undefined)
               return (
-                <div key={c.id} className={`rm-tile${len}${tk.has(c.id) ? ' taken' : ''}`} style={{ left: x, top: y }}>
+                <div key={c.id} className={`rm-tile${len}${tk.has(c.id) ? ' taken' : ''}`} style={{ left: x, top: y, height: CH * zoom }}>
                   <span>{tk.has(c.id) ? `${name} ✓` : name}</span>
                 </div>
               );
             return (
-              <button key={c.id} className={`rm-tile rec ${layerOf(c).id}${len}${i === at ? ' on' : ''}`} style={{ left: x, top: y }} aria-current={i === at} onClick={() => go(i)}>
+              <button key={c.id} className={`rm-tile rec ${layerOf(c).id}${len}${i === at && !intro ? ' on' : ''}`} style={{ left: x, top: y, height: CH * zoom }} aria-current={i === at && !intro} onClick={() => (intro ? start(i) : go(i))}>
                 <span>{name}</span>
+                {intro && !covered && i === at && (
+                  <svg className="rm-hand" width="38" height="42" viewBox="0 0 38 42" aria-hidden>
+                    <path d="M13 4.5a3.6 3.6 0 0 1 7.2 0v12l9.3 2.2a5 5 0 0 1 3.8 5.6l-1.4 9.2a6 6 0 0 1-5.9 5.1h-7.2a7 7 0 0 1-5.5-2.7L4.6 24.8a3.4 3.4 0 0 1 5-4.6l3.4 3z" fill="#fff" stroke="#1d1f24" strokeWidth="2.2" strokeLinejoin="round" />
+                  </svg>
+                )}
               </button>
             );
           })}
@@ -327,7 +423,7 @@ export function RoadmapView({ recs: ranked, palette }: { recs: Rec[]; palette: s
         </div>
       </div>
 
-      <div className={`rm-box${drag !== null ? ' drag' : ''}`} ref={boxRef} style={{ height: drag ?? (fit ? (big ? fit.large : fit.small) : '46%') }}>
+      <div className={`rm-box${drag !== null ? ' drag' : ''}`} ref={boxRef} style={{ height: intro ? 0 : drag ?? (fit ? (big ? fit.large : fit.small) : '46%') }}>
         <button className="rm-grip" {...dragProps} onClick={() => !dragged.current && setBig((b) => !b)} aria-label={big ? '설명 작게 보기' : '설명 크게 보기'} aria-expanded={big}>
           <i />
         </button>
@@ -386,15 +482,13 @@ export function RoadmapView({ recs: ranked, palette }: { recs: Rec[]; palette: s
                         <p key={k}>{p}</p>
                       ))}
                     </div>
-                    <button tabIndex={i === at ? 0 : -1} onClick={(e) => !rowRef.current?.classList.contains('drag') && openCourse(nav, e.currentTarget.closest('article'), r.course.id, { why: why.join(' ') })}>
+                    <button className="rm-more-btn" tabIndex={i === at ? 0 : -1} onClick={(e) => !rowRef.current?.classList.contains('drag') && openCourse(nav, e.currentTarget.closest('article'), r.course.id, { why: why.join(' ') })}>
                       {SYLLABI[r.course.id] ? '강의계획서 보기' : '자세히 보기'}
                       <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden>
                         <path d="m5 2.5 4.5 4.5L5 11.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
                       </svg>
                     </button>
-                    <span className="rm-senior">
-                      <img src={SENIORS[persona].img} alt={SENIORS[persona].name} draggable={false} />
-                    </span>
+                    <img className="rm-senior" src={SENIORS[persona].lean} alt={SENIORS[persona].name} draggable={false} />
                   </div>
                 </div>
               </article>
@@ -402,6 +496,27 @@ export function RoadmapView({ recs: ranked, palette }: { recs: Rec[]; palette: s
           })}
         </div>
       </div>
+
+      {(intro || phase === 'shrink') && (
+        <>
+          <div className="rm-mask" />
+          {!covered && (
+            <div className="rm-hello">
+              <div role="status">
+                <b>
+                  <i>색칠된 과목</i>이<br />제가 추천하는 과목이에요
+                </b>
+                <p>하나 눌러서 추천한 이유를 보세요</p>
+              </div>
+              <img src={SENIORS[persona].lean} alt="" />
+            </div>
+          )}
+        </>
+      )}
+      {opening && result && (
+        <Opener icons="course" name={FIELDS[result.field].name} rest={' 분야에 맞는\n과목을 골랐어요'} onOut={() => setCovered(false)} />
+      )}
+      {phase === 'tips' && <ButtonTips card={() => rowRef.current?.children[at] as HTMLElement | undefined} onClose={() => setPhase('')} />}
     </div>
   );
 }

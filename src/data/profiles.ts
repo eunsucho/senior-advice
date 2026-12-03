@@ -75,7 +75,7 @@ export const ROLES: Record<Role, { name: string; desc: string; activity: string 
   K: { name: '서버 개발', desc: '화면 뒤에서 서버·DB를 튼튼하게 만드는 사람이에요. (백엔드 · 인프라)', activity: '작은 서버를 직접 띄워 보기 · 데이터베이스 설계해 보기' },
 };
 
-export const SENIORS: Record<Persona, { name: string; img: string; face: string; upper: string; stance: string; short: string }> = {
-  industry: { name: '현직자 선배', img: 'img/senior-J.webp', face: 'img/senior-J-face.webp', upper: 'img/senior-J-upper.webp', stance: '일단 만들어 보면서\n배우는 게 제일 빨라요', short: '현직자' },
-  grad: { name: '대학원생 선배', img: 'img/senior-G.webp', face: 'img/senior-G-face.webp', upper: 'img/senior-G-upper.webp', stance: '이론을 깊게 쌓아 두면\n나중에 덜 헤매요', short: '대학원생' },
+export const SENIORS: Record<Persona, { name: string; img: string; face: string; upper: string; lean: string; stance: string; short: string }> = {
+  industry: { name: '현직자 선배', img: 'img/senior-J.webp', face: 'img/senior-J-face.webp', upper: 'img/senior-J-upper.webp', lean: 'img/senior-J-lean.webp', stance: '일단 만들어 보면서\n배우는 게 제일 빨라요', short: '현직자' },
+  grad: { name: '대학원생 선배', img: 'img/senior-G.webp', face: 'img/senior-G-face.webp', upper: 'img/senior-G-upper.webp', lean: 'img/senior-G-lean.webp', stance: '이론을 깊게 쌓아 두면\n나중에 덜 헤매요', short: '대학원생' },
 };

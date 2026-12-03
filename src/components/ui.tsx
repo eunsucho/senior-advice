@@ -30,10 +30,10 @@ export const Icon = {
   ),
 };
 
-export function TopBar({ title, right, back = true, backIcon = Icon.back, onBack, rightInk, transparent, wide }: { backIcon?: ReactNode; title?: ReactNode; right?: ReactNode; back?: boolean; onBack?: () => void; rightInk?: boolean; transparent?: boolean; wide?: boolean }) {
+export function TopBar({ title, right, back = true, backIcon = Icon.back, onBack, rightInk, transparent, wide, bg }: { backIcon?: ReactNode; title?: ReactNode; right?: ReactNode; back?: boolean; onBack?: () => void; rightInk?: boolean; transparent?: boolean; wide?: boolean; bg?: string }) {
   const nav = useNavigate();
   return (
-    <header className={`topbar${transparent ? ' transparent' : ''}${wide ? ' wide' : ''}`}>
+    <header className={`topbar${transparent ? ' transparent' : ''}${wide ? ' wide' : ''}`} style={bg ? { background: bg } : undefined}>
       {back ? (
         <button className="icon-btn" aria-label="뒤로" onClick={onBack ?? (() => nav(-1))}>
           {backIcon}

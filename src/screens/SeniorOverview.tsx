@@ -2,13 +2,13 @@ import { useLayoutEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
 import { PlanMap } from '../components/PlanMap';
-import { Cta, Icon, TopBar } from '../components/ui';
+import { Avatar, Cta, Icon, TopBar } from '../components/ui';
 import { ACTIVITY_BY_ID, COURSE_BY_ID, finishedReqs } from '../data/catalog';
 import { getGraduationRequirement } from '../data/graduation';
 import { SENIORS } from '../data/profiles';
 import { missingDetails, runAiPlan } from '../lib/aiPlan';
 import { placementOf } from '../logic/placement';
-import { gradStatus, OFFER_UNCERTAIN_NOTICE, type SeniorPlan } from '../logic/plan';
+import { gradStatus, OFFER_UNCERTAIN_NOTICE, type Ref, type SeniorPlan } from '../logic/plan';
 import { useApp } from '../state/store';
 
 /** 화면 전환을 View Transition으로 이어 붙인다 (지원 안 하는 브라우저는 그냥 이동) */
@@ -69,44 +69,69 @@ const brief = (text: string, ai: boolean) => {
   return (ai ? all[0] : all[all.length - 1]) ?? '';
 };
 
-/** 한 학기 카드: 고른 과목은 이유 한 줄, 요건을 채우는 과목과 비교과는 이름만 */
+/** 한 학기 카드: 교과(파란 테두리)와 비교과(흰 칸)를 나눠 묶고, 맨 아래에 다른 선배의 추천. 고른 과목만 이유를 한 줄 쓴다 */
 function TermCard({ plan, si }: { plan: SeniorPlan; si: number }) {
   const taken = useApp((s) => s.taken);
   const s = plan.semesters[si];
-  const other = SENIORS[plan.main === 'industry' ? 'grad' : 'industry'];
+  const other = plan.main === 'industry' ? 'grad' : 'industry';
+  // 다른 선배의 추천: 바꿔 넣은 것은 무엇 대신인지 같이, 더한 것은 이름만
+  const others: { r: Ref; instead?: string }[] = [...s.items.flatMap((i) => (i.alt ? [{ r: i.alt, instead: i.name }] : [])), ...(s.otherOnly ?? []).map((r) => ({ r }))];
   const before = new Set([...taken, ...plan.semesters.slice(0, si).flatMap((x) => x.items.map((i) => i.id))]);
   const names = (list: { name: string }[]) => list.map((i) => i.name).join(', ');
   const picks = s.items.filter((i) => i.kind === 'course' && !i.fills);
-  const groups = [
-    { label: '졸업요건을 채우는 과목', text: names(s.items.filter((i) => i.fills)) },
-    { label: '비교과', text: names(s.items.filter((i) => i.kind === 'activity')) },
-    { label: `${other.name}라면`, text: names([...s.items.flatMap((i) => (i.alt ? [i.alt] : [])), ...(s.otherOnly ?? [])]) },
-  ].filter((g) => g.text);
+  const fills = names(s.items.filter((i) => i.fills));
+  const acts = names(s.items.filter((i) => i.kind === 'activity'));
   return (
     <article className="so-card">
       <p className="so-term">{s.label}</p>
       <h2>{s.title}</h2>
-      <ul>
-        {picks.map((it) => {
-          const miss = (COURSE_BY_ID[it.id]?.pre ?? []).filter((id) => !before.has(id)).map((id) => COURSE_BY_ID[id]?.name ?? id);
-          return (
-            <li key={it.key}>
-              <b>{it.name}</b>
-              <p>{brief(placementOf(plan, si, it, taken).text, !!it.whyNow)}</p>
-              {miss.length > 0 && <small>아직 안 들은 선이수: {miss.join(', ')}</small>}
-            </li>
-          );
-        })}
-      </ul>
-      {groups.length > 0 && (
-        <dl>
-          {groups.map((g) => (
-            <div key={g.label}>
-              <dt>{g.label}</dt>
-              <dd>{g.text}</dd>
-            </div>
-          ))}
-        </dl>
+      {(picks.length > 0 || fills) && (
+        <section className="so-box course">
+          <h3>교과</h3>
+          {picks.length > 0 && (
+            <ul>
+              {picks.map((it) => {
+                const miss = (COURSE_BY_ID[it.id]?.pre ?? []).filter((id) => !before.has(id)).map((id) => COURSE_BY_ID[id]?.name ?? id);
+                return (
+                  <li key={it.key}>
+                    <b>{it.name}</b>
+                    <p>{brief(placementOf(plan, si, it, taken).text, !!it.whyNow)}</p>
+                    {miss.length > 0 && <small>아직 안 들은 선이수: {miss.join(', ')}</small>}
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+          {fills && (
+            <p className="so-fill">
+              <small>졸업요건을 채우는 과목</small>
+              {fills}
+            </p>
+          )}
+        </section>
+      )}
+      {acts && (
+        <section className="so-box">
+          <h3>비교과</h3>
+          <b>{acts}</b>
+        </section>
+      )}
+      {others.length > 0 && (
+        <section className="so-alt">
+          <p>
+            <Avatar persona={other} size={24} />
+            {SENIORS[other].name}라면?
+          </p>
+          <ul>
+            {others.map(({ r, instead }) => (
+              <li key={r.id}>
+                <b>{r.name}</b>
+                {instead && <small>{instead} 대신</small>}
+                <p>{brief(r.why, plan.source === 'ai')}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
       )}
     </article>
   );

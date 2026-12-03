@@ -74,6 +74,8 @@ export interface AppState {
   concepts: Record<string, boolean>;
   /** 마지막으로 새 학기 점검을 끝냈거나 닫은 학기 ('2027-1') */
   checkin: string;
+  /** 이미 본 첫 안내 ('roadmap' 로드맵, 'deck' 비교과) */
+  guided: string[];
 }
 
 // 같은 주소(github.io)를 쓰는 이전 버전과 저장한 답이 섞이지 않게 이름을 따로 둔다
@@ -99,6 +101,7 @@ export const initialState = (): AppState => ({
   passedActs: [],
   concepts: {},
   checkin: '',
+  guided: [],
 });
 
 const LEGACY_FIELD: Record<string, string> = { E: 'S', C: 'X' };
@@ -175,6 +178,8 @@ export const reactAct = (id: string, to: 'like' | 'pass' | null) =>
     likedActs: [...s.likedActs.filter((x) => x !== id), ...(to === 'like' ? [id] : [])],
     passedActs: [...s.passedActs.filter((x) => x !== id), ...(to === 'pass' ? [id] : [])],
   }));
+/** 첫 안내를 봤다고 남긴다 */
+export const markGuided = (id: string) => setState((s) => ({ guided: [...new Set([...s.guided, id])] }));
 export const setRole = (id: 'Q12' | 'Q13', i: number) => setState((s) => ({ answers: { ...s.answers, roles: { ...s.answers.roles, [id]: i } } }));
 
 export function resetSurvey() {

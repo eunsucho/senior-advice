@@ -15,7 +15,7 @@
 .dt-sheet.bar { padding-bottom: calc(104px + env(safe-area-inset-bottom)); }
 @keyframes dt-up { from { transform: translateY(70px); } to { transform: none; } }
 .dt-like { position: absolute; right: 24px; top: -28px; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: #fff; color: #6f7688; box-shadow: 0 4px 14px rgba(38, 48, 92, .18); transition: background .2s, color .2s; }
-.dt-like.on { background: var(--key); color: #fff; }
+.dt-like.on { background: var(--key-2); color: var(--key); }
 .dt-like.on svg { animation: dot-pop .4s cubic-bezier(.3, 1.5, .5, 1); }
 .dt-sheet h1 { padding-right: 8px; font-size: 25px; line-height: 1.35; font-weight: 800; letter-spacing: -.02em; word-break: keep-all; }
 .dt-tags { display: flex; flex-wrap: wrap; gap: 4px 12px; padding-right: 72px; font-size: 14px; line-height: 20px; font-weight: 500; color: var(--sub); }
