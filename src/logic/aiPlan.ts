@@ -187,6 +187,25 @@ export function fillPath(path: PlanView, opts: { entryYear: number; taken: strin
   return { ...path, semesters: path.semesters.map((s, i) => ({ ...s, courses: slots[i] })) };
 }
 
+/** 이미 끝냈거나 별로라고 한 활동은 빼고, 다른 선배의 활동이 있으면 그걸로 채운다. 인턴십을 끝냈으면 AI 의 '인턴십 탐색'도 뺀다 */
+export function dropActs(plan: SeniorPlan, finished: string[], passed: string[]): SeniorPlan {
+  const skip = new Set([...finished, ...passed]);
+  if (finished.some((id) => ACTIVITY_BY_ID[id]?.cat === 'intern')) skip.add('ACT_INTERN');
+  return {
+    ...plan,
+    semesters: plan.semesters.map((s) => ({
+      ...s,
+      items: s.items.flatMap((i) => {
+        if (i.kind !== 'activity') return [i];
+        const alt = i.alt && !skip.has(i.alt.id) ? i.alt : undefined;
+        if (!skip.has(i.id)) return [{ ...i, alt }];
+        return alt ? [{ ...alt, key: `${s.term}:${alt.id}`, tag: i.tag, shared: false }] : [];
+      }),
+      ...(s.otherOnly ? { otherOnly: s.otherOnly.filter((x) => !skip.has(x.id)) } : {}),
+    })),
+  };
+}
+
 /** 학기마다 되풀이된 활동은 처음 것만 남기고, 아직 안 한 졸업 요건(인턴십·산학협력)이 없으면 넣는다. 하트를 누른 활동은 건드리지 않는다 */
 export function finishActs(plan: SeniorPlan, r: Pick<Result, 'app'>, opts: { entryYear: number; taken: string[]; doneActs: string[] }): SeniorPlan {
   const seen = new Set<string>();

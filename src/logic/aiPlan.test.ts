@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ACT_TO_WEB, buildAiSeniorPlan, extendPath, fillPath, finishActs, finishPath, mergeAiPlan, type AiStageViews, type ExplainView, type PlanView } from './aiPlan';
+import { ACT_TO_WEB, buildAiSeniorPlan, dropActs, extendPath, fillPath, finishActs, finishPath, mergeAiPlan, type AiStageViews, type ExplainView, type PlanView } from './aiPlan';
 import { ACTIVITY_BY_ID, COURSE_BY_ID } from '../data/catalog';
 import { computeResult, emptyAnswers } from './scoring';
 import { gradStatus, prereqNoticeText } from './plan';
@@ -150,6 +150,24 @@ describe('finishPath', () => {
     const out = finishPath(pv('industry', [[c.id], [pre]]), { entryYear: 23, taken });
     expect(out.semesters[0].courses).toEqual([pre]);
     expect(out.semesters[1].courses).toEqual([c.id]);
+  });
+});
+
+describe('dropActs', () => {
+  const v: AiStageViews = {
+    select: sel,
+    paths: { industry: pv('industry', [['db']]), grad: pv('grad', [['db']]) },
+    details: { '3-1': detail('3-1', [], ['ACT_INTERN', 'ACT_OSS'], ['ACT_STUDY', 'ACT_INTERN']), '3-2': detail('3-2', [], ['ACT_HACK'], ['ACT_INTERN']) },
+  };
+  const shown = (finished: string[], passed: string[] = []) =>
+    dropActs(buildAiSeniorPlan(result('J'), [], v), finished, passed).semesters.flatMap((s) => [...s.items.flatMap((i) => [i.id, i.alt?.id]), ...(s.otherOnly ?? []).map((x) => x.id)]);
+  it('인턴십을 끝냈으면 인턴십 탐색도 빼고, 안 했으면 남긴다', () => {
+    expect(shown(['intern_co'])).not.toContain('ACT_INTERN');
+    expect(shown(['sanhak_co'])).toContain('ACT_INTERN');
+  });
+  it('별로라고 한 활동은 뺀다', () => {
+    expect(shown([], ['oss_contrib'])).not.toContain('oss_contrib');
+    expect(shown([], ['oss_contrib'])).toContain('hackathon');
   });
 });
 

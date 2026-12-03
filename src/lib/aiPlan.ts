@@ -5,7 +5,7 @@
 import { COURSE_BY_ID, finishedReqs } from '../data/catalog';
 import { SCENES } from '../data/survey';
 import { TYPES, type Persona } from '../data/profiles';
-import { buildAiSeniorPlan, extendPath, fillPath, finishActs, finishPath, mergeAiPlan, type AiStageViews, type ExplainView, type PlanView, type SelectView } from '../logic/aiPlan';
+import { buildAiSeniorPlan, dropActs, extendPath, fillPath, finishActs, finishPath, mergeAiPlan, type AiStageViews, type ExplainView, type PlanView, type SelectView } from '../logic/aiPlan';
 import { applyLikes, planTerms, type Profile } from '../logic/plan';
 import { isComplete } from '../logic/scoring';
 import { getState, setState, type AiRunState, type AppState } from '../state/store';
@@ -103,16 +103,8 @@ function refreshPlan(first: boolean) {
     }
     sem.otherOnly = more.filter((x) => !planned.has(x.id));
   }
-  // 끝낸 졸업 요건과 넘긴 활동은 빼고, 다른 선배의 활동이 있으면 그걸로 채운다
-  const skip = new Set([...finishedReqs(s.taken, s.doneActs), ...s.passedActs]);
-  for (const sem of built.semesters)
-    sem.items = sem.items.flatMap((i) => {
-      if (i.kind !== 'activity') return [i];
-      const alt = i.alt && !skip.has(i.alt.id) ? i.alt : undefined;
-      if (!skip.has(i.id)) return [{ ...i, alt }];
-      return alt ? [{ ...alt, key: `${sem.term}:${alt.id}`, tag: i.tag, shared: false }] : [];
-    });
-  const next = finishActs(applyLikes(built, s.likedActs), s.result, { ...opts, doneActs: s.doneActs });
+  const kept = dropActs(built, finishedReqs(s.taken, s.doneActs), s.passedActs);
+  const next = finishActs(applyLikes(kept, s.likedActs), s.result, { ...opts, doneActs: s.doneActs });
   if (first || !s.plan || s.plan.source !== 'ai') setState({ plan: next, changes: [] });
   else setState({ plan: mergeAiPlan(s.plan, next, new Set(s.changes.map((c) => c.term))) });
 }
