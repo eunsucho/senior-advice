@@ -8,6 +8,8 @@
 import { createClient } from 'npm:@supabase/supabase-js@2.45.4';
 import { buildChatRequest, ChatError, parseChatResponse, resolveProposal, validateBody, type ChatBody } from '../_shared/chat-core.ts';
 
+import { retrieveSyllabus, type SyllabusHit } from '../_shared/syllabus-rag.ts';
+
 const CORS = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
@@ -55,10 +57,41 @@ Deno.serve(async (req) => {
       let proposal: Record<string, unknown> | null = null;
       let error: string | null = null;
       try {
+        const syllabus = await retrieveSyllabus(body, {
+          async lookup(codes) {
+            const { data, error } = await admin.from('courses').select('id').in('course_code', codes).abortSignal(AbortSignal.timeout(5000));
+            if (error) throw error;
+            return (data ?? []).map(row => Number(row.id));
+          },
+          async embed(input) {
+            const response = await fetch('https://api.openai.com/v1/embeddings', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
+              body: JSON.stringify({ model: 'text-embedding-3-small', input, dimensions: 1536 }),
+              signal: AbortSignal.timeout(8000),
+            });
+            if (!response.ok) throw new Error('embedding request failed');
+            return (await response.json()).data[0].embedding;
+          },
+          async match(vector, ids) {
+            const { data, error } = await admin.rpc('match_syllabus', { q: JSON.stringify(vector), only_courses: ids, n: 4, min_score: ids ? 0 : 0.25 }).abortSignal(AbortSignal.timeout(5000));
+            if (error) throw error;
+            const hits = (data ?? []) as Omit<SyllabusHit, 'professor'>[];
+            if (!hits.length) return [];
+            const syllabusIds = [...new Set(hits.map(hit => hit.syllabus_id))];
+            const { data: metadata, error: metadataError } = await admin.from('syllabi')
+              .select('id, professor').in('id', syllabusIds).eq('reviewed', true)
+              .abortSignal(AbortSignal.timeout(5000));
+            if (metadataError) console.warn('SYLLABUS_PROFESSOR_UNAVAILABLE');
+            const professors = new Map((metadataError ? [] : metadata ?? []).map(row => [row.id, row.professor] as const));
+            return hits.map(hit => ({ ...hit, professor: professors.get(hit.syllabus_id) ?? null }));
+          },
+        });
+        if (syllabus.status === 'unavailable') console.warn('SYLLABUS_RAG_UNAVAILABLE');
         const res = await fetch('https://api.openai.com/v1/responses', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
-          body: JSON.stringify(buildChatRequest(body, { model, effort, budget })),
+          body: JSON.stringify(buildChatRequest(body, { model, effort, budget, syllabus })),
           signal: AbortSignal.timeout(timeoutMs),
         });
         const json = await res.json();

@@ -58,3 +58,6 @@
 .dt-bar .btn { display: flex; align-items: center; justify-content: center; text-decoration: none; }
 .dt-bar p { height: 52px; border-radius: 16px; border: 1.5px dashed #cdd2dd; display: grid; place-items: center; font-size: 14.5px; color: var(--sub); }
 @media (prefers-reduced-motion: reduce) { html:not(.motion-ok) .dt-sheet { animation: none; } }
+
+.dt-section-select { display: block; width: 100%; margin-top: 8px; padding: 10px; border: 1px solid var(--key-2); border-radius: 8px; background: transparent; color: inherit; font: inherit; }
+.dt-db-flow li { grid-template-columns: 64px 1fr; gap: 8px; }
