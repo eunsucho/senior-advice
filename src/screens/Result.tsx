@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Cta, TopBar } from '../components/ui';
+import { Cta, Steps, TopBar } from '../components/ui';
 import { JobCards } from '../components/JobCards';
 import { FIELD_GUIDE, SUB_GUIDE, SUB_NAME } from '../data/fieldGuide';
 import { FIELDS, ROLES, TYPES } from '../data/profiles';
@@ -27,7 +27,8 @@ export default function ResultScreen() {
 
   return (
     <div className="screen flush">
-      <TopBar title="검사 결과" right="1 / 3" bg={t.heroBg} />
+      <TopBar title="검사 결과" bg={t.heroBg} />
+      <Steps step={2} value={0.3} bg={t.heroBg} />
       <div style={{ background: t.heroBg }}>
         <div className="hero">
           <p style={{ color: t.accent, fontSize: 14, fontWeight: 500, marginTop: 6 }}>나의 SW 유형</p>
@@ -110,7 +111,7 @@ export default function ResultScreen() {
       </div>
       <Cta>
         <button className="btn btn-primary" onClick={() => nav('/guide/courses')}>
-          교과목 가이드 보기
+          다음: 추천 과목 보기
         </button>
       </Cta>
     </div>

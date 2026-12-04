@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
-import { Cta, Icon, Progress, TopBar } from '../components/ui';
+import { Cta, Icon, Steps, TopBar } from '../components/ui';
 import { ACTIVITIES, COURSES, REQ_ACTS, type Category } from '../data/catalog';
 import { getState, setState, useApp } from '../state/store';
 
@@ -67,8 +67,8 @@ export default function Taken() {
 
   return (
     <div className="screen flush">
-      <TopBar right="기본 정보 2 / 3" rightInk />
-      <Progress value={0.66} />
+      <TopBar />
+      <Steps step={0} value={0.66} />
       <div className="screen">
         <h1 className="h1 tk-title">지금까지 수강한 과목을 모두 골라 주세요</h1>
         <p className="tk-sub">지금 듣고 있는 과목도 함께 골라요.</p>
@@ -106,8 +106,8 @@ export function TakenActivities() {
 
   return (
     <div className="screen flush">
-      <TopBar right="기본 정보 3 / 3" rightInk />
-      <Progress value={1} />
+      <TopBar />
+      <Steps step={0} value={0.9} />
       <div className="screen">
         <h1 className="h1 tk-title">해 본 비교과 활동이 있나요?</h1>
         <p className="tk-sub">이미 끝낸 졸업 요건만 추천에서 빼요. 다른 활동은 해 봤어도 그대로 추천해요.</p>

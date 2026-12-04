@@ -1,7 +1,9 @@
 /* E 로드맵 + 폴더 카드 */
 .rm-screen { position: relative; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; background: #fff; }
 .rm-screen .topbar { flex: none; background: #fff; }
-.rm-next { font-size: 14px; font-weight: 700; color: #1d1f24; padding: 12px 4px; }
+.rm-next { flex: none; padding: 8px var(--pad) calc(14px + env(safe-area-inset-bottom)); background: #fff; }
+.rm-next .btn { height: 54px; }
+.rm.intro + .rm-next { visibility: hidden; }
 .rm-wait { flex: 1; display: grid; place-items: center; padding: 24px; }
 
 /* 색: 진할수록 먼저 듣는 층 */

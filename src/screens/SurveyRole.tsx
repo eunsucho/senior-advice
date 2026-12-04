@@ -1,5 +1,5 @@
 import { Navigate, useNavigate, useParams } from 'react-router-dom';
-import { Progress, TopBar } from '../components/ui';
+import { Steps, TopBar } from '../components/ui';
 import { ROLE_QUESTIONS, TOTAL_QUESTIONS } from '../data/survey';
 import { setRole, useApp } from '../state/store';
 import { answeredCount } from './SurveyScale';
@@ -16,7 +16,7 @@ export default function SurveyRole() {
   return (
     <div className="screen flush">
       <TopBar right={`${qi + 12} / ${TOTAL_QUESTIONS}`} />
-      <Progress value={answeredCount(answers) / TOTAL_QUESTIONS} />
+      <Steps step={1} value={answeredCount(answers) / TOTAL_QUESTIONS} />
       <div className="screen">
         <div className="qnum sv-num">{question.id}</div>
         <h1 className="h1">{question.title}</h1>

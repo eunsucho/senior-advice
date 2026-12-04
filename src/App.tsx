@@ -19,6 +19,7 @@ import CourseDetail from './screens/CourseDetail';
 import SeniorLoading from './screens/SeniorLoading';
 import SeniorOverview from './screens/SeniorOverview';
 import Chat from './screens/Chat';
+import Done from './screens/Done';
 import Home, { MyPage, PlanTab, TabBar } from './screens/Home';
 
 /** 회원가입은 필수: 로그인하지 않았으면 가입·로그인 화면으로 보낸다 */
@@ -72,6 +73,7 @@ export default function App() {
         <Route path="/activity/:id" element={<Auth><ActivityDetail /></Auth>} />
         <Route path="/seniors/loading" element={<Auth><Need result><SeniorLoading /></Need></Auth>} />
         <Route path="/seniors" element={<Auth><Need result plan><SeniorOverview /></Need></Auth>} />
+        <Route path="/done" element={<Auth><Need result plan><Done /></Need></Auth>} />
         <Route path="/chat" element={<Auth><Need result plan><Chat /></Need></Auth>} />
         <Route path="/home" element={<Auth><Need result plan><Home /></Need></Auth>} />
         <Route path="/plan" element={<Auth><Need result plan><PlanTab /></Need></Auth>} />

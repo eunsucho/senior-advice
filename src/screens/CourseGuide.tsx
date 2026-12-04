@@ -7,7 +7,7 @@ import '../abtest/abtest.css';
 import '../abtest/roadmap.css';
 import { courseSteps } from '../components/LoadScenes';
 import { SceneLoop } from '../components/SceneLoop';
-import { Cta, Icon, Sheet, TopBar } from '../components/ui';
+import { Cta, Icon, Sheet, Steps, TopBar } from '../components/ui';
 import { CATEGORY_ORDER, COURSE_BY_ID, type Course } from '../data/catalog';
 import { FIELDS } from '../data/profiles';
 import { AI_ENABLED, hasAiPlan, runAiPlan } from '../lib/aiPlan';
@@ -203,13 +203,14 @@ export default function CourseGuide() {
             내 로드맵
           </span>
           }
-          right={
-            <button className="rm-next" onClick={() => nav('/guide/activities')}>
-              비교과 보기
-            </button>
-          }
         />
+        <Steps step={2} value={0.6} />
         <RoadmapView recs={recs} palette={color} />
+        <div className="rm-next">
+          <button className="btn btn-primary" onClick={() => nav('/guide/activities')}>
+            다음: 비교과 고르기
+          </button>
+        </div>
         {pickerSheet}
       </div>
     );
@@ -222,8 +223,8 @@ export default function CourseGuide() {
             교과목 가이드
           </span>
         }
-        right="2 / 3"
       />
+      <Steps step={2} value={0.6} />
       <div className="screen" style={{ gap: 14 }}>
         <div className="ab-h" style={{ marginTop: 10 }}>
           {/* 교과는 Layer 2(분야·직무)로 고르므로 관심 분야로 부른다 */}
@@ -280,7 +281,7 @@ export default function CourseGuide() {
       <Cta>
         {variant === 'd' && <BasketTray recs={recs} taken={taken} entryYear={profile.entryYear} />}
         <button className="btn btn-primary" onClick={() => nav('/guide/activities')}>
-          비교과 추천 보기
+          다음: 비교과 고르기
         </button>
       </Cta>
       {pickerSheet}

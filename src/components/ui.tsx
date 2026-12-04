@@ -47,11 +47,21 @@ export function TopBar({ title, right, back = true, backIcon = Icon.back, onBack
   );
 }
 
-export function Progress({ value }: { value: number }) {
+const STEPS = ['기본 정보', '검사', '추천', '내 계획'];
+
+/** 처음부터 계획을 저장할 때까지 어디쯤인지. step 은 0부터, value 는 그 단계 안에서 온 만큼(0~1) */
+export function Steps({ step, value = 1, bg }: { step: number; value?: number; bg?: string }) {
   return (
-    <div className="progress" role="progressbar" aria-valuenow={Math.round(value * 100)}>
-      <i style={{ width: `${Math.max(2, Math.min(100, value * 100))}%` }} />
-    </div>
+    <ol className="stp" style={bg ? { background: bg } : undefined} aria-label={`${STEPS.length}단계 중 ${step + 1}단계`}>
+      {STEPS.map((name, i) => (
+        <li key={name} className={i === step ? 'on' : i < step ? 'done' : ''} aria-current={i === step ? 'step' : undefined}>
+          <i>
+            <b style={{ width: `${i < step ? 100 : i > step ? 0 : Math.max(8, Math.min(100, value * 100))}%` }} />
+          </i>
+          {name}
+        </li>
+      ))}
+    </ol>
   );
 }
 

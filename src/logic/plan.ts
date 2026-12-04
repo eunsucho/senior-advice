@@ -131,6 +131,12 @@ export function recommendActivities(r: Result, skip: string[] = [], n = 4): Acti
  * 하트를 누른 비교과를 학기 플랜에 먼저 넣는다 (규칙 엔진 · AI 플랜 공용).
  * 산학협력은 4학년부터, 나머지는 앞 학기부터 채우고, 이미 들어 있으면 표시만 한다.
  */
+/** 학기마다 든 과목과 활동이 같은지 (이유 글은 보지 않는다) */
+export const samePlan = (a: SeniorPlan, b: SeniorPlan) => {
+  const keys = (p: SeniorPlan) => p.semesters.map((s) => s.items.map((i) => i.key).join()).join('|');
+  return keys(a) === keys(b);
+};
+
 export function applyLikes(plan: SeniorPlan, liked: string[]): SeniorPlan {
   const acts = liked.map((id) => ACTIVITY_BY_ID[id]).filter(Boolean);
   if (!acts.length) return plan;

@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Cta, Progress, TopBar } from '../components/ui';
+import { Cta, Steps, TopBar } from '../components/ui';
 import { JG_ITEMS, MS_ITEMS, SCALE_PAGES, TIEBREAK, TOTAL_QUESTIONS, type BipolarItem } from '../data/survey';
 import { needsTiebreak, type Answers } from '../logic/scoring';
 import { setBip, useApp } from '../state/store';
@@ -60,7 +60,7 @@ function ScaleScreen({ items, from, title, next, withTiebreak }: { items: Bipola
     <div className="screen flush">
       <div className="sticky-head">
         <TopBar right={`${Math.min(TOTAL_QUESTIONS, answeredCount(answers) + (done ? 0 : 1))} / ${TOTAL_QUESTIONS}`} />
-        <Progress value={answeredCount(answers) / TOTAL_QUESTIONS} />
+        <Steps step={1} value={answeredCount(answers) / TOTAL_QUESTIONS} />
       </div>
       <div className="screen pb-cta" style={{ gap: 14 }}>
         <h1 className="h1" style={{ marginTop: 16, marginBottom: 6 }}>{title}</h1>

@@ -6,10 +6,10 @@ import { COURSE_BY_ID, finishedReqs } from '../data/catalog';
 import { SCENES } from '../data/survey';
 import { TYPES, type Persona } from '../data/profiles';
 import { buildAiSeniorPlan, dropActs, extendPath, fillPath, finishActs, finishPath, mergeAiPlan, type AiStageViews, type ExplainView, type PlanView, type SelectView } from '../logic/aiPlan';
-import { applyLikes, planTerms, type Profile } from '../logic/plan';
+import { applyLikes, planTerms, samePlan, type Profile } from '../logic/plan';
 import { isComplete } from '../logic/scoring';
 import { getState, setState, type AiRunState, type AppState } from '../state/store';
-import { callFunction, flushUserState, requireAccessToken, LIVE } from './supabase';
+import { callFunction, exportPlan, flushUserState, requireAccessToken, LIVE } from './supabase';
 
 export const AI_ENABLED = LIVE;
 const PERSONAS: Persona[] = ['industry', 'grad'];
@@ -106,7 +106,12 @@ function refreshPlan(first: boolean) {
   const kept = dropActs(built, finishedReqs(s.taken, s.doneActs), s.passedActs);
   const next = finishActs(applyLikes(kept, s.likedActs), s.result, { ...opts, doneActs: s.doneActs });
   if (first || !s.plan || s.plan.source !== 'ai') setState({ plan: next, changes: [] });
-  else setState({ plan: mergeAiPlan(s.plan, next, new Set(s.changes.map((c) => c.term))) });
+  else {
+    const plan = mergeAiPlan(s.plan, next, new Set(s.changes.map((c) => c.term)));
+    // 저장한 뒤에 도착한 이유 글은 저장한 플랜에도 넣는다
+    const late = s.saved && samePlan(s.saved.plan, s.plan) && samePlan(s.plan, plan);
+    setState({ plan, ...(late ? { saved: { ...s.saved!, plan } } : {}) });
+  }
 }
 
 /** 하트를 바꾼 뒤 선배 화면에 들어올 때, 이미 만든 AI 플랜에 다시 반영한다 */
@@ -177,6 +182,7 @@ export function runAiPlan(opts: { fresh?: boolean } = {}): Promise<void> {
       const terms = getState().ai!.terms;
       let next = 0;
       let firstErr: unknown = null;
+      const waiting = missingDetails(getState().ai).length > 0;
       await Promise.all(
         Array.from({ length: Math.min(2, terms.length) }, async () => {
           while (next < terms.length) {
@@ -194,6 +200,8 @@ export function runAiPlan(opts: { fresh?: boolean } = {}): Promise<void> {
           }
         }),
       );
+      const end = getState();
+      if (waiting && end.saved && end.plan === end.saved.plan) void exportPlan();
       if (firstErr) throw firstErr;
     } catch (e) {
       fail(e);

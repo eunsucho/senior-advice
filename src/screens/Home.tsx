@@ -53,7 +53,7 @@ export default function Home() {
   const profile = useApp((s) => s.profile);
   const due = useCheckinDue();
   const [checkin, setCheckin] = useState(!!due && !later);
-  if (!saved) return <Navigate to="/chat" replace />;
+  if (!saved) return <Navigate to="/seniors" replace />;
   const p = saved.plan;
   const now = profile ? currentTerm(profile) : p.semesters[0].term;
   const thisSem = p.semesters.find((s) => s.term === now) ?? p.semesters[0];
