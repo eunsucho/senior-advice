@@ -223,10 +223,13 @@ export function finishActs(plan: SeniorPlan, r: Pick<Result, 'app'>, opts: { ent
   const add = (cat: ActCat, id: string, s: SemesterPlan | undefined) => {
     const same = (i: PlanItem) => ACTIVITY_BY_ID[i.id]?.cat === cat;
     if (!s || doneCats.includes(cat) || semesters.some((x) => x.items.some((i) => same(i) && i.liked))) return;
+    // 같은 활동·학기라면 AI가 쓴 교과와의 연결 이유를 보존한다.
+    // 학기가 바뀌면 예전 교과를 전제로 한 설명을 옮기지 않는다.
+    const existing = plan.semesters.find((x) => x.term === s.term)?.items.find((i) => i.kind === 'activity' && i.id === id);
     for (const x of semesters) x.items = x.items.filter((i) => !same(i));
     const acts = (x: SemesterPlan) => x.items.filter((i) => i.kind === 'activity').length;
     const a = ACTIVITY_BY_ID[id];
-    const item: PlanItem = { kind: 'activity', id, name: a.name, why: a.why, key: `${s.term}:${id}`, tag: '비교과', shared: false };
+    const item: PlanItem = existing ?? { kind: 'activity', id, name: a.name, why: a.why, key: `${s.term}:${id}`, tag: '비교과', shared: false };
     const free = s.items.map((i) => i.kind === 'activity' && !i.liked && !ACTIVITY_BY_ID[i.id]?.tags.includes('졸업 요건')).lastIndexOf(true);
     if (acts(s) >= 2 && free >= 0) s.items[free] = item;
     else s.items.push(item);

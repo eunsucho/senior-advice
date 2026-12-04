@@ -178,6 +178,21 @@ describe('finishActs', () => {
     details: Object.fromEntries(['3-1', '3-2', '4-1', '4-2'].map((t) => [t, detail(t, [], ['ACT_PROJECT', 'ACT_OSS'], ['ACT_PROJECT', 'ACT_OSS'])])),
   };
   const acts = (taken: string[]) => finishActs(buildAiSeniorPlan(result('J'), taken, v), { app: 'S' }, { entryYear: 24, taken, doneActs: [] }).semesters.map((s) => s.items.filter((i) => i.kind === 'activity').map((i) => i.id));
+  it('같은 학기에 둔 같은 졸업요건 활동의 AI 조합 이유를 보존한다', () => {
+    const d = detail('3-2', [], [], ['ACT_URP']);
+    d.activities.grad[0].purpose = '운영체제 수업에서 배운 동작을 연구실의 작은 실험과 연결해 보세요.';
+    const built = buildAiSeniorPlan(result('G'), [], { ...v, details: { '3-2': d } });
+    const out = finishActs(built, { app: 'S' }, { entryYear: 24, taken: [], doneActs: [] });
+    expect(out.semesters[1].items.find((i) => i.id === 'intern_lab')?.why).toBe(d.activities.grad[0].purpose);
+  });
+  it('다른 학기로 옮긴 졸업요건에는 이전 학기를 전제로 쓴 AI 이유를 재사용하지 않는다', () => {
+    const d = detail('3-1', [], [], ['ACT_URP']);
+    d.activities.grad[0].purpose = '이번 학기 데이터베이스 수업과 함께 연구실을 탐색해요.';
+    const built = buildAiSeniorPlan(result('G'), [], { ...v, details: { '3-1': d } });
+    const out = finishActs(built, { app: 'S' }, { entryYear: 24, taken: [], doneActs: [] });
+    expect(out.semesters[0].items.some((i) => i.id === 'intern_lab')).toBe(false);
+    expect(out.semesters[1].items.find((i) => i.id === 'intern_lab')?.why).toBe(ACTIVITY_BY_ID.intern_lab.why);
+  });
   it('되풀이된 활동을 빼고 안 한 졸업 요건을 넣는다', () => {
     const out = acts([]);
     expect(new Set(out.flat()).size).toBe(out.flat().length);
@@ -216,6 +231,12 @@ describe('선배에게 보내는 학사 자료', () => {
     const ids = Object.values(candidates({ plan, result: result('J'), text: '컴퓨터구조로 바꾸고 싶어요' }, s.taken)).flat().map((r) => r.id);
     expect(ids).toContain('arch');
     expect(ids).not.toContain('db');
+  });
+  it('강의계획서가 없는 일반 질문에도 범위 지침과 기준 학기를 보존한다', () => {
+    const t = seniorFacts(s, plan, '정보보호가 뭐야?');
+    expect(t).toContain('일반적인 소프트웨어 개념·학습법·직무·진로 질문은 강의계획서가 없어도 답한다');
+    expect(t).toContain('개설 여부 미확인과 미개설을 구분');
+    expect(t).toContain('개설 자료는 2026년 2학기');
   });
 });
 
