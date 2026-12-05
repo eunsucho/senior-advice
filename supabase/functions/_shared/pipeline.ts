@@ -6,9 +6,17 @@ import { toAiRecord } from './adapter.ts';
 import { AI_BY_ID, CATALOG, aiToSlug } from './catalog.ts';
 import { enforcePath, filterCandidates, graduationContext, MAX_COURSES_PER_SEMESTER, placementRules } from './rules.ts';
 import type { RunRecord, RunStore, StepRecord } from './store.ts';
-import { PERSONAS, StageError, type AiInput, type DroppedItem, type PathOut, type Persona } from './types.ts';
+import { GRADUATION_REQUIREMENTS, PERSONAS, StageError, type AiInput, type DroppedItem, type PathOut, type Persona } from './types.ts';
 
-export const ADAPTER_VERSION = 'ai-int-1';
+export const ADAPTER_VERSION = 'ai-int-2';
+
+/** 구버전 taken의 요건 ID도 보존한다. 과목·일반 활동으로 요건 완료를 추정하지 않는다. */
+function completedGraduationRequirements(input: AiInput) {
+  const completed = new Set<string>([...(input.completedRequirements ?? []), ...input.taken]);
+  return Object.entries(GRADUATION_REQUIREMENTS)
+    .filter(([id]) => completed.has(id))
+    .map(([id, name]) => ({ id, name, status: 'completed' as const, source: 'student_reported' as const }));
+}
 
 export interface Deps {
   store: RunStore;
@@ -26,7 +34,7 @@ async function sha256Hex(text: string) {
 }
 export async function inputHash(input: AiInput) {
   const { profile, result, scenes, taken } = input;
-  return sha256Hex(JSON.stringify({ v: ADAPTER_VERSION, profile, result, scenes: scenes.map((s) => s.id), taken: [...taken].sort() }));
+  return sha256Hex(JSON.stringify({ v: ADAPTER_VERSION, profile, result, scenes: scenes.map((s) => s.id), taken: [...taken].sort(), completedRequirements: completedGraduationRequirements(input).map((r) => r.id) }));
 }
 
 /** 같은 입력(해시)의 가장 최근 실행을 다시 쓴다. fresh 면 새로 만든다. */
@@ -59,13 +67,16 @@ export function prepareRun(input: AiInput) {
   const h = terms.length;
   const count = Math.min(candidates.length, Math.max(10, Math.min(24, h * 4 + 2)));
   const minimum = Math.min(count, Math.max(1, h * 2));
+  const completedRequirements = completedGraduationRequirements(input);
   const context = {
     ...base.context,
+    evidence: [...base.context.evidence, ...completedRequirements.map((r) => ({ id: `graduation.${r.id}`, text: `사용자 입력: ${r.name} 졸업요건 완료` }))],
     constraints: {
       ...base.context.constraints,
       placement_rules: placementRules(terms),
       max_courses_per_semester: MAX_COURSES_PER_SEMESTER,
       graduation: graduationContext(input.profile.entryYear, input.taken),
+      completed_graduation_requirements: completedRequirements,
     },
   };
   return { ...base, context, candidates, count, minimum, terms, takenAiIds: new Set<string>(base.context.student.completed_courses) };

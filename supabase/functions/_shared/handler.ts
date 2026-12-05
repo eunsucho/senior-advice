@@ -1,6 +1,6 @@
 // ai-select / ai-plan / ai-explain 가 공유하는 요청 처리 (인증·HTTP 는 serve.ts 가 맡고, 여기는 순수하게 JSON 만 다룬다).
 import { nextStep, progressOf, prepareRun, runStage, startRun, type Deps } from './pipeline.ts';
-import { PERSONAS, StageError, type AiInput, type Persona } from './types.ts';
+import { GRADUATION_REQUIREMENTS, PERSONAS, StageError, type AiInput, type GraduationRequirementId, type Persona } from './types.ts';
 
 const bad = (m: string) => new StageError('BAD_REQUEST', m, 400, false);
 const isStr = (v: unknown, max = 2000): v is string => typeof v === 'string' && v.length <= max;
@@ -15,6 +15,8 @@ export function parseInput(raw: any): AiInput {
   if (!['P', 'U', 'K'].includes(r.role1) || (r.role2 !== null && !['P', 'U', 'K'].includes(r.role2)) || !isStr(r.code, 20) || !Array.isArray(r.tags)) throw bad('result 역할이 올바르지 않습니다.');
   if (!Array.isArray(scenes) || scenes.length < 1 || scenes.length > 3 || scenes.some((s: any) => !isStr(s?.id, 10) || !isStr(s?.text, 200))) throw bad('scenes 가 올바르지 않습니다.');
   if (!Array.isArray(taken) || taken.length > 200 || taken.some((x: unknown) => !isStr(x, 40))) throw bad('taken 이 올바르지 않습니다.');
+  const completedRequirements = raw.completedRequirements;
+  if (completedRequirements !== undefined && (!Array.isArray(completedRequirements) || completedRequirements.length > 2 || completedRequirements.some((id: unknown) => typeof id !== 'string' || !Object.prototype.hasOwnProperty.call(GRADUATION_REQUIREMENTS, id)))) throw bad('completedRequirements 가 올바르지 않습니다.');
   if (!t || !['name', 'axis', 'description', 'strength', 'activities', 'tip'].every((k) => isStr(t[k], 1500))) throw bad('typeInfo 가 올바르지 않습니다.');
   const code = typeof raw.participant_code === 'string' ? raw.participant_code.trim().slice(0, 40) : '';
   return {
@@ -22,6 +24,7 @@ export function parseInput(raw: any): AiInput {
     result: { appSum: r.appSum, carSum: r.carSum, app: r.app, car: r.car, appLevel: r.appLevel, carLevel: r.carLevel, type: r.type, field: r.field, tags: r.tags.filter((x: unknown) => typeof x === 'string').slice(0, 10), role1: r.role1, role2: r.role2, code: r.code },
     scenes: scenes.map((s: any) => ({ id: s.id, text: s.text })),
     taken: [...new Set<string>(taken)],
+    completedRequirements: [...new Set<GraduationRequirementId>(completedRequirements ?? [])].sort(),
     typeInfo: { name: t.name, axis: t.axis, description: t.description, strength: t.strength, activities: t.activities, tip: t.tip },
     participant_code: code || null,
   };
