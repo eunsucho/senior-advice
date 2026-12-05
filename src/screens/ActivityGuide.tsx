@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { Heart } from '../abtest/Variants';
 import { openDetail, reduceMotion } from '../abtest/variant';
 import { Opener } from '../components/Opener';
-import { Cta, Icon, Sheet, TopBar } from '../components/ui';
+import { Cta, Icon, Sheet, Steps, TopBar } from '../components/ui';
 import { ACT_CATS, ACT_TAGS, ACTIVITIES, ACTIVITY_BY_ID, actDue, actTags, finishedReqs, type ActCat, type Activity, type ActTag } from '../data/catalog';
 import { TYPES } from '../data/profiles';
 import { today } from '../lib/term';
@@ -172,7 +172,8 @@ export default function ActivityGuide() {
 
   return (
     <div ref={screen} className={`ac-screen${phase ? ` ${phase}` : ''}`} onPointerDownCapture={skip} onScroll={(e) => (keep.y = e.currentTarget.scrollTop)}>
-      <TopBar title="비교과 추천" right="3 / 3" />
+      <TopBar title="비교과 추천" />
+      <Steps step={2} value={0.9} />
       <div className="ac-head">
         <h1 className="h1">
           <em style={{ color: TYPES[r.type].accent }}>{TYPES[r.type].name}</em> 유형에 맞는 활동을 모았어요
@@ -338,7 +339,7 @@ export default function ActivityGuide() {
             </button>
           )}
           <button className="btn btn-primary" onClick={() => nav('/seniors/loading')}>
-            선배의 학기 플랜 보기
+            다음: 학기 계획 보기
           </button>
         </div>
       </Cta>

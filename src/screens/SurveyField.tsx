@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
-import { Cta, Icon, Progress, TopBar } from '../components/ui';
+import { Cta, Icon, Steps, TopBar } from '../components/ui';
 import { FIELD_WORDS, SUB_FIELDS, SUB_GUIDE, SUB_NAME } from '../data/fieldGuide';
 import { FIELDS } from '../data/profiles';
 import { MAX_SCENES, SCENES, TOTAL_QUESTIONS, type Field } from '../data/survey';
@@ -22,7 +22,7 @@ export default function SurveyField() {
   return (
     <div className="screen flush">
       <TopBar right={`6 / ${TOTAL_QUESTIONS}`} />
-      <Progress value={answeredCount(answers) / TOTAL_QUESTIONS} />
+      <Steps step={1} value={answeredCount(answers) / TOTAL_QUESTIONS} />
       <div className="screen">
         <div className="qnum sv-num">Q6</div>
         <h1 className="h1">관심이 가는 분야를 골라 주세요</h1>
@@ -84,7 +84,7 @@ export function SurveySubField() {
   return (
     <div className="screen flush">
       <TopBar right={`6 / ${TOTAL_QUESTIONS}`} />
-      <Progress value={answeredCount(answers) / TOTAL_QUESTIONS} />
+      <Steps step={1} value={answeredCount(answers) / TOTAL_QUESTIONS} />
       <div className="screen">
         <div className="qnum sv-num">Q6</div>
         <h1 className="h1">그중 해 보고 싶은 것을 골라 주세요</h1>

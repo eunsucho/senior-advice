@@ -3,8 +3,8 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { Avatar, Icon, Sheet, TopBar, Upper } from '../components/ui';
 import { SENIORS, type Persona } from '../data/profiles';
 import { findItem, sendChat } from '../lib/chat';
-import { exportPlan } from '../lib/supabase';
-import { currentTerm, type PlanItem, type SeniorPlan } from '../logic/plan';
+import { savePlan } from '../lib/supabase';
+import { currentTerm, samePlan, type PlanItem, type SeniorPlan } from '../logic/plan';
 import { getState, setState, uid, useApp, type ChatMsg, type Proposal } from '../state/store';
 
 const josaEun = (w: string) => {
@@ -25,6 +25,9 @@ export default function Chat() {
   const plan = useApp((s) => s.plan)!;
   const result = useApp((s) => s.result)!;
   const changes = useApp((s) => s.changes);
+  const saved = useApp((s) => s.saved);
+  /** 아직 저장하지 않았거나, 저장한 뒤에 바꾼 것이 있다 */
+  const unsaved = !saved || !samePlan(saved.plan, plan);
   const [persona, setPersona] = useState<Persona>(plan.main);
   const msgs = useApp((s) => s.chats[persona]);
   const [expanded, setExpanded] = useState(true);
@@ -43,7 +46,11 @@ export default function Chat() {
   const [streaming, setStreaming] = useState<string | null>(null);
   const [saveOpen, setSaveOpen] = useState(false);
   const pagerRef = useRef<HTMLDivElement>(null);
-  const endRef = useRef<HTMLDivElement>(null);
+  const msgsRef = useRef<HTMLDivElement>(null);
+  /** 탭을 눌러 넘어가는 중인 학기 */
+  const going = useRef<number | null>(null);
+  /** 맨 아래를 보고 있으면 새 글을 따라 내려간다. 위로 올려 읽는 중이면 그대로 둔다 */
+  const stick = useRef(true);
   const abortRef = useRef<AbortController | null>(null);
   const other: Persona = persona === 'industry' ? 'grad' : 'industry';
 
@@ -63,21 +70,39 @@ export default function Chat() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [persona]);
 
+  const toEnd = () => {
+    const el = msgsRef.current;
+    if (el && stick.current) el.scrollTop = el.scrollHeight;
+  };
+  useLayoutEffect(toEnd, [msgs, streaming, thinking]);
+  // 플랜을 펴거나 키보드가 올라와 대화 칸이 낮아질 때만 맞춘다. 높아질 때 맞추면 밀고 있던 스크롤이 끊긴다
   useEffect(() => {
-    if (!expanded) endRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
-  }, [msgs.length, streaming, thinking, expanded]);
+    let h = 0;
+    const ro = new ResizeObserver(([e]) => {
+      if (e.contentRect.height < h) toEnd();
+      h = e.contentRect.height;
+    });
+    ro.observe(msgsRef.current!);
+    return () => ro.disconnect();
+  }, []);
+  /** 대화를 밀어 읽기 시작하면 플랜을 접는다. 짧아서 밀 것이 없으면 그대로 둔다 */
+  const foldOnScroll = () => {
+    const el = msgsRef.current;
+    if (expanded && el && el.scrollHeight > el.clientHeight + 1) setExpanded(false);
+  };
 
   useEffect(() => () => abortRef.current?.abort(), []);
 
-  // 키보드: iOS 사파리는 키보드가 화면을 덮기만 하고 레이아웃을 줄이지 않는다.
-  // visualViewport로 가려진 높이를 재서 입력창을 그만큼 올리고, 마지막 메시지가 보이게 한다.
-  const [kb, setKb] = useState(0);
+  // 키보드: 레이아웃을 줄이지 않고 화면을 덮기만 하는 브라우저(iOS 사파리)가 있다.
+  // 그때는 visualViewport 로 보이는 만큼만 화면 높이로 쓴다.
+  const [kb, setKb] = useState<{ height: number; top: number } | null>(null);
   useEffect(() => {
     const vv = window.visualViewport;
     if (!vv) return;
     const update = () => {
-      const covered = Math.max(0, Math.round(window.innerHeight - vv.height - vv.offsetTop));
-      setKb(covered > 80 ? covered : 0); // 주소창 접힘 같은 작은 변화는 무시
+      // 주소창 접힘 같은 작은 변화와 손가락으로 확대한 경우는 무시
+      const open = vv.scale < 1.05 && window.innerHeight - vv.height > 80;
+      setKb(open ? { height: Math.round(vv.height), top: Math.round(vv.offsetTop) } : null);
     };
     update();
     vv.addEventListener('resize', update);
@@ -87,9 +112,6 @@ export default function Chat() {
       vv.removeEventListener('scroll', update);
     };
   }, []);
-  useEffect(() => {
-    if (kb) window.setTimeout(() => endRef.current?.scrollIntoView({ block: 'end' }), 60);
-  }, [kb]);
 
   // 개요에서 넘겨 본 학기 카드에서 바로 시작한다
   useLayoutEffect(() => {
@@ -99,6 +121,8 @@ export default function Chat() {
   }, []);
 
   const goPage = (i: number) => {
+    if (i === page) return;
+    going.current = i;
     setPage(i);
     const el = pagerRef.current;
     if (el) el.scrollTo({ left: (el.firstElementChild as HTMLElement).offsetWidth * i + 10 * i, behavior: 'smooth' });
@@ -113,6 +137,8 @@ export default function Chat() {
     if (!q || thinking || streaming !== null) return;
     const userMsg: ChatMsg = { id: uid(), role: 'user', text: q, ref: ref ?? undefined };
     const history = [...getState().chats[persona], userMsg];
+    stick.current = true;
+    setExpanded(false);
     setMsgs((m) => [...m, userMsg]);
     setText('');
     setRef(null);
@@ -175,10 +201,9 @@ export default function Chat() {
     }));
   };
 
-  const save = async () => {
-    setState((s) => ({ saved: { at: new Date().toISOString(), persona: s.plan!.main, plan: s.plan!, changes: s.changes.length } }));
-    await exportPlan();
-    nav('/home', { replace: true });
+  const save = () => {
+    savePlan();
+    nav(saved ? '/home' : '/done', { replace: true });
   };
 
   const changedTerms = new Set(changes.map((c) => c.term));
@@ -191,7 +216,7 @@ export default function Chat() {
   }, [plan, ref]);
 
   return (
-    <div className="screen flush" style={{ minHeight: '100dvh' }}>
+    <div className="ch-screen" style={kb ?? undefined}>
       <div className="sheet">
         <TopBar
           transparent
@@ -218,8 +243,9 @@ export default function Chat() {
             </button>
           }
         />
-        {expanded ? (
-          <>
+        {/* 접어도 지우지 않고 높이만 줄인다. 다시 펼쳤을 때 보던 학기가 그대로 있다 */}
+        <div className={`ch-fit${expanded ? ' on' : ''}`} {...(expanded ? {} : { inert: '' })}>
+          <div>
             <div className="tabs" role="tablist">
               {plan.semesters.map((s, i) => (
                 <button key={s.term} role="tab" aria-selected={page === i} className={page === i ? 'on' : ''} onClick={() => goPage(i)}>
@@ -230,11 +256,15 @@ export default function Chat() {
             <div
               className="pager vt-deck"
               ref={pagerRef}
+              onPointerDown={() => (going.current = null)}
+              onWheel={() => (going.current = null)}
               onScroll={(e) => {
                 const el = e.currentTarget;
                 const w = (el.firstElementChild as HTMLElement)?.offsetWidth ?? 1;
                 const i = Math.round(el.scrollLeft / (w + 10));
-                if (i !== page) setPage(i);
+                // 탭을 눌러 넘어가는 동안에는 지나치는 학기를 고르지 않는다
+                if (going.current === i) going.current = null;
+                else if (going.current === null && i !== page) setPage(i);
               }}
             >
               {plan.semesters.map((s) => (
@@ -261,26 +291,40 @@ export default function Chat() {
               <button className="ch-fold" aria-label="접기" onClick={() => setExpanded(false)}>
                 <i />
               </button>
-              <button className="ch-save" onClick={() => setSaveOpen(true)}>
-                플랜 저장
-              </button>
+              {unsaved && (
+                <button className="ch-save" onClick={() => setSaveOpen(true)}>
+                  {saved ? '바꾼 계획 저장' : '계획 저장'}
+                </button>
+              )}
             </div>
-          </>
-        ) : (
+          </div>
+        </div>
+        <div className={`ch-fit${expanded ? '' : ' on'}`} {...(expanded ? { inert: '' } : {})}>
           <div className="mini">
-            <b>{plan.semesters[page]?.label}</b>
-            <span>{plan.semesters[page]?.items.map((i) => i.name).join(', ')}</span>
-            <button className="btn-sm btn-primary" onClick={() => setSaveOpen(true)}>
-              저장
-            </button>
-            <button aria-label="펼치기" onClick={() => setExpanded(true)} style={{ padding: 4 }}>
+            <button className="ch-open" aria-label="플랜 펼치기" onClick={() => setExpanded(true)}>
+              <b>{plan.semesters[page]?.label}</b>
+              <span>{plan.semesters[page]?.items.map((i) => i.name).join(', ')}</span>
               {Icon.down}
             </button>
+            {unsaved && (
+              <button className="btn-sm btn-primary" onClick={() => setSaveOpen(true)}>
+                저장
+              </button>
+            )}
           </div>
-        )}
+        </div>
       </div>
 
-      <div className="msgs">
+      <div
+        className="msgs"
+        ref={msgsRef}
+        onWheel={foldOnScroll}
+        onTouchMove={foldOnScroll}
+        onScroll={(e) => {
+          const el = e.currentTarget;
+          stick.current = el.scrollHeight - el.scrollTop - el.clientHeight < 24;
+        }}
+      >
         {msgs.map((m) =>
           m.role === 'system' ? (
             <div className="sys" key={m.id}>
@@ -345,10 +389,9 @@ export default function Chat() {
             </div>
           </div>
         )}
-        <div ref={endRef} className="ch-end" />
       </div>
 
-      <div className={`composer${kb ? ' kb' : ''}`} style={{ marginTop: 'auto', bottom: kb }}>
+      <div className={`composer${kb ? ' kb' : ''}`} >
         {ref && (
           <div className="refchip">
             <div>
@@ -384,7 +427,7 @@ export default function Chat() {
 
       {saveOpen && (
         <Sheet onClose={() => setSaveOpen(false)}>
-          <h2 className="h2" style={{ marginTop: 6 }}>내 플랜으로 저장할까요?</h2>
+          <h2 className="h2" style={{ marginTop: 6 }}>{saved ? '바꾼 계획을 저장할까요?' : '이 계획으로 저장할까요?'}</h2>
           <p className="sub" style={{ display: 'flex', alignItems: 'center', gap: 6, marginTop: 8, fontSize: 13 }}>
             <Avatar persona={plan.main} size={20} />
             {SENIORS[plan.main].name}와 만든 플랜{changes.length ? ` · 바꾼 것 ${changes.length}개` : ''}
@@ -403,7 +446,7 @@ export default function Chat() {
           </div>
           <div style={{ height: 16 }} />
           <button className="btn btn-primary" onClick={save}>
-            저장하고 홈으로
+            {saved ? '저장하고 홈으로' : '이 계획으로 저장'}
           </button>
           <button className="btn-link sub" onClick={() => setSaveOpen(false)}>
             조금 더 이야기할래요

@@ -107,6 +107,10 @@ export function build() {
 
   const prompts = {};
   for (const f of fs.readdirSync(R(SHARED, 'ai/prompts')).sort()) if (f.endsWith('.txt')) prompts[f.replace(/\.txt$/, '')] = fs.readFileSync(R(SHARED, 'ai/prompts', f), 'utf8');
+  // 웹 채팅과 독립 AI 모듈이 같은 상담 범위 정책을 가장 먼저 읽는다.
+  const scope = prompts['chat-scope'];
+  prompts.chat = `${scope}\n\n${prompts.chat}`;
+  files[`${SHARED}/chat-policy.generated.ts`] = `${header}export const CHAT_SCOPE_POLICY = ${JSON.stringify(scope)};\n`;
   files[`${SHARED}/ai/prompts.generated.mjs`] = `${header}export const PROMPTS = ${JSON.stringify(prompts, null, 1)};\n`;
   files[`${SHARED}/ai/examples.generated.mjs`] = `${header}export const EXAMPLES = ${JSON.stringify(json(SHARED, 'ai/decision-examples.json'))};\n`;
 

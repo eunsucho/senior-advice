@@ -2,13 +2,14 @@ import { useLayoutEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
 import { PlanMap } from '../components/PlanMap';
-import { Avatar, Cta, Icon, TopBar } from '../components/ui';
+import { Avatar, Cta, Icon, Steps, TopBar } from '../components/ui';
 import { ACTIVITY_BY_ID, COURSE_BY_ID, finishedReqs } from '../data/catalog';
 import { getGraduationRequirement } from '../data/graduation';
 import { SENIORS } from '../data/profiles';
 import { missingDetails, runAiPlan } from '../lib/aiPlan';
+import { savePlan } from '../lib/supabase';
 import { placementOf } from '../logic/placement';
-import { gradStatus, OFFER_UNCERTAIN_NOTICE, type Ref, type SeniorPlan } from '../logic/plan';
+import { gradStatus, OFFER_UNCERTAIN_NOTICE, samePlan, type Ref, type SeniorPlan } from '../logic/plan';
 import { useApp } from '../state/store';
 
 /** 화면 전환을 View Transition으로 이어 붙인다 (지원 안 하는 브라우저는 그냥 이동) */
@@ -142,6 +143,7 @@ export default function SeniorOverview() {
   const nav = useNavigate();
   const plan = useApp((s) => s.plan)!;
   const ai = useApp((s) => s.ai);
+  const saved = useApp((s) => s.saved);
   const [page, setPage] = useState(0);
   const missing = missingDetails(ai);
   const row = useRef<HTMLDivElement>(null);
@@ -163,6 +165,7 @@ export default function SeniorOverview() {
   return (
     <div className="so">
       <TopBar title="선배가 추천하는 학기 계획" wide />
+      <Steps step={3} value={0.5} />
       <div className="so-map">
         <PlanMap plan={plan} page={page} onPage={setPage} />
         <Requirements plan={plan} />
@@ -200,9 +203,26 @@ export default function SeniorOverview() {
       </div>
       {plan.semesters[page]?.offerNotice && <p className="so-note">{OFFER_UNCERTAIN_NOTICE}</p>}
       <Cta>
-        <button className="btn btn-primary vt-ask" onClick={() => morph(() => nav('/chat', { state: { vt: true, page } }))}>
-          {Icon.chat()} 선배에게 자세히 물어보기
-        </button>
+        <div className="so-go">
+          <button className="btn vt-ask" onClick={() => morph(() => nav('/chat', { state: { vt: true, page } }))}>
+            선배에게 묻기
+          </button>
+          {saved && samePlan(saved.plan, plan) ? (
+            <button className="btn btn-primary" onClick={() => nav('/home')}>
+              홈으로
+            </button>
+          ) : (
+            <button
+              className="btn btn-primary"
+              onClick={() => {
+                savePlan();
+                nav('/done', { replace: true });
+              }}
+            >
+              이 계획으로 저장
+            </button>
+          )}
+        </div>
       </Cta>
     </div>
   );

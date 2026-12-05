@@ -2,20 +2,20 @@
 //  - Supabase 가 설정된 라이브 모드에서만 쓴다. 데모 모드(LIVE=false)는 기존 규칙 엔진(SeniorLoading)을 그대로 쓴다.
 //  - 실패해도 규칙 엔진 결과로 조용히 바꾸지 않는다. 오류를 상태(ai.error)에 남기고 사용자가 다시 시도한다.
 //  - 단계 결과는 서버 DB 에도 있으므로 재시도하면 끝난 단계는 다시 계산하지 않는다.
-import { COURSE_BY_ID, finishedReqs } from '../data/catalog';
+import { ACTIVITY_BY_ID, COURSE_BY_ID, finishedReqs } from '../data/catalog';
 import { SCENES } from '../data/survey';
 import { TYPES, type Persona } from '../data/profiles';
 import { buildAiSeniorPlan, dropActs, extendPath, fillPath, finishActs, finishPath, mergeAiPlan, type AiStageViews, type ExplainView, type PlanView, type SelectView } from '../logic/aiPlan';
-import { applyLikes, planTerms, type Profile } from '../logic/plan';
+import { applyLikes, planTerms, samePlan, type Profile } from '../logic/plan';
 import { isComplete } from '../logic/scoring';
 import { getState, setState, type AiRunState, type AppState } from '../state/store';
-import { callFunction, flushUserState, requireAccessToken, LIVE } from './supabase';
+import { callFunction, exportPlan, flushUserState, requireAccessToken, LIVE } from './supabase';
 
 export const AI_ENABLED = LIVE;
 const PERSONAS: Persona[] = ['industry', 'grad'];
 const DEFAULT_PROFILE: Profile = { entryYear: 24, grade: 3, semester: 1 };
 
-export function buildAiInput(s: Pick<AppState, 'profile' | 'result' | 'answers' | 'taken' | 'participantCode'>) {
+export function buildAiInput(s: Pick<AppState, 'profile' | 'result' | 'answers' | 'taken' | 'doneActs' | 'participantCode'>) {
   const r = s.result;
   if (!r) return null;
   const t = TYPES[r.type];
@@ -24,12 +24,14 @@ export function buildAiInput(s: Pick<AppState, 'profile' | 'result' | 'answers' 
     result: { appSum: r.appSum, carSum: r.carSum, app: r.app, car: r.car, appLevel: r.appLevel, carLevel: r.carLevel, type: r.type, field: r.field, tags: r.tags, role1: r.role1, role2: r.role2, code: r.code },
     scenes: s.answers.scenes.map((id) => ({ id, text: SCENES.find((x) => x.id === id)?.text ?? id })),
     taken: s.taken,
+    // 비교과 추천과 같은 완료 판정. 일반 활동 경험은 제외 대상에 넣지 않는다.
+    completedRequirements: [...new Set(finishedReqs(s.taken, s.doneActs).map((id) => ACTIVITY_BY_ID[id].cat === 'intern' ? 'req_intern' as const : 'req_sanhak' as const))].sort(),
     typeInfo: { name: t.name, axis: t.axis, description: t.description, strength: t.strength, activities: t.activities, tip: t.tip },
     participant_code: s.participantCode || null,
   };
 }
 /** 입력이 같은지 비교하는 키 (참가자 코드는 제외) */
-const keyOf = (input: NonNullable<ReturnType<typeof buildAiInput>>) => JSON.stringify({ p: input.profile, r: input.result, s: input.scenes.map((x) => x.id), t: [...input.taken].sort() });
+const keyOf = (input: NonNullable<ReturnType<typeof buildAiInput>>) => JSON.stringify({ v: 2, p: input.profile, r: input.result, s: input.scenes.map((x) => x.id), t: [...input.taken].sort(), completedRequirements: input.completedRequirements });
 
 export class AiStageError extends Error {
   constructor(public stage: string, message: string, public retryable: boolean) {
@@ -106,7 +108,12 @@ function refreshPlan(first: boolean) {
   const kept = dropActs(built, finishedReqs(s.taken, s.doneActs), s.passedActs);
   const next = finishActs(applyLikes(kept, s.likedActs), s.result, { ...opts, doneActs: s.doneActs });
   if (first || !s.plan || s.plan.source !== 'ai') setState({ plan: next, changes: [] });
-  else setState({ plan: mergeAiPlan(s.plan, next, new Set(s.changes.map((c) => c.term))) });
+  else {
+    const plan = mergeAiPlan(s.plan, next, new Set(s.changes.map((c) => c.term)));
+    // 저장한 뒤에 도착한 이유 글은 저장한 플랜에도 넣는다
+    const late = s.saved && samePlan(s.saved.plan, s.plan) && samePlan(s.plan, plan);
+    setState({ plan, ...(late ? { saved: { ...s.saved!, plan } } : {}) });
+  }
 }
 
 /** 하트를 바꾼 뒤 선배 화면에 들어올 때, 이미 만든 AI 플랜에 다시 반영한다 */
@@ -177,6 +184,7 @@ export function runAiPlan(opts: { fresh?: boolean } = {}): Promise<void> {
       const terms = getState().ai!.terms;
       let next = 0;
       let firstErr: unknown = null;
+      const waiting = missingDetails(getState().ai).length > 0;
       await Promise.all(
         Array.from({ length: Math.min(2, terms.length) }, async () => {
           while (next < terms.length) {
@@ -194,6 +202,8 @@ export function runAiPlan(opts: { fresh?: boolean } = {}): Promise<void> {
           }
         }),
       );
+      const end = getState();
+      if (waiting && end.saved && end.plan === end.saved.plan) void exportPlan();
       if (firstErr) throw firstErr;
     } catch (e) {
       fail(e);

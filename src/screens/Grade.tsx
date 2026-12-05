@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Cta, Icon, Progress, Sheet, TopBar } from '../components/ui';
+import { Cta, Icon, Sheet, Steps, TopBar } from '../components/ui';
 import { Wheel } from '../components/Wheel';
 import { getState, setState } from '../state/store';
 
@@ -51,8 +51,8 @@ export default function Grade() {
 
   return (
     <div className="screen flush">
-      <TopBar right="기본 정보 1 / 3" rightInk />
-      <Progress value={step === 'year' ? 0.1 : step === 'term' ? 0.2 : 0.33} />
+      <TopBar />
+      <Steps step={0} value={step === 'year' ? 0.1 : step === 'term' ? 0.2 : 0.33} />
       <div className="screen">
         <h1 key={title} className="h1 pd-title" style={{ marginTop: 40 }}>{title}</h1>
         {legacyYear && step === 'year' && <p className="sub">학번을 다시 골라 주세요.</p>}

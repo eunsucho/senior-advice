@@ -40,7 +40,7 @@ html, body { background: #e3e5eb; }
 /* ── 누르는 것 · 고른 것 ── */
 .btn-primary, .chip.on, .send.on { background: var(--key); }
 .btn-primary:disabled { background: #d9dce4; color: #fff; }
-.progress > i, .dots i.on, .tabs button.on::after, .thinking .dd i, .type-mine, .timeline .t.now i { background: var(--key); }
+.stp li b, .dots i.on, .tabs button.on::after, .thinking .dd i, .type-mine, .timeline .t.now i { background: var(--key); }
 .on .radio, .on > .box, .agree.on .box, .todo-row.on .box { background: var(--key); border-color: var(--key); }
 .opt.on, .check-row.on, .type-card.mine, .fld input:focus { border-color: var(--key); }
 .opt { padding: 17px 16px; }
@@ -142,7 +142,7 @@ html[data-nav='down']::view-transition-new(root) { animation-name: nv-stay; }
 /* ── 03 기본 정보 ── */
 .pd-title, .pd-in { animation: theme-in .3s ease; }
 @keyframes theme-in { from { opacity: 0; } }
-.tk-title { margin-top: 22px; }
+.tk-title { margin-top: 22px; word-break: keep-all; }
 .tk-sub { margin-top: 6px; font-size: 13.5px; line-height: 1.5; color: var(--sub); word-break: keep-all; }
 .tk-h { margin: 22px 0 10px; font-size: 14px; line-height: 1.4; font-weight: 700; }
 .tk-grid { display: grid; grid-auto-flow: dense; grid-template-columns: 1fr 1fr; gap: 7px; }
@@ -259,7 +259,7 @@ html[data-nav='down']::view-transition-new(root) { animation-name: nv-stay; }
 .ac-screen { height: 100dvh; display: flex; flex-direction: column; overflow: hidden auto; scrollbar-width: none; background: #fff; }
 .ac-screen::-webkit-scrollbar { display: none; }
 .ac-screen:is(.title, .gather) { overflow: hidden; }
-.ac-screen > .topbar { position: static; }
+.ac-screen > :is(.topbar, .stp) { position: static; }
 .ac-screen > * { flex: none; }
 .ac-head { padding: 2px var(--pad) 12px; }
 .ac-head .h1 { font-size: 19px; word-break: keep-all; }
@@ -397,6 +397,16 @@ html[data-nav='down']::view-transition-new(root) { animation-name: nv-stay; }
 .so-card .so-alt li p { font-size: 13.5px; }
 .so-note { padding: 4px var(--pad) 10px; font-size: 12.5px; line-height: 1.5; color: var(--sub); word-break: keep-all; }
 .so .cta { padding-top: 22px; }
+.so-go { display: grid; grid-template-columns: 1fr 1.25fr; gap: 8px; }
+.so-go .btn { height: 56px; font-size: 16px; white-space: nowrap; }
+.so-go .vt-ask { background: #fff; box-shadow: inset 0 0 0 1.5px var(--key); color: var(--key-text); }
+
+/* ── 계획을 저장한 뒤의 끝 화면 ── */
+.dn { background: #fff; }
+.dn-body { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 10px var(--pad); text-align: center; }
+.dn-body img { height: min(300px, 38dvh); width: auto; }
+.dn-body h1 { margin-top: 22px; }
+.dn-body p { margin-top: 8px; font-size: 15px; line-height: 1.5; word-break: keep-all; }
 
 /* ── 17 채팅: 위에는 항목 상자만 ── */
 .sheet { border-radius: 0 0 22px 22px; box-shadow: 0 1px 0 var(--line), 0 8px 20px rgba(38, 48, 92, .05); }
@@ -484,5 +494,16 @@ html[data-nav='down']::view-transition-new(root) { animation-name: nv-stay; }
   html:not(.motion-ok) :is(.fd-sub, .fd-more svg) { transition: none; }
 }
 
-/* 마지막 답이 입력창 뒤로 들어가지 않게 */
-.ch-end { scroll-margin-bottom: 120px; }
+/* 위 플랜과 입력창은 자리를 지키고 가운데 대화만 스크롤한다 */
+.ch-screen { position: relative; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+.ch-screen > .sheet { position: relative; flex: none; }
+.ch-screen > .msgs { flex: 1; min-height: 0; overflow: hidden auto; overscroll-behavior: contain; padding-bottom: 20px; scrollbar-width: thin; }
+.ch-screen > .msgs > * { flex: none; }
+.ch-screen > .composer { position: relative; flex: none; background: #fff; }
+.ch-fit { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .24s cubic-bezier(.3, .7, .2, 1), visibility .24s; }
+.ch-fit.on { grid-template-rows: 1fr; visibility: visible; }
+.ch-fit > div { min-width: 0; min-height: 0; overflow: hidden; }
+.ch-fit:not(.on) > .mini { padding-block: 0; }
+.ch-open { flex: 1; min-width: 0; min-height: 34px; display: flex; align-items: center; gap: 8px; text-align: left; }
+.ch-open svg { flex: none; }
+@media (prefers-reduced-motion: reduce) { .ch-fit { transition: none; } }

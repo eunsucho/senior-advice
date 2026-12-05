@@ -446,6 +446,12 @@ export async function resync(): Promise<void> {
 }
 
 /** 22 저장(export): 최종 플랜을 plans 테이블에 남긴다 */
+/** 지금 계획을 내 플랜으로 저장한다. 서버 저장은 뒤에서 하고, 실패하면 위쪽 띠로 알린다 */
+export function savePlan() {
+  setState((s) => ({ saved: { at: new Date().toISOString(), persona: s.plan!.main, plan: s.plan!, changes: s.changes.length } }));
+  void exportPlan();
+}
+
 export async function exportPlan() {
   const s = getState();
   if (!supabase || !s.user || s.user.demo || !s.saved) return;
