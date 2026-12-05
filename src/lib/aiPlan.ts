@@ -8,6 +8,7 @@ import { TYPES, type Persona } from '../data/profiles';
 import { buildAiSeniorPlan, dropActs, extendPath, fillPath, finishActs, finishPath, mergeAiPlan, type AiStageViews, type ExplainView, type PlanView, type SelectView } from '../logic/aiPlan';
 import { applyLikes, planTerms, samePlan, type Profile } from '../logic/plan';
 import { isComplete } from '../logic/scoring';
+import { takenAll } from '../logic/taking';
 import { getState, setState, type AiRunState, type AppState } from '../state/store';
 import { callFunction, exportPlan, flushUserState, requireAccessToken, LIVE } from './supabase';
 
@@ -15,7 +16,7 @@ export const AI_ENABLED = LIVE;
 const PERSONAS: Persona[] = ['industry', 'grad'];
 const DEFAULT_PROFILE: Profile = { entryYear: 24, grade: 3, semester: 1 };
 
-export function buildAiInput(s: Pick<AppState, 'profile' | 'result' | 'answers' | 'taken' | 'doneActs' | 'participantCode'>) {
+export function buildAiInput(s: Pick<AppState, 'profile' | 'result' | 'answers' | 'taken' | 'taking' | 'doneActs' | 'participantCode'>) {
   const r = s.result;
   if (!r) return null;
   const t = TYPES[r.type];
@@ -23,7 +24,8 @@ export function buildAiInput(s: Pick<AppState, 'profile' | 'result' | 'answers' 
     profile: s.profile ?? DEFAULT_PROFILE,
     result: { appSum: r.appSum, carSum: r.carSum, app: r.app, car: r.car, appLevel: r.appLevel, carLevel: r.carLevel, type: r.type, field: r.field, tags: r.tags, role1: r.role1, role2: r.role2, code: r.code },
     scenes: s.answers.scenes.map((id) => ({ id, text: SCENES.find((x) => x.id === id)?.text ?? id })),
-    taken: s.taken,
+    // 수강 중(taking)도 지금은 들은 과목으로 넘긴다. 따로 넘길지는 처리 규칙을 정한 뒤에 바꾼다
+    taken: takenAll(s),
     // 비교과 추천과 같은 완료 판정. 일반 활동 경험은 제외 대상에 넣지 않는다.
     completedRequirements: [...new Set(finishedReqs(s.taken, s.doneActs).map((id) => ACTIVITY_BY_ID[id].cat === 'intern' ? 'req_intern' as const : 'req_sanhak' as const))].sort(),
     typeInfo: { name: t.name, axis: t.axis, description: t.description, strength: t.strength, activities: t.activities, tip: t.tip },
@@ -81,7 +83,7 @@ function refreshPlan(first: boolean) {
   const v = s.ai && views(s.ai);
   if (!v || !s.result) return;
   const react = (to: string) => Object.keys(s.courseReact).filter((id) => s.courseReact[id] === to);
-  const opts = { entryYear: (s.profile ?? DEFAULT_PROFILE).entryYear, taken: s.taken, liked: react('like'), passed: react('pass') };
+  const opts = { entryYear: (s.profile ?? DEFAULT_PROFILE).entryYear, taken: takenAll(s), liked: react('like'), passed: react('pass') };
   const main = s.result.car === 'J' ? 'industry' : 'grad';
   const other = main === 'industry' ? 'grad' : 'industry';
   const terms = planTerms(s.profile ?? DEFAULT_PROFILE, 8);
@@ -89,7 +91,7 @@ function refreshPlan(first: boolean) {
   const base = ready(main);
   const path = fillPath(base, { ...opts, field: s.result.field, subs: s.result.tags });
   const paths = { [main]: path, [other]: ready(other) } as Record<Persona, PlanView>;
-  const built = buildAiSeniorPlan(s.result, s.taken, { ...v, paths });
+  const built = buildAiSeniorPlan(s.result, takenAll(s), { ...v, paths });
   const chosen = new Set(base.semesters.flatMap((x) => x.courses));
   const planned = new Set(path.semesters.flatMap((x) => x.courses));
   for (const sem of built.semesters) {

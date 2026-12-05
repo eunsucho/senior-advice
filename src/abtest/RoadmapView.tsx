@@ -6,7 +6,7 @@ import { COURSES, tileName, type Category, type Course, type Term } from '../dat
 import { FIELDS, SENIORS, type Persona } from '../data/profiles';
 import { SYLLABI } from '../data/syllabus';
 import { currentTerm, termLabel } from '../logic/plan';
-import { getState, markGuided, toggleReact, useApp } from '../state/store';
+import { getState, markGuided, toggleReact, useApp, useTakenAll } from '../state/store';
 import { Heart, type Rec } from './Variants';
 import { openCourse, reduceMotion } from './variant';
 
@@ -115,7 +115,7 @@ export function RoadmapView({ recs: ranked, palette }: { recs: Rec[]; palette: s
     [ranked],
   );
   const react = useApp((s) => s.courseReact);
-  const taken = useApp((s) => s.taken);
+  const taken = useTakenAll();
   const profile = useApp((s) => s.profile);
   const details = useApp((s) => s.ai?.details);
   const persona: Persona = useApp((s) => (s.result?.car === 'G' ? 'grad' : 'industry'));

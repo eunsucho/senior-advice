@@ -192,4 +192,29 @@ function harness() {
     } finally { restored.cleanup(); }
     console.log('PASS J: favorites save, clear, switch to pass, recover after failure, restore on another device, and stay account-isolated');
   } finally { b.cleanup(); }
+
+  // 수강 중(taking)은 user_state 스냅샷에 taken 과 따로 저장된다. AI 입력은 지금은 둘을 합쳐 예전과 같다.
+  const k=harness();
+  try {
+    k.api.startSync(); k.emit(k.sess('A')); await k.delay(60);
+    k.store.setState({...k.progress,taken:['course1'],taking:['course2']}); await k.api.flushUserState();
+    assert.equal(JSON.stringify(k.db.get('A').taken),JSON.stringify(['course1']));
+    assert.equal(JSON.stringify(k.db.get('A').taking),JSON.stringify(['course2']));
+    const merged=k.ai.buildAiInput(k.store.getState());
+    assert.equal(JSON.stringify(merged.taken),JSON.stringify(['course1','course2']));
+    const before=JSON.stringify(k.ai.buildAiInput({...k.store.getState(),taken:['course1','course2'],taking:[]}));
+    assert.equal(JSON.stringify(merged),before);
+    const other=harness();
+    try {
+      other.db.set('A',JSON.parse(JSON.stringify(k.db.get('A'))));
+      const legacy=JSON.parse(JSON.stringify(k.db.get('A'))); delete legacy.taking; other.db.set('L',legacy);
+      other.api.startSync(); other.emit(other.sess('A')); await other.delay(60);
+      assert.equal(JSON.stringify(other.store.getState().taking),JSON.stringify(['course2']));
+      other.emit(other.sess('L')); await other.delay(60);
+      assert.equal(JSON.stringify(other.store.getState().taking),'[]');
+      other.emit(other.sess('B')); await other.delay(60);
+      assert.equal(other.store.getState().taking.length,0); assert.equal(other.store.getState().taken.length,0);
+    } finally { other.cleanup(); }
+    console.log('PASS K: in-progress courses save apart from taken, restore on another device, default to empty for old saves, stay account-isolated, and keep the AI input unchanged');
+  } finally { k.cleanup(); }
 })().catch(e=>{console.error(e);process.exitCode=1;});

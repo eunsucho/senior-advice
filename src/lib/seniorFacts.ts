@@ -6,6 +6,7 @@ import { getGraduationRequirement } from '../data/graduation';
 import { FIELDS } from '../data/profiles';
 import { SYLLABI } from '../data/syllabus';
 import { currentTerm, gradStatus, termLabel, type SeniorPlan } from '../logic/plan';
+import { takenAll } from '../logic/taking';
 import type { AppState } from '../state/store';
 
 const nameOf = (id: string) => COURSE_BY_ID[id]?.name ?? ACTIVITY_BY_ID[id]?.name ?? id;
@@ -35,19 +36,21 @@ export const GUIDE = `상담 범위 안에서 답하는 법 (최우선 상담 �
 - 선이수를 안 들었다고 무조건 말리지 않는다. 무엇이 어려울지와 어떻게 채울지를 말한다.
 - 후배가 동의를 구하는 질문이어도 자료와 어긋나면 그렇다고 말한다.`;
 
-type FactState = Pick<AppState, 'profile' | 'taken' | 'doneActs' | 'likedActs' | 'passedActs' | 'courseReact' | 'answers'>;
+type FactState = Pick<AppState, 'profile' | 'taken' | 'doneActs' | 'likedActs' | 'passedActs' | 'courseReact' | 'answers'> & Partial<Pick<AppState, 'taking'>>;
 
 export function seniorFacts(s: FactState, plan: SeniorPlan, text: string, refId?: string): string {
   const p = s.profile ?? { entryYear: 24, grade: 3, semester: 1 as const };
   const req = gradReqFor(p.entryYear);
   const planned = plan.semesters.flatMap((x) => x.items.filter((i) => i.kind === 'course').map((i) => i.id));
-  const now = gradStatus(s.taken, p.entryYear);
-  const after = gradStatus([...s.taken, ...planned], p.entryYear);
+  // 수강 중도 지금은 들은 과목처럼 센다 (src/logic/taking.ts)
+  const taken = takenAll(s);
+  const now = gradStatus(taken, p.entryYear);
+  const after = gradStatus([...taken, ...planned], p.entryYear);
   const left = (x: { done: number; total: number }) => Math.max(0, x.total - x.done);
   const row = (name: string, k: 'core' | 'adv' | 'tenK') =>
     now[k].total ? `- ${name}: ${now[k].total}과목 중 ${now[k].done}과목 이수, ${left(now[k])}과목 남음. 플랜대로 들으면 ${left(after[k])}과목 남음` : '';
-  const basics = req.basics.filter((id) => !s.taken.includes(id));
-  const done = finishedReqs(s.taken, s.doneActs).map((id) => ACTIVITY_BY_ID[id].cat);
+  const basics = req.basics.filter((id) => !taken.includes(id));
+  const done = finishedReqs(taken, s.doneActs).map((id) => ACTIVITY_BY_ID[id].cat);
   const internNeeded = getGraduationRequirement(p.entryYear)?.internshipRequired;
   const acts = REQ_ACTS.filter((a) => a.id !== 'req_intern' || internNeeded).map(
     (a) => `- ${a.name}: ${done.includes(a.id === 'req_intern' ? 'intern' : 'industry') ? '끝냄' : `아직 안 함. ${a.desc}`}`,
@@ -56,7 +59,7 @@ export function seniorFacts(s: FactState, plan: SeniorPlan, text: string, refId?
   const fields = s.answers.fields ?? (s.answers.fieldPick ? [s.answers.fieldPick] : []);
 
   const catalog = COURSES.filter((c) => !c.excludeFromRec).map((c) => {
-    const pre = (c.pre ?? []).map((id) => `${nameOf(id)}(${s.taken.includes(id) ? '이수' : '미이수'})`).join(', ');
+    const pre = (c.pre ?? []).map((id) => `${nameOf(id)}(${taken.includes(id) ? '이수' : '미이수'})`).join(', ');
     return [
       c.name,
       c.cat,
@@ -65,7 +68,7 @@ export function seniorFacts(s: FactState, plan: SeniorPlan, text: string, refId?
       `선이수 ${pre || '없음'}`,
       c.field ? FIELDS[c.field].name : '',
       c.tenK ? '1만라인 지정' : '',
-      s.taken.includes(c.id) ? '이미 들음' : '',
+      taken.includes(c.id) ? '이미 들음' : '',
     ]
       .filter(Boolean)
       .join(' | ');

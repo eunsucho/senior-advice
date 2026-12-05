@@ -4,6 +4,7 @@ import { ACTIVITY_BY_ID, COURSE_BY_ID } from '../data/catalog';
 import { FIELDS, TYPES, type Persona } from '../data/profiles';
 import { swapCandidates, type PlanItem, type Ref, type SeniorPlan } from '../logic/plan';
 import type { Result } from '../logic/scoring';
+import { takenAll } from '../logic/taking';
 import type { ChatMsg, Proposal } from '../state/store';
 import { getState } from '../state/store';
 import { mentioned, seniorFacts } from './seniorFacts';
@@ -53,19 +54,20 @@ export async function sendChat(input: ChatInput, h: ChatHandlers, signal?: Abort
   if (!LIVE) return mockChat(input, h, signal);
   try {
     const s = getState();
+    const taken = takenAll(s);
     const refId = input.ref && findItem(input.plan, input.ref.key)?.item.id;
     const res = await callFunction('senior-chat', {
       body: JSON.stringify({
         persona: input.persona,
         participant_code: s.participantCode || null,
-        taken: s.taken.map((id) => COURSE_BY_ID[id]?.name).filter(Boolean),
+        taken: taken.map((id) => COURSE_BY_ID[id]?.name).filter(Boolean),
         // 서버는 이 값을 '지금 학기:' 뒤에 그대로 넣는다. 학사 자료를 여기에 이어 붙이면 서버를 다시 배포하지 않아도 선배가 읽는다
         term: seniorFacts(s, input.plan, input.text, refId),
         text: input.text,
         ref: input.ref,
         result: { code: input.result.code, type: TYPES[input.result.type].name, field: FIELDS[input.result.field].name, tags: input.result.tags, levels: { app: input.result.appLevel, car: input.result.carLevel } },
         plan: input.plan,
-        candidates: candidates(input, s.taken),
+        candidates: candidates(input, taken),
         // 마지막은 방금 보낸 질문이라 text 와 겹친다
         history: input.history.slice(0, -1).filter((m) => m.role !== 'system').slice(-12).map((m) => ({ role: m.role === 'user' ? 'user' : 'assistant', text: m.text })),
       }),

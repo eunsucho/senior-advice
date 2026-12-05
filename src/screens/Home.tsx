@@ -6,7 +6,7 @@ import { Avatar, Icon, TopBar } from '../components/ui';
 import { SENIORS, TYPES } from '../data/profiles';
 import { LIVE, loadSavedPlan, signOut } from '../lib/supabase';
 import { currentTerm, termLabel } from '../logic/plan';
-import { resetAll, resetSurvey, setState, useApp } from '../state/store';
+import { resetAll, resetSurvey, setState, useApp, useTakenAll } from '../state/store';
 
 const TABS = [
   { to: '/home', name: '홈', d: 'M4 10.2 12 4l8 6.2V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z' },
@@ -140,7 +140,7 @@ export function PlanTab() {
   const saved = useApp((s) => s.saved);
   const plan = useApp((s) => s.plan)!;
   const checks = useApp((s) => s.checks);
-  const taken = useApp((s) => s.taken);
+  const taken = useTakenAll();
   const [busy, setBusy] = useState(false);
   const base = saved?.plan ?? plan;
 
