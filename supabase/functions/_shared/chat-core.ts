@@ -3,6 +3,7 @@
 //    지원 님이 gpt-6.1-terra 로 검증한 형태가 이것뿐이라 chat/completions 대신 이 형태를 쓴다. 웹으로는 기존처럼 SSE 로 흘린다.
 //  - 교체 제안은 propose_change 도구 대신 스키마의 proposal(from_key, to_id)로 받고, 후보 목록 안에 있는 것만 통과시킨다.
 import { describeStudent } from './typeGuide.ts';
+import { syllabusPrompt, type SyllabusContext } from './syllabus-rag.ts';
 import { CHAT_SCOPE_POLICY } from './chat-policy.generated.ts';
 
 export type Ref = { kind: 'course' | 'activity'; id: string; name: string; why: string };
@@ -83,7 +84,7 @@ export function chatSchema(b: ChatBody) {
   });
 }
 
-export function buildChatRequest(b: ChatBody, o: { model: string; effort: string; budget?: number }) {
+export function buildChatRequest(b: ChatBody, o: { model: string; effort: string; budget?: number; syllabus?: SyllabusContext }) {
   const userText = b.ref ? `[${b.ref.name} (${b.ref.key})에 대해] ${b.text}` : b.text;
   return {
     model: o.model,
@@ -91,7 +92,7 @@ export function buildChatRequest(b: ChatBody, o: { model: string; effort: string
     reasoning: { effort: o.effort },
     max_output_tokens: o.budget ?? 3500,
     input: [
-      { role: 'system', content: systemPrompt(b) },
+      { role: 'system', content: systemPrompt(b) + syllabusPrompt(o.syllabus) },
       ...b.history.slice(-12).map((m) => ({ role: m.role, content: m.text })),
       { role: 'user', content: userText },
     ],
