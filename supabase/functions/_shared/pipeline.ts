@@ -8,7 +8,7 @@ import { enforcePath, filterCandidates, graduationContext, MAX_COURSES_PER_SEMES
 import type { RunRecord, RunStore, StepRecord } from './store.ts';
 import { GRADUATION_REQUIREMENTS, PERSONAS, StageError, type AiInput, type DroppedItem, type PathOut, type Persona } from './types.ts';
 
-export const ADAPTER_VERSION = 'ai-int-2';
+export const ADAPTER_VERSION = 'ai-int-3';
 
 /** 구버전 taken의 요건 ID도 보존한다. 과목·일반 활동으로 요건 완료를 추정하지 않는다. */
 function completedGraduationRequirements(input: AiInput) {
@@ -34,7 +34,7 @@ async function sha256Hex(text: string) {
 }
 export async function inputHash(input: AiInput) {
   const { profile, result, scenes, taken } = input;
-  return sha256Hex(JSON.stringify({ v: ADAPTER_VERSION, profile, result, scenes: scenes.map((s) => s.id), taken: [...taken].sort(), completedRequirements: completedGraduationRequirements(input).map((r) => r.id) }));
+  return sha256Hex(JSON.stringify({ v: ADAPTER_VERSION, profile, result, scenes: scenes.map((s) => s.id), taken: [...taken].sort(), taking: [...new Set(input.taking ?? [])].sort(), completedRequirements: completedGraduationRequirements(input).map((r) => r.id) }));
 }
 
 /** 같은 입력(해시)의 가장 최근 실행을 다시 쓴다. fresh 면 새로 만든다. */
@@ -62,7 +62,7 @@ export function prepareRun(input: AiInput) {
     throw new StageError('BAD_INPUT', `입력을 AI 형식으로 바꾸지 못했습니다: ${(e as Error).message}`, 422, false);
   }
   const terms: string[] = base.semesters;
-  const candidates = filterCandidates(base.candidates, terms);
+  const candidates = filterCandidates(base.candidates, terms, true);
   if (!candidates.length) throw new StageError('NO_CANDIDATES', '배치할 수 있는 후보 과목이 없습니다.', 422, false);
   const h = terms.length;
   const count = Math.min(candidates.length, Math.max(10, Math.min(24, h * 4 + 2)));
@@ -73,13 +73,14 @@ export function prepareRun(input: AiInput) {
     evidence: [...base.context.evidence, ...completedRequirements.map((r) => ({ id: `graduation.${r.id}`, text: `사용자 입력: ${r.name} 졸업요건 완료` }))],
     constraints: {
       ...base.context.constraints,
-      placement_rules: placementRules(terms),
+      placement_rules: placementRules(terms, true),
       max_courses_per_semester: MAX_COURSES_PER_SEMESTER,
-      graduation: graduationContext(input.profile.entryYear, input.taken),
+      graduation: graduationContext(input.profile.entryYear, [...input.taken, ...(input.taking ?? [])]),
+      graduation_basis: '다음 학기 시작 시점 기준 예상이다. 현재 수강 중 과목의 실제 이수 완료를 보장하지 않는다.',
       completed_graduation_requirements: completedRequirements,
     },
   };
-  return { ...base, context, candidates, count, minimum, terms, takenAiIds: new Set<string>(base.context.student.completed_courses) };
+  return { ...base, context, candidates, count, minimum, terms, takenAiIds: new Set<string>([...base.context.student.completed_courses, ...(base.context.student.taking_courses ?? [])]) };
 }
 
 // ───────── 단계 결과 -> 웹으로 보내는 view (웹 slug 사용) ─────────
@@ -164,7 +165,7 @@ export async function runStage(deps: Deps, run: RunRecord, spec: StageSpec): Pro
       const metadata = pool.courses.map((c: any) => AI_BY_ID[c.course_id]);
       if (spec.kind === 'plan') {
         const raw = await provider.planPath({ ...prepared, pool, metadata, persona: spec.persona });
-        const fixed = enforcePath(raw, terms, prepared.takenAiIds);
+        const fixed = enforcePath(raw, terms, prepared.takenAiIds, true);
         if (!fixed.path.semesters.some((s) => s.course_ids.length)) throw new StageError('RULES_EMPTY', '학기 규칙을 적용하니 남는 과목이 없습니다. 다시 시도해 주세요.');
         output = fixed;
       } else {

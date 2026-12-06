@@ -78,14 +78,14 @@ const MAX_PER_TERM = 3;
  *  - 선이수가 뒤 학기에 있으면 두 과목의 자리를 바꾼다
  * 권장 학기보다 이르게 두지 않고, 첫 학기에는 개설이 확인된 과목만 두는 규칙은 서버와 같다.
  */
-export function finishPath(path: PlanView, opts: { entryYear: number; taken: string[]; liked?: string[]; passed?: string[] }): PlanView {
+export function finishPath(path: PlanView, opts: { entryYear: number; taken: string[]; liked?: string[]; passed?: string[]; futurePlan?: boolean }): PlanView {
   const basics = gradReqFor(opts.entryYear).basics;
   const must = (id: string) => basics.includes(id);
   const terms = path.semesters.map((s) => s.term);
   const slots = path.semesters.map((s) => s.courses.filter((id) => must(id) || !opts.passed?.includes(id)));
   const can = (id: string, ti: number) => {
     const c = COURSE_BY_ID[id];
-    return !!c && !c.excludeFromRec && c.term <= terms[ti] && (ti > 0 || c.offered === 'confirmed');
+    return !!c && !c.excludeFromRec && c.term <= terms[ti] && (opts.futurePlan || ti > 0 || c.offered === 'confirmed');
   };
   const missing = (ids: string[]) => ids.filter((id) => !opts.taken.includes(id) && !slots.flat().includes(id));
   for (const id of missing(basics)) {
@@ -128,7 +128,7 @@ const CAP = 5;
  * 남은 전공코어·1만라인·전공심화 과목 수만큼 과목을 더 넣는다.
  * 한 학기 3과목부터 채우고, 자리가 모자라면 5과목까지 늘린다. 그래도 모자라면 졸업요건에 세지 않는 과목과 바꾼다.
  */
-export function fillPath(path: PlanView, opts: { entryYear: number; taken: string[]; liked?: string[]; passed?: string[]; field?: string; subs?: string[] }): PlanView {
+export function fillPath(path: PlanView, opts: { entryYear: number; taken: string[]; liked?: string[]; passed?: string[]; field?: string; subs?: string[]; futurePlan?: boolean }): PlanView {
   const req = gradReqFor(opts.entryYear);
   const terms = path.semesters.map((s) => s.term);
   const slots = path.semesters.map((s) => [...s.courses]);
@@ -138,7 +138,7 @@ export function fillPath(path: PlanView, opts: { entryYear: number; taken: strin
     return g.total - g.done;
   };
   const counts = { core: (c: Course) => req.coreCats.includes(c.cat), tenK: (c: Course) => !!c.tenK, adv: (c: Course) => c.cat === '전공심화' };
-  const open = (c: Course, ti: number) => c.term <= terms[ti] && (ti > 0 || c.offered === 'confirmed');
+  const open = (c: Course, ti: number) => c.term <= terms[ti] && (opts.futurePlan || ti > 0 || c.offered === 'confirmed');
   const inOrder = (c: Course, ti: number) =>
     slots.every((s, j) => s.every((id) => !(c.pre?.includes(id) && j >= ti) && !(COURSE_BY_ID[id]?.pre?.includes(c.id) && j <= ti)));
   const score = (c: Course) =>
@@ -240,7 +240,7 @@ export function finishActs(plan: SeniorPlan, r: Pick<Result, 'app'>, opts: { ent
   return { ...plan, semesters };
 }
 
-export function buildAiSeniorPlan(r: Result, taken: string[], views: AiStageViews): SeniorPlan {
+export function buildAiSeniorPlan(r: Result, taken: string[], views: AiStageViews, futurePlan = false): SeniorPlan {
   const main: Persona = r.car === 'J' ? 'industry' : 'grad';
   const other: Persona = main === 'industry' ? 'grad' : 'industry';
   const terms = views.paths[main].semesters.map((s) => s.term);
@@ -300,7 +300,7 @@ export function buildAiSeniorPlan(r: Result, taken: string[], views: AiStageView
     otherIds.forEach((id) => done[other].add(id));
 
     const every = [...mainIds, ...otherIds];
-    const offerNotice = ti > 0 && every.some((id) => COURSE_BY_ID[id] && COURSE_BY_ID[id].offered !== 'confirmed');
+    const offerNotice = futurePlan ? every.length > 0 : ti > 0 && every.some((id) => COURSE_BY_ID[id] && COURSE_BY_ID[id].offered !== 'confirmed');
     return {
       term,
       label: termLabel(term),

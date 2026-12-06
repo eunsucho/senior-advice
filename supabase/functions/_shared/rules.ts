@@ -9,20 +9,20 @@ import { termIndex, type AiCourse, type DroppedItem, type PathOut, type WebCours
 export const MAX_COURSES_PER_SEMESTER = 3;
 
 /** src/logic/plan.ts buildSeniorPlan 안의 allowed() 와 같은 규칙 (rules.test.ts 가 76과목×8학기로 대조한다) */
-export function placementAllowed(c: WebCourse, term: string, firstTerm: string): boolean {
-  return !c.excludeFromRec && termIndex(c.term) <= termIndex(term) && (term !== firstTerm || c.offered === 'confirmed');
+export function placementAllowed(c: WebCourse, term: string, firstTerm: string, futurePlan = false): boolean {
+  return !c.excludeFromRec && termIndex(c.term) <= termIndex(term) && (futurePlan || term !== firstTerm || c.offered === 'confirmed');
 }
 
 /** 계획 학기 중 어느 한 곳에도 배치할 수 없는 과목은 모델에게 보여 주지 않는다 */
-export function filterCandidates(candidates: AiCourse[], terms: string[]): AiCourse[] {
+export function filterCandidates(candidates: AiCourse[], terms: string[], futurePlan = false): AiCourse[] {
   return candidates.filter((c) => {
     const slug = aiToSlug(c.course_id);
     const w = slug ? BY_SLUG[slug] : undefined;
-    return !!w && terms.some((t) => placementAllowed(w, t, terms[0]));
+    return !!w && terms.some((t) => placementAllowed(w, t, terms[0], futurePlan));
   });
 }
 
-export function enforcePath(path: PathOut, terms: string[], takenAiIds: Set<string>): { path: PathOut; dropped: DroppedItem[] } {
+export function enforcePath(path: PathOut, terms: string[], takenAiIds: Set<string>, futurePlan = false): { path: PathOut; dropped: DroppedItem[] } {
   const dropped: DroppedItem[] = [];
   const semesters = path.semesters.map((s) => {
     const kept: string[] = [];
@@ -34,7 +34,7 @@ export function enforcePath(path: PathOut, terms: string[], takenAiIds: Set<stri
       else if (takenAiIds.has(id)) reason = 'taken';
       else if (w.excludeFromRec) reason = 'excluded';
       else if (termIndex(w.term) > termIndex(s.semester)) reason = 'too_early';
-      else if (s.semester === terms[0] && w.offered !== 'confirmed') reason = 'not_confirmed_now';
+      else if (!futurePlan && s.semester === terms[0] && w.offered !== 'confirmed') reason = 'not_confirmed_now';
       else if (kept.length >= MAX_COURSES_PER_SEMESTER) reason = 'over_cap';
       if (reason) dropped.push({ semester: s.semester, course_id: id, reason });
       else kept.push(id);
@@ -67,10 +67,10 @@ export function graduationContext(entryYear: number, takenSlugs: string[]) {
   };
 }
 
-export function placementRules(terms: string[]): string[] {
+export function placementRules(terms: string[], futurePlan = false): string[] {
   return [
-    `계획은 ${terms[0]}(현재 학기)부터 시작한다.`,
-    `첫 학기(${terms[0]})에는 offered_terms.status 가 confirmed 인 과목만 배치한다. 이후 학기에는 개설이 확인되지 않은 과목도 배치할 수 있다(학생 안내는 코드가 붙인다).`,
+    `계획은 ${terms[0]}(${futurePlan ? '다음 학기' : '현재 학기'})부터 시작한다.`,
+    futurePlan ? 'offered_terms는 기존 자료의 개설 상태이며 다음 학기 개설의 확정 근거가 아니다. 미래 학기 추천에 사용할 수 있지만 실제 개설을 보장하지 않는다.' : `첫 학기(${terms[0]})에는 offered_terms.status 가 confirmed 인 과목만 배치한다. 이후 학기에는 개설이 확인되지 않은 과목도 배치할 수 있다(학생 안내는 코드가 붙인다).`,
     '과목을 offered_terms.recommended_term 보다 이른 학기에 배치하지 않는다. 학생이 이미 그 학기를 지났다면 현재 학기부터 가능하다.',
     '선이수 과목(prerequisites)을 아직 듣지 않았다는 이유만으로 과목을 제외하지 않는다. 선수과목 안내는 코드가 붙인다. 없는 선수·개설 조건을 만들지 않는다.',
     `한 학기에 교과는 최대 ${MAX_COURSES_PER_SEMESTER}개이며 채우기 의무는 없다.`,

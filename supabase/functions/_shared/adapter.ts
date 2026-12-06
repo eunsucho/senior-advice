@@ -1,7 +1,7 @@
 // 웹 v6 판정 결과 -> 지원 님 AI 입력(record). 판정은 웹이 이미 끝냈으므로 점수를 다시 계산하지 않고 결과값만 옮긴다.
 // 체계가 다른 곳은 변환하고, 변환 사실은 notes 로 돌려준다 (불일치 목록: CHANGES_ai_integration.md).
 import { slugToAi } from './catalog.ts';
-import { currentTerm, planTerms } from './terms.ts';
+import { currentTerm, recommendationTerms } from './terms.ts';
 import type { AiInput } from './types.ts';
 
 /** 웹 분야 -> AI 분야 코드 (AI survey.json 은 A/E/W/C/T) */
@@ -29,12 +29,15 @@ export function toAiRecord(input: AiInput) {
   const { profile, result: r, scenes, typeInfo } = input;
   const notes: string[] = [];
   const field = FIELD_TO_AI[r.field];
-  const sem = currentTerm(profile);
-  const horizon = planTerms(profile).length;
+  const terms = recommendationTerms(profile);
+  if (!terms.length) throw new Error('다음 학기부터의 정규 학부 계획 범위가 없습니다. 졸업 이후 또는 추가 학기 계획은 별도 설정이 필요합니다.');
+  const sem = terms[0];
+  const horizon = terms.length;
 
   const unknownTaken = input.taken.filter((s) => !slugToAi(s));
   if (unknownTaken.length) notes.push(`이수 과목 중 AI 카탈로그에 대응이 없는 것: ${unknownTaken.join(', ')}`);
   const completed = [...new Set(input.taken.map(slugToAi).filter((x): x is string => !!x))];
+  const taking = [...new Set((input.taking ?? []).map(slugToAi).filter((x): x is string => !!x && !completed.includes(x)))];
 
   const axis = (sum: number, label: string, level: 1 | 2 | 3) => ({
     sum, label, clarity: CLARITY[level], clarity_level: level, consistency_conflict: false, min: -WEB_RANGE, max: WEB_RANGE, normalized: sum / WEB_RANGE,
@@ -53,12 +56,14 @@ export function toAiRecord(input: AiInput) {
     profile: {
       entry_year: 2000 + profile.entryYear,
       semester: sem,
+      current_semester: currentTerm(profile),
       horizon,
       double_major: false,
       credit_cap: null,
       activity_load: 'unspecified',
       goals: { industry: '', grad: '' },
       completed_courses: completed,
+      taking_courses: taking,
     },
     survey: {
       schema_version: 3,
@@ -72,6 +77,7 @@ export function toAiRecord(input: AiInput) {
         semester: sem,
         double_major: false,
         completed_courses: completed,
+        taking_courses: taking,
       },
       type: r.type,
       type_info: { name: typeInfo.name, axes: typeInfo.axis, description: typeInfo.description, strength: typeInfo.strength, activities: typeInfo.activities, caution: typeInfo.tip },
