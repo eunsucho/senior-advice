@@ -45,6 +45,8 @@ export interface AiInput {
   result: WebResult;
   scenes: WebScene[];
   taken: string[];
+  /** 현재 수강 중인 과목. taken과 달리 아직 이수 완료로 단정하지 않는다. */
+  taking?: string[];
   /** 사용자가 완료했다고 입력한 졸업요건. 이전 클라이언트·저장 실행에는 없을 수 있다. */
   completedRequirements?: GraduationRequirementId[];
   typeInfo: WebTypeInfo;

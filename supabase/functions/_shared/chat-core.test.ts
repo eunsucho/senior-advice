@@ -19,6 +19,13 @@ const body: ChatBody = {
 const completed = (o: unknown) => ({ status: 'completed', output: [{ type: 'message', content: [{ type: 'output_text', text: JSON.stringify(o) }] }] });
 
 describe('채팅 요청', () => {
+  it('분반 비교는 더 긴 설명을 허용하고 현재 수강 배경을 함께 전달한다', () => {
+    const r = buildChatRequest({ ...body, text: '운영체제 41분반과 42분반 비교', taking: ['운영체제'] }, { model: 'm', effort: 'medium' });
+    expect((r.text.format.schema as any).properties.answer.maxLength).toBe(2400);
+    expect((req.text.format.schema as any).properties.answer.maxLength).toBe(1200);
+    expect(r.input[0].content).toContain('현재 수강 중 (완료 확정 아님): 운영체제');
+    expect(r.input[0].content).toContain('평판·후기를 추정하지 않는다');
+  });
   const req = buildChatRequest(body, { model: 'gpt-6.1-terra', effort: 'medium' });
   it('Responses API 형태: 모델·추론 강도·strict 스키마·store=false', () => {
     expect(req).toMatchObject({ model: 'gpt-6.1-terra', store: false, reasoning: { effort: 'medium' } });

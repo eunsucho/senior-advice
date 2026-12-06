@@ -15,7 +15,7 @@ export const AI_ENABLED = LIVE;
 const PERSONAS: Persona[] = ['industry', 'grad'];
 const DEFAULT_PROFILE: Profile = { entryYear: 24, grade: 3, semester: 1 };
 
-export function buildAiInput(s: Pick<AppState, 'profile' | 'result' | 'answers' | 'taken' | 'doneActs' | 'participantCode'>) {
+export function buildAiInput(s: Pick<AppState, 'profile' | 'result' | 'answers' | 'taken' | 'doneActs' | 'participantCode'> & { taking?: string[] }) {
   const r = s.result;
   if (!r) return null;
   const t = TYPES[r.type];
@@ -24,6 +24,7 @@ export function buildAiInput(s: Pick<AppState, 'profile' | 'result' | 'answers' 
     result: { appSum: r.appSum, carSum: r.carSum, app: r.app, car: r.car, appLevel: r.appLevel, carLevel: r.carLevel, type: r.type, field: r.field, tags: r.tags, role1: r.role1, role2: r.role2, code: r.code },
     scenes: s.answers.scenes.map((id) => ({ id, text: SCENES.find((x) => x.id === id)?.text ?? id })),
     taken: s.taken,
+    taking: [...new Set(s.taking ?? [])].filter(id => !s.taken.includes(id)),
     // 비교과 추천과 같은 완료 판정. 일반 활동 경험은 제외 대상에 넣지 않는다.
     completedRequirements: [...new Set(finishedReqs(s.taken, s.doneActs).map((id) => ACTIVITY_BY_ID[id].cat === 'intern' ? 'req_intern' as const : 'req_sanhak' as const))].sort(),
     typeInfo: { name: t.name, axis: t.axis, description: t.description, strength: t.strength, activities: t.activities, tip: t.tip },
@@ -31,7 +32,7 @@ export function buildAiInput(s: Pick<AppState, 'profile' | 'result' | 'answers' 
   };
 }
 /** 입력이 같은지 비교하는 키 (참가자 코드는 제외) */
-const keyOf = (input: NonNullable<ReturnType<typeof buildAiInput>>) => JSON.stringify({ v: 2, p: input.profile, r: input.result, s: input.scenes.map((x) => x.id), t: [...input.taken].sort(), completedRequirements: input.completedRequirements });
+const keyOf = (input: NonNullable<ReturnType<typeof buildAiInput>>) => JSON.stringify({ v: 3, p: input.profile, r: input.result, s: input.scenes.map((x) => x.id), t: [...input.taken].sort(), taking: [...input.taking].sort(), completedRequirements: input.completedRequirements });
 
 export class AiStageError extends Error {
   constructor(public stage: string, message: string, public retryable: boolean) {
@@ -81,15 +82,18 @@ function refreshPlan(first: boolean) {
   const v = s.ai && views(s.ai);
   if (!v || !s.result) return;
   const react = (to: string) => Object.keys(s.courseReact).filter((id) => s.courseReact[id] === to);
-  const opts = { entryYear: (s.profile ?? DEFAULT_PROFILE).entryYear, taken: s.taken, liked: react('like'), passed: react('pass') };
+  const input = buildAiInput(s)!;
+  const background = [...new Set([...s.taken, ...input.taking])];
+  const opts = { entryYear: (s.profile ?? DEFAULT_PROFILE).entryYear, taken: background, liked: react('like'), passed: react('pass'), futurePlan: true };
   const main = s.result.car === 'J' ? 'industry' : 'grad';
   const other = main === 'industry' ? 'grad' : 'industry';
-  const terms = planTerms(s.profile ?? DEFAULT_PROFILE, 8);
+  const start = v.paths[main].semesters[0]?.term;
+  const terms = planTerms(s.profile ?? DEFAULT_PROFILE, 8).filter(t => start && t >= start);
   const ready = (p: Persona) => finishPath(extendPath(v.paths[p], terms), opts);
   const base = ready(main);
   const path = fillPath(base, { ...opts, field: s.result.field, subs: s.result.tags });
   const paths = { [main]: path, [other]: ready(other) } as Record<Persona, PlanView>;
-  const built = buildAiSeniorPlan(s.result, s.taken, { ...v, paths });
+  const built = buildAiSeniorPlan(s.result, background, { ...v, paths }, true);
   const chosen = new Set(base.semesters.flatMap((x) => x.courses));
   const planned = new Set(path.semesters.flatMap((x) => x.courses));
   for (const sem of built.semesters) {

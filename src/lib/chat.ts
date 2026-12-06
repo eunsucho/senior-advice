@@ -53,12 +53,14 @@ export async function sendChat(input: ChatInput, h: ChatHandlers, signal?: Abort
   if (!LIVE) return mockChat(input, h, signal);
   try {
     const s = getState();
+    const experience = s as typeof s & { taking?: string[] };
     const refId = input.ref && findItem(input.plan, input.ref.key)?.item.id;
     const res = await callFunction('senior-chat', {
       body: JSON.stringify({
         persona: input.persona,
         participant_code: s.participantCode || null,
         taken: s.taken.map((id) => COURSE_BY_ID[id]?.name).filter(Boolean),
+        taking: (experience.taking ?? []).map(id => COURSE_BY_ID[id]?.name).filter(Boolean),
         // 서버는 이 값을 '지금 학기:' 뒤에 그대로 넣는다. 학사 자료를 여기에 이어 붙이면 서버를 다시 배포하지 않아도 선배가 읽는다
         term: seniorFacts(s, input.plan, input.text, refId),
         text: input.text,
