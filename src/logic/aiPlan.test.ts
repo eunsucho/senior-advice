@@ -37,6 +37,10 @@ describe('buildAiSeniorPlan', () => {
     },
   };
   const plan = buildAiSeniorPlan(result('J'), ['ds'], views);
+  it('다음 학기부터의 계획은 첫 학기에도 개설 미확정 안내를 붙인다', () => {
+    const future = buildAiSeniorPlan(result('J'), ['ds'], views, true);
+    expect(future.semesters[0].offerNotice).toBe(true);
+  });
   it('J 이면 현직자가 메인, 학기·제목·요약이 채워진다', () => {
     expect(plan.source).toBe('ai');
     expect(plan.main).toBe('industry');

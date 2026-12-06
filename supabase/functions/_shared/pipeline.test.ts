@@ -77,17 +77,17 @@ describe('정상 흐름 (가짜 OpenAI, 지원 님 검증 코드 그대로)', ()
     ]);
     expect(prepareRun(sampleInput({ taken: ['ds', 'hackathon', 'intern_lab'] })).context.constraints.completed_graduation_requirements).toEqual([]);
   });
-  it('select → plan×2 → explain×4 가 모두 ok 이고 view 는 웹 slug 를 쓴다', async () => {
+  it('select → plan×2 → 다음 학기부터 explain×3 가 모두 ok 이고 view 는 웹 slug 를 쓴다', async () => {
     const { deps, store, fetchImpl } = setup();
     const { run, terms, results } = await runAll(deps);
     expect(results.every((r) => r.ok)).toBe(true);
-    expect(terms).toEqual(['3-1', '3-2', '4-1', '4-2']);
-    expect(fetchImpl.calls.map((c) => c.stage)).toEqual(['select', 'plan', 'plan', 'explain', 'explain', 'explain', 'explain']);
+    expect(terms).toEqual(['3-2', '4-1', '4-2']);
+    expect(fetchImpl.calls.map((c) => c.stage)).toEqual(['select', 'plan', 'plan', 'explain', 'explain', 'explain']);
     const sel = (results[0] as any).view;
     for (const c of sel.courses) expect(BY_SLUG[c.id]).toBeTruthy();
     const plan = (results[1] as any).view;
     for (const s of plan.semesters) for (const id of s.courses) expect(BY_SLUG[id]).toBeTruthy();
-    expect((await store.getSteps(run.id)).map((s) => s.stage).sort()).toEqual(['explain:3-1', 'explain:3-2', 'explain:4-1', 'explain:4-2', 'plan:grad', 'plan:industry', 'select']);
+    expect((await store.getSteps(run.id)).map((s) => s.stage).sort()).toEqual(['explain:3-2', 'explain:4-1', 'explain:4-2', 'plan:grad', 'plan:industry', 'select']);
     // 요청에 우리 규칙·졸업요건·개설 정보가 실제로 실렸는지
     const selReq = fetchImpl.calls[0];
     expect(selReq.request.model).toBe('gpt-6.1-terra');
@@ -191,20 +191,20 @@ describe('우리 학기 규칙 강제 (모델이 어겨도 코드가 걸러 낸�
             : { ...o, semesters: o.semesters.map((s: any, i: number) => ({ ...s, course_ids: i === 0 ? [notConf, late, early[0], early[1]] : i === 1 ? [notConf2, early[2]] : i === 2 ? [late2] : [] })) },
       },
     });
-    const run = await startRun(deps, 'u1', sampleInput());
+    const run = await startRun(deps, 'u1', sampleInput({ grade: 2, semester: 2 }));
     await runStage(deps, run, { kind: 'select' });
     const r = await runStage(deps, run, { kind: 'plan', persona: 'industry' });
     return { r: r as any, notConf, notConf2, late, early, store, run };
   }
-  it('첫 학기 미개설·권장 학기보다 이른 배치·개수 초과를 제거하고 기록한다. 다음 학기 미개설은 허용', async () => {
-    const { r, notConf2, early } = await rulesRun();
+  it('미래 개설을 현재 자료로 단정하지 않고 권장 학기보다 이른 배치를 제거한다', async () => {
+    const { r, notConf, notConf2, early } = await rulesRun();
     expect(r.ok).toBe(true);
     const sems = r.step.output.path.semesters;
-    expect(sems[0].course_ids).toEqual([early[0], early[1]]); // notConf(미개설)·late(이른 배치) 제거
+    expect(sems[0].course_ids).toEqual([notConf, early[0], early[1]]); // 현재 자료의 미개설은 미래 추천을 막지 않음
     expect(sems[1].course_ids).toEqual([notConf2, early[2]]); // 규칙3: 다음 학기는 미개설 허용
     expect(sems[2].course_ids).toEqual([]); // late 는 4-2 권장 → 4-1 에는 불가
     const reasons = r.step.output.dropped.map((d: any) => `${d.semester}:${d.reason}`);
-    expect(reasons).toContain('3-1:not_confirmed_now');
+    expect(reasons).not.toContain('3-1:not_confirmed_now');
     expect(reasons).toContain('3-1:too_early');
     expect(reasons).toContain('4-1:too_early');
     expect(r.view.dropped.length).toBe(r.step.output.dropped.length);
@@ -214,7 +214,7 @@ describe('우리 학기 규칙 강제 (모델이 어겨도 코드가 걸러 낸�
     const { r, store, run } = await rulesRun((o) => o);
     // 기본 fake 출력(풀 앞쪽)이 규칙을 통과하지 못하도록 모두 미개설·이른 배치로 만든다
     expect(r.ok === true || r.error.code === 'RULES_EMPTY').toBe(true);
-    const bad = await rulesRun((o, input) => ({ ...o, semesters: o.semesters.map((s: any, i: number) => ({ ...s, course_ids: i === 0 ? [input.pool.courses.find((c: any) => meta(input, c.course_id).offered_terms.status !== 'confirmed').course_id] : [] })) }));
+    const bad = await rulesRun((o, input) => ({ ...o, semesters: o.semesters.map((s: any, i: number) => ({ ...s, course_ids: i === 0 ? [input.pool.courses.find((c: any) => meta(input, c.course_id).offered_terms.recommended_term === '4-2').course_id] : [] })) }));
     expect(bad.r.ok).toBe(false);
     expect(bad.r.error.code).toBe('RULES_EMPTY');
     expect((await bad.store.getSteps(bad.run.id)).find((s) => s.stage === 'plan:industry')).toMatchObject({ status: 'failed', output: null });
@@ -300,9 +300,9 @@ describe('handler (HTTP 경계)', () => {
     const st = await handleStage(deps, 'u1', 'select', body({ action: 'status' }));
     expect((st.json as any).next).toEqual({ kind: 'plan', persona: 'industry' });
     for (const persona of ['industry', 'grad'] as Persona[]) expect((await handleStage(deps, 'u1', 'plan', { run_id: runId, persona })).status).toBe(200);
-    const e = await handleStage(deps, 'u1', 'explain', { run_id: runId, term: '3-1' });
+    const e = await handleStage(deps, 'u1', 'explain', { run_id: runId, term: '3-2' });
     expect(e.status).toBe(200);
-    expect((e.json as any).view.term).toBe('3-1');
+    expect((e.json as any).view.term).toBe('3-2');
     expect((e.json as any).view.activities.industry.length).toBe(1);
     expect((await store.getRun(runId))!.participant_code).toBe('P01');
     expect((await store.getSteps(runId)).every((x) => x.participant_code === 'P01' && x.latency_ms >= 0)).toBe(true);

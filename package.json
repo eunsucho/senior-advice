@@ -12,7 +12,8 @@
     "build:catalog": "node scripts/build-catalog.mjs",
     "build:ai-data": "node scripts/build-ai-data.mjs",
     "data:refresh": "npm run pull:data && npm run build:catalog && npm run build:ai-data",
-    "check:edge": "tsc -p supabase/tsconfig.edge.json"
+    "check:edge": "tsc -p supabase/tsconfig.edge.json",
+    "preview:ai-inputs": "vite-node scripts/preview-ai-inputs.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "2.45.4",

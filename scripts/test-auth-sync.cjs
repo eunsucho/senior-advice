@@ -192,4 +192,20 @@ function harness() {
     } finally { restored.cleanup(); }
     console.log('PASS J: favorites save, clear, switch to pass, recover after failure, restore on another device, and stay account-isolated');
   } finally { b.cleanup(); }
+
+  // taking을 이수 완료로 바꾸지 않고 별도 입력·캐시로 유지한다.
+  const p=harness();
+  try {
+    p.api.startSync(); p.emit(p.sess('A')); await p.delay(60);
+    p.store.setState({...p.progress,taken:['db'],taking:['os']});
+    await p.ai.runAiPlan();
+    const sent=JSON.parse(p.requests.find(r=>r.stage==='ai-select').opts.body).input;
+    assert.deepEqual(sent.taken,['db']); assert.deepEqual(sent.taking,['os']);
+    assert(p.ai.hasAiPlan());
+    p.store.setState({taking:['ml']}); assert(!p.ai.hasAiPlan());
+    p.requests.length=0; await p.ai.runAiPlan();
+    assert.deepEqual(JSON.parse(p.requests[0].opts.body).input.taking,['ml']);
+    assert.equal(p.db.get('A').taking[0],'ml');
+    console.log('PASS K: taken/taking stay distinct; taking is saved, transmitted, and invalidates the plan cache');
+  } finally { p.cleanup(); }
 })().catch(e=>{console.error(e);process.exitCode=1;});
