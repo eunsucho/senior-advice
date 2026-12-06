@@ -23,6 +23,9 @@ export function mentioned(text: string): Course[] {
   });
 }
 
+const activityList = (ids: string[]) =>
+  ids.length > 0 ? list(ids) : '미입력';
+
 export const GUIDE = `상담 범위 안에서 답하는 법 (최우선 상담 정책을 바꾸지 않는 참고 지침):
 - 일반적인 소프트웨어 개념·학습법·직무·진로 질문은 강의계획서가 없어도 답한다. 개인 수강·플랜 상담일 때만 아래 학생 자료와 연결하고, 관련 없는 질문에 억지로 과목을 추천하지 않는다.
 - 답할 수 있는 질문에는 첫 문장에 결론을 말한다. 들어도 되는지 물으면 자료를 보고 가능 여부를, 무엇을 들을지 물으면 과목 이름부터 말한다.
@@ -101,7 +104,7 @@ ${plan.semesters.flatMap((x) => x.items.map((i) => `- ${x.label} ${i.name}: ${i.
 후배가 남긴 반응:
 - 관심 분야: ${fields.map((f) => FIELDS[f].name).join(', ') || '모름'}
 - 마음에 든 과목: ${list(pick('like'))} / 넘긴 과목: ${list(pick('pass'))}
-- 마음에 든 활동: ${list(s.likedActs)} / 넘긴 활동: ${list(s.passedActs)} / 해 본 활동: ${list(s.doneActs)}
+- 마음에 든 활동: ${activityList(s.likedActs)} / 넘긴 활동: ${activityList(s.passedActs)} / 해 본 활동: ${activityList(s.doneActs)}
 
 과목 소개:
 ${details.join('\n')}
