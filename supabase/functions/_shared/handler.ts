@@ -1,6 +1,8 @@
 // ai-select / ai-plan / ai-explain 가 공유하는 요청 처리 (인증·HTTP 는 serve.ts 가 맡고, 여기는 순수하게 JSON 만 다룬다).
 import { nextStep, progressOf, prepareRun, runStage, startRun, type Deps } from './pipeline.ts';
 import { GRADUATION_REQUIREMENTS, PERSONAS, StageError, type AiInput, type GraduationRequirementId, type Persona } from './types.ts';
+import { BY_SLUG } from './catalog.ts';
+import { parseTakenPreference } from './takenPreference.ts';
 
 const bad = (m: string) => new StageError('BAD_REQUEST', m, 400, false);
 const isStr = (v: unknown, max = 2000): v is string => typeof v === 'string' && v.length <= max;
@@ -25,6 +27,7 @@ export function parseInput(raw: any): AiInput {
     result: { appSum: r.appSum, carSum: r.carSum, app: r.app, car: r.car, appLevel: r.appLevel, carLevel: r.carLevel, type: r.type, field: r.field, tags: r.tags.filter((x: unknown) => typeof x === 'string').slice(0, 10), role1: r.role1, role2: r.role2, code: r.code },
     scenes: scenes.map((s: any) => ({ id: s.id, text: s.text })),
     taken: [...new Set<string>(taken)],
+    takenPreference: parseTakenPreference(raw.takenPreference, taken, (id) => Object.prototype.hasOwnProperty.call(BY_SLUG, id) && !Object.prototype.hasOwnProperty.call(GRADUATION_REQUIREMENTS, id)),
     taking: [...new Set<string>(raw.taking ?? [])].filter(id => !taken.includes(id)),
     completedRequirements: [...new Set<GraduationRequirementId>(completedRequirements ?? [])].sort(),
     typeInfo: { name: t.name, axis: t.axis, description: t.description, strength: t.strength, activities: t.activities, tip: t.tip },

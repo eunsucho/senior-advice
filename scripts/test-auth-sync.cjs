@@ -208,4 +208,62 @@ function harness() {
     assert.equal(p.db.get('A').taking[0],'ml');
     console.log('PASS K: taken/taking stay distinct; taking is saved, transmitted, and invalidates the plan cache');
   } finally { p.cleanup(); }
+
+  // 이수 과목 선호는 기존 user_state 저장 경로를 사용한다. AI 연동은 별도 검증한다.
+  const pref=harness();
+  try {
+    pref.api.startSync(); pref.emit(pref.sess('A')); await pref.delay(60);
+    const taken=['ds','os','algo','arch'];
+    const initial={ds:'like',os:'dislike',algo:'neutral'};
+    const json=(v)=>JSON.stringify(v);
+    pref.store.setState({...pref.progress,taken,takenPreference:initial});
+    pref.store.toggleReact('db','like');
+    await pref.api.flushUserState();
+    assert.deepEqual(pref.db.get('A').taken,taken);
+    assert.deepEqual(pref.db.get('A').takenPreference,initial);
+    assert.equal(pref.db.get('A').courseReact.db,'like');
+    assert.equal(Object.hasOwn(pref.db.get('A').takenPreference,'arch'),false);
+
+    // 선호 수정·삭제는 이수 목록과 기존 추천 반응에 영향을 주지 않는다.
+    const changed={ds:'dislike',algo:'neutral'};
+    pref.store.setState({takenPreference:changed});
+    await pref.api.flushUserState();
+    assert.deepEqual(pref.db.get('A').takenPreference,changed);
+    assert.deepEqual(pref.db.get('A').taken,taken);
+    assert.equal(pref.db.get('A').courseReact.db,'like');
+    assert.equal(Object.hasOwn(pref.db.get('A').takenPreference,'os'),false);
+
+    const restored=harness();
+    try {
+      // 독립 VM 및 localStorage: 모의 서버 저장값만 다른 기기로 전달한다.
+      restored.db.set('A',JSON.parse(json(pref.db.get('A'))));
+      const legacy=JSON.parse(json(restored.store.initialState()));
+      delete legacy.takenPreference;
+      legacy.taken=['db'];
+      restored.db.set('B',legacy);
+      restored.db.set('C',{...legacy,takenPreference:{db:'like'}});
+      restored.api.startSync(); restored.emit(restored.sess('A')); await restored.delay(60);
+      assert.equal(restored.store.getState().user.id,'A');
+      assert.equal(json(restored.store.getState().takenPreference),json(changed));
+      assert.equal(json(restored.store.getState().taken),json(taken));
+      assert.equal(restored.store.getState().courseReact.db,'like');
+
+      restored.emit(restored.sess('B')); await restored.delay(60);
+      assert.equal(restored.store.getState().user.id,'B');
+      assert.equal(json(restored.store.getState().takenPreference),'{}');
+      assert.equal(json(restored.store.getState().taken),json(['db']));
+      // 기존 상태를 읽기만 하면 저장을 생략할 수 있으므로 명시적으로 갱신한다.
+      restored.store.setState({takenPreference:{}});
+      await restored.api.flushUserState();
+      assert.deepEqual(restored.db.get('B').takenPreference,{});
+      assert.deepEqual(restored.db.get('A').takenPreference,changed);
+
+      restored.emit(restored.sess('C')); await restored.delay(60);
+      assert.equal(restored.store.getState().user.id,'C');
+      assert.equal(json(restored.store.getState().takenPreference),json({db:'like'}));
+      restored.emit(restored.sess('A')); await restored.delay(60);
+      assert.equal(json(restored.store.getState().takenPreference),json(changed));
+    } finally { restored.cleanup(); }
+    console.log('PASS L: takenPreference saves, updates, clears, restores on another device, stays account-isolated, and defaults to empty for legacy users');
+  } finally { pref.cleanup(); }
 })().catch(e=>{console.error(e);process.exitCode=1;});

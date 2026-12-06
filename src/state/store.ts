@@ -46,10 +46,15 @@ export interface AiRunState {
 }
 
 export type CourseReaction = 'like' | 'pass';
+/** 이수 과목 학습 선호. 추천 결과에 대한 CourseReaction과 별개. */
+export type TakenReaction = 'like' | 'neutral' | 'dislike';
+export type TakenPreference = Record<string, TakenReaction>;
 
 export interface AppState {
   profile: Profile | null;
   taken: string[];
+  /** 구버전 저장 상태에 없어도 동작하며, 미입력은 빈 객체로 취급한다. */
+  takenPreference?: TakenPreference;
   answers: Answers;
   result: Result | null;
   plan: SeniorPlan | null;
@@ -84,6 +89,7 @@ const KEY = 'seonbae:v1';
 export const initialState = (): AppState => ({
   profile: null,
   taken: [],
+  takenPreference: {},
   answers: emptyAnswers(),
   result: null,
   plan: null,

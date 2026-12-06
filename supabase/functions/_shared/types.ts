@@ -39,12 +39,18 @@ export interface WebTypeInfo {
 export const GRADUATION_REQUIREMENTS = { req_intern: '인턴십', req_sanhak: '산학협력프로젝트' } as const;
 export type GraduationRequirementId = keyof typeof GRADUATION_REQUIREMENTS;
 
+/** 이수 교과에 대한 실제 학습 선호. 미입력은 해당 slug 키 없음. */
+export type TakenReaction = 'like' | 'neutral' | 'dislike';
+export type TakenPreference = Record<string, TakenReaction>;
+
 /** 브라우저가 Edge 에 보내는 추천 입력 */
 export interface AiInput {
   profile: WebProfile;
   result: WebResult;
   scenes: WebScene[];
   taken: string[];
+  /** 이수 여부와 별개의 선호. 구버전 입력에는 없을 수 있다. */
+  takenPreference?: TakenPreference;
   /** 현재 수강 중인 과목. taken과 달리 아직 이수 완료로 단정하지 않는다. */
   taking?: string[];
   /** 사용자가 완료했다고 입력한 졸업요건. 이전 클라이언트·저장 실행에는 없을 수 있다. */

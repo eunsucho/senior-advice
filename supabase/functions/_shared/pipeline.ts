@@ -34,7 +34,9 @@ async function sha256Hex(text: string) {
 }
 export async function inputHash(input: AiInput) {
   const { profile, result, scenes, taken } = input;
-  return sha256Hex(JSON.stringify({ v: ADAPTER_VERSION, profile, result, scenes: scenes.map((s) => s.id), taken: [...taken].sort(), taking: [...new Set(input.taking ?? [])].sort(), completedRequirements: completedGraduationRequirements(input).map((r) => r.id) }));
+  // 순서가 다른 동일 선호는 같은 입력. 미입력과 빈 객체는 기존 해시를 유지한다.
+  const takenPreference = Object.entries(input.takenPreference ?? {}).sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0);
+  return sha256Hex(JSON.stringify({ v: ADAPTER_VERSION, profile, result, scenes: scenes.map((s) => s.id), taken: [...taken].sort(), taking: [...new Set(input.taking ?? [])].sort(), completedRequirements: completedGraduationRequirements(input).map((r) => r.id), ...(takenPreference.length ? { takenPreference } : {}) }));
 }
 
 /** 같은 입력(해시)의 가장 최근 실행을 다시 쓴다. fresh 면 새로 만든다. */
