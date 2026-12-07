@@ -6,7 +6,7 @@ import { ACTIVITY_BY_ID, COURSE_BY_ID, finishedReqs } from '../data/catalog';
 import { SCENES } from '../data/survey';
 import { TYPES, type Persona } from '../data/profiles';
 import { buildAiSeniorPlan, dropActs, extendPath, fillPath, finishActs, finishPath, mergeAiPlan, type AiStageViews, type ExplainView, type PlanView, type SelectView } from '../logic/aiPlan';
-import { applyLikes, planTerms, samePlan, type Profile } from '../logic/plan';
+import { applyLikes, recommendationTerms, samePlan, type Profile } from '../logic/plan';
 import { isComplete } from '../logic/scoring';
 import { getState, setState, type AiRunState, type AppState } from '../state/store';
 import { callFunction, exportPlan, flushUserState, requireAccessToken, LIVE } from './supabase';
@@ -15,7 +15,7 @@ export const AI_ENABLED = LIVE;
 const PERSONAS: Persona[] = ['industry', 'grad'];
 const DEFAULT_PROFILE: Profile = { entryYear: 24, grade: 3, semester: 1 };
 
-export function buildAiInput(s: Pick<AppState, 'profile' | 'result' | 'answers' | 'taken' | 'doneActs' | 'participantCode'> & { taking?: string[] }) {
+export function buildAiInput(s: Pick<AppState, 'profile' | 'result' | 'answers' | 'taken' | 'doneActs' | 'participantCode' | 'takenPreference'> & { taking?: string[] }) {
   const r = s.result;
   if (!r) return null;
   const t = TYPES[r.type];
@@ -25,6 +25,7 @@ export function buildAiInput(s: Pick<AppState, 'profile' | 'result' | 'answers' 
     scenes: s.answers.scenes.map((id) => ({ id, text: SCENES.find((x) => x.id === id)?.text ?? id })),
     taken: s.taken,
     taking: [...new Set(s.taking ?? [])].filter(id => !s.taken.includes(id)),
+    takenPreference: Object.fromEntries(Object.entries(s.takenPreference ?? {}).filter(([id, value]) => s.taken.includes(id) && COURSE_BY_ID[id] && ['like', 'neutral', 'dislike'].includes(value))),
     // 비교과 추천과 같은 완료 판정. 일반 활동 경험은 제외 대상에 넣지 않는다.
     completedRequirements: [...new Set(finishedReqs(s.taken, s.doneActs).map((id) => ACTIVITY_BY_ID[id].cat === 'intern' ? 'req_intern' as const : 'req_sanhak' as const))].sort(),
     typeInfo: { name: t.name, axis: t.axis, description: t.description, strength: t.strength, activities: t.activities, tip: t.tip },
@@ -32,7 +33,7 @@ export function buildAiInput(s: Pick<AppState, 'profile' | 'result' | 'answers' 
   };
 }
 /** 입력이 같은지 비교하는 키 (참가자 코드는 제외) */
-const keyOf = (input: NonNullable<ReturnType<typeof buildAiInput>>) => JSON.stringify({ v: 3, p: input.profile, r: input.result, s: input.scenes.map((x) => x.id), t: [...input.taken].sort(), taking: [...input.taking].sort(), completedRequirements: input.completedRequirements });
+const keyOf = (input: NonNullable<ReturnType<typeof buildAiInput>>) => JSON.stringify({ v: 4, p: input.profile, r: input.result, s: input.scenes.map((x) => x.id), t: [...input.taken].sort(), taking: [...input.taking].sort(), takenPreference: Object.entries(input.takenPreference).sort(([a], [b]) => a.localeCompare(b)), completedRequirements: input.completedRequirements });
 
 export class AiStageError extends Error {
   constructor(public stage: string, message: string, public retryable: boolean) {
@@ -77,18 +78,23 @@ const setStage = (stage: string) => patchAi(() => ({ stage, stageAt: Date.now() 
 const views = (a: AiRunState): AiStageViews | null =>
   a.select && a.paths.industry && a.paths.grad ? { select: a.select, paths: { industry: a.paths.industry, grad: a.paths.grad }, details: a.details } : null;
 
+const correctTerms = (terms: unknown, profile: Profile) => Array.isArray(terms) && terms.length > 0 && JSON.stringify(terms) === JSON.stringify(recommendationTerms(profile));
+function assertFutureTerms(terms: unknown, profile: Profile, stage: string) {
+  if (!correctTerms(terms, profile)) throw new AiStageError(stage, '추천 서버의 학기 기준이 최신 버전과 맞지 않아요. 서버 업데이트 후 추천을 다시 받아 주세요.', true);
+}
+
 function refreshPlan(first: boolean) {
   const s = getState();
   const v = s.ai && views(s.ai);
   if (!v || !s.result) return;
+  for (const persona of PERSONAS) assertFutureTerms(v.paths[persona].semesters.map(x => x.term), s.profile ?? DEFAULT_PROFILE, `plan:${persona}`);
   const react = (to: string) => Object.keys(s.courseReact).filter((id) => s.courseReact[id] === to);
   const input = buildAiInput(s)!;
   const background = [...new Set([...s.taken, ...input.taking])];
   const opts = { entryYear: (s.profile ?? DEFAULT_PROFILE).entryYear, taken: background, liked: react('like'), passed: react('pass'), futurePlan: true };
   const main = s.result.car === 'J' ? 'industry' : 'grad';
   const other = main === 'industry' ? 'grad' : 'industry';
-  const start = v.paths[main].semesters[0]?.term;
-  const terms = planTerms(s.profile ?? DEFAULT_PROFILE, 8).filter(t => start && t >= start);
+  const terms = recommendationTerms(s.profile ?? DEFAULT_PROFILE, 8);
   const ready = (p: Persona) => finishPath(extendPath(v.paths[p], terms), opts);
   const base = ready(main);
   const path = fillPath(base, { ...opts, field: s.result.field, subs: s.result.tags });
@@ -129,7 +135,7 @@ let running: { id: string; promise: Promise<void> } | null = null;
 export function hasAiPlan(): boolean {
   const s = getState();
   const input = buildAiInput(s);
-  return !!(s.plan?.source === 'ai' && s.ai && input && s.ai.key === keyOf(input) && views(s.ai));
+  return !!(s.plan?.source === 'ai' && s.ai && input && s.ai.key === keyOf(input) && views(s.ai) && correctTerms(s.ai.terms, input.profile) && PERSONAS.every(p => correctTerms(s.ai!.paths[p]?.semesters.map(x => x.term), input.profile)));
 }
 
 /**
@@ -145,7 +151,7 @@ export function runAiPlan(opts: { fresh?: boolean } = {}): Promise<void> {
     if (!input) throw new AiStageError('input', '검사 결과가 없어요.', false);
     const key = keyOf(input);
     const owner = s0.user?.id ?? '';
-    if (opts.fresh || !s0.ai || s0.ai.key !== key) setState({ ai: { key, runId: null, terms: [], paths: {}, details: {}, error: null, timings: {} } });
+    if (opts.fresh || !s0.ai || s0.ai.key !== key || (s0.ai.terms.length > 0 && !correctTerms(s0.ai.terms, input.profile))) setState({ ai: { key, runId: null, terms: [], paths: {}, details: {}, error: null, timings: {} } });
     patchAi(() => ({ error: null }));
     const wasReady = !opts.fresh && hasAiPlan();
     const fail = (e: unknown) => {
@@ -166,6 +172,7 @@ export function runAiPlan(opts: { fresh?: boolean } = {}): Promise<void> {
       // 1차 후보
       if (!getState().ai!.select || !getState().ai!.runId) {
         const { json, ms } = await call('ai-select', 'select', { input, fresh: opts.fresh === true }, owner, key);
+        assertFutureTerms(json.terms, input.profile, 'select');
         patchAi(() => ({ runId: json.run_id, terms: json.terms, select: json.view as SelectView }));
         time('select', ms);
       }
@@ -175,6 +182,7 @@ export function runAiPlan(opts: { fresh?: boolean } = {}): Promise<void> {
         const out = await Promise.allSettled(
           need.map(async (persona) => {
             const { json, ms } = await call('ai-plan', `plan:${persona}`, { run_id: getState().ai!.runId, persona }, owner, key);
+            assertFutureTerms(json.view?.semesters?.map((x: { term: string }) => x.term), input.profile, `plan:${persona}`);
             patchAi((a) => ({ paths: { ...a.paths, [persona]: json.view as PlanView } }));
             time(`plan:${persona}`, ms);
           }),

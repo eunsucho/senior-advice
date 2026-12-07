@@ -280,7 +280,7 @@ function snapshot(s: AppState) {
 }
 
 function hasLocalProgress(s: AppState) {
-  return !!(s.profile || s.result || s.plan || s.taken.length || Object.keys(s.answers.bip).length || s.answers.scenes.length || Object.keys(s.answers.roles).length);
+  return !!(s.profile || s.result || s.plan || s.taken.length || (s.taking?.length ?? 0) > 0 || Object.keys(s.answers.bip).length || s.answers.scenes.length || Object.keys(s.answers.roles).length);
 }
 
 /** 이 기기의 답과 서버의 답 중 무엇을 쓸지. 안 올린 답이 있으면 이 기기, 없으면 서버(다른 기기에서 이어 했을 수 있다) */

@@ -8,7 +8,7 @@ import { ACT_CATS, ACT_TAGS, ACTIVITIES, ACTIVITY_BY_ID, actDue, actTags, finish
 import { TYPES } from '../data/profiles';
 import { today } from '../lib/term';
 import { recommendActivities } from '../logic/plan';
-import { getState, markGuided, reactAct, setState, useApp } from '../state/store';
+import { getState, markGuided, reactAct, setState, useApp, useTakenAll } from '../state/store';
 
 const Cross = () => (
   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden>
@@ -58,7 +58,7 @@ const THROW = 84;
 export default function ActivityGuide() {
   const nav = useNavigate();
   const r = useApp((s) => s.result)!;
-  const taken = useApp((s) => s.taken);
+  const taken = useTakenAll();
   const done = useApp((s) => s.doneActs);
   const liked = useApp((s) => s.likedActs);
   const passed = useApp((s) => s.passedActs);

@@ -24,7 +24,8 @@ export function TermCheckin({ plan, onClose }: { plan: SeniorPlan; onClose: () =
   const last = plan.semesters.find((s) => s.term === term);
   const planned = (kind: PlanItem['kind']) => (last?.items ?? []).filter((i) => i.kind === kind);
   const [step, setStep] = useState<0 | 1 | 2>(0);
-  const [taken, setTaken] = useState(() => [...new Set([...getState().taken, ...planned('course').map((i) => i.id)])]);
+  // 지난 학기에 수강 중이던 과목(taking)은 끝났을 테니 들은 과목으로 미리 골라 둔다
+  const [taken, setTaken] = useState(() => [...new Set([...getState().taken, ...getState().taking, ...planned('course').map((i) => i.id)])]);
   const [before] = useState(() => getState().taken);
   const [acts, setActs] = useState(() => getState().doneActs);
 
@@ -32,6 +33,8 @@ export function TermCheckin({ plan, onClose }: { plan: SeniorPlan; onClose: () =
     const items = last?.items ?? [];
     setState((s) => ({
       taken,
+      // 새 학기에 듣는 과목은 아직 모르므로 비운다
+      taking: [],
       doneActs: acts,
       checks: { ...s.checks, ...Object.fromEntries(items.map((i) => [i.key, (i.kind === 'course' ? taken : acts).includes(i.id)])) },
       profile: nextProfile(s.profile!),

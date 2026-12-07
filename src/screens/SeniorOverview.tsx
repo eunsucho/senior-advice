@@ -10,7 +10,7 @@ import { missingDetails, runAiPlan } from '../lib/aiPlan';
 import { savePlan } from '../lib/supabase';
 import { placementOf } from '../logic/placement';
 import { gradStatus, OFFER_UNCERTAIN_NOTICE, samePlan, type Ref, type SeniorPlan } from '../logic/plan';
-import { useApp } from '../state/store';
+import { useApp, useTakenAll } from '../state/store';
 
 /** 화면 전환을 View Transition으로 이어 붙인다 (지원 안 하는 브라우저는 그냥 이동) */
 export function morph(go: () => void) {
@@ -22,7 +22,7 @@ export function morph(go: () => void) {
 
 /** 이 계획대로 들었을 때 전공 졸업요건이 얼마나 차는지 */
 function Requirements({ plan }: { plan: SeniorPlan }) {
-  const taken = useApp((s) => s.taken);
+  const taken = useTakenAll();
   const doneActs = useApp((s) => s.doneActs);
   const entryYear = useApp((s) => s.profile?.entryYear ?? 24);
   const [open, setOpen] = useState(false);
@@ -72,7 +72,7 @@ const brief = (text: string, ai: boolean) => {
 
 /** 한 학기 카드: 교과(파란 테두리)와 비교과(흰 칸)를 나눠 묶고, 맨 아래에 다른 선배의 추천. 고른 과목만 이유를 한 줄 쓴다 */
 function TermCard({ plan, si }: { plan: SeniorPlan; si: number }) {
-  const taken = useApp((s) => s.taken);
+  const taken = useTakenAll();
   const s = plan.semesters[si];
   const other = plan.main === 'industry' ? 'grad' : 'industry';
   // 다른 선배의 추천: 바꿔 넣은 것은 무엇 대신인지 같이, 더한 것은 이름만

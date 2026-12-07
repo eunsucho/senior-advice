@@ -1,6 +1,7 @@
 // 앱 전체 상태. 브라우저(localStorage)에 저장하고, Supabase가 연결돼 있으면 계정에도 저장한다.
-import { useSyncExternalStore } from 'react';
+import { useMemo, useSyncExternalStore } from 'react';
 import type { Persona } from '../data/profiles';
+import { takenAll } from '../logic/taking';
 import { SCENES, type Field } from '../data/survey';
 import type { PlanItem, Profile, Ref, SeniorPlan } from '../logic/plan';
 import type { ExplainView, PlanView, SelectView } from '../logic/aiPlan';
@@ -46,10 +47,18 @@ export interface AiRunState {
 }
 
 export type CourseReaction = 'like' | 'pass';
+/** 이수 과목 학습 선호. 추천 결과에 대한 CourseReaction과 별개. */
+export type TakenReaction = 'like' | 'neutral' | 'dislike';
+export type TakenPreference = Record<string, TakenReaction>;
 
 export interface AppState {
   profile: Profile | null;
+  /** 이수를 끝낸 과목 (COURSES id). 끝낸 졸업 요건(req_*)도 아직 여기에 함께 둔다 */
   taken: string[];
+  /** 구버전 저장 상태에 없어도 동작하며, 미입력은 빈 객체로 취급한다. */
+  takenPreference?: TakenPreference;
+  /** 지금 듣고 있는 과목 (COURSES id). 계산할 때는 takenAll 로 taken 과 합쳐 쓴다 (src/logic/taking.ts) */
+  taking: string[];
   answers: Answers;
   result: Result | null;
   plan: SeniorPlan | null;
@@ -84,6 +93,8 @@ const KEY = 'seonbae:v1';
 export const initialState = (): AppState => ({
   profile: null,
   taken: [],
+  takenPreference: {},
+  taking: [],
   answers: emptyAnswers(),
   result: null,
   plan: null,
@@ -164,6 +175,13 @@ export function useApp<T>(sel: (s: AppState) => T): T {
     },
     () => sel(state),
   );
+}
+
+/** 이수 완료 + 수강 중. 계산하는 화면에서 쓴다 (새 배열을 매번 만들지 않게 두 목록이 바뀔 때만 다시 만든다) */
+export function useTakenAll(): string[] {
+  const taken = useApp((s) => s.taken);
+  const taking = useApp((s) => s.taking);
+  return useMemo(() => takenAll({ taken, taking }), [taken, taking]);
 }
 
 // ── 자주 쓰는 갱신 ──
