@@ -26,7 +26,7 @@ node scripts/test-auth-sync.cjs   # 로그인·저장 흐름
 | 남은 졸업요건, 선이수, 2026-2 개설 자료 만들기 | 코드 | `src/lib/seniorFacts.ts` |
 | 선배 채팅 답변 | AI | Edge Function `senior-chat` + 위 자료와 답하는 법(`GUIDE`) |
 
-채팅 답변을 고치고 싶으면 `seniorFacts.ts` 의 `GUIDE` 를 바꾸고 화면만 다시 배포하면 돼요. 서버 함수는 이전 버전(kingozeta-web)과 같이 쓰고 있어서 이 저장소에서 바꾸지 않았어요.
+채팅에는 `seniorFacts.ts`의 학사 자료와 `GUIDE`, 서버의 `chat-core.ts` 및 공통 상담 정책이 함께 쓰입니다. 프런트 자료를 바꾸면 웹을, 서버 정책·RAG를 바꾸면 `senior-chat` 함수를 배포합니다. 팀 프로젝트에 배포된 함수가 다른 웹에서도 사용되는지 함께 확인합니다.
 
 ## 배포
 
@@ -35,6 +35,8 @@ VITE_BASE=/senior-advice/ npm run build   # Git Bash 에서는 앞에 MSYS_NO_PA
 ```
 
 `dist/` 를 `gh-pages` 브랜치에 올려요.
+
+추천·프롬프트 변경은 `main` 병합과 별도로 Edge Function 배포가 필요합니다. 서버 배포가 끝난 뒤 같은 `main` 커밋으로 웹을 빌드·배포합니다. 절차와 검증 범위는 [배포 안내](docs/deployment.md)를 참고하세요.
 
 ## 참고
 

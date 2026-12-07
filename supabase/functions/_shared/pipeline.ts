@@ -8,7 +8,7 @@ import { enforcePath, filterCandidates, graduationContext, MAX_COURSES_PER_SEMES
 import type { RunRecord, RunStore, StepRecord } from './store.ts';
 import { GRADUATION_REQUIREMENTS, PERSONAS, StageError, type AiInput, type DroppedItem, type PathOut, type Persona } from './types.ts';
 
-export const ADAPTER_VERSION = 'ai-int-3';
+export const ADAPTER_VERSION = 'ai-int-4';
 
 /** 구버전 taken의 요건 ID도 보존한다. 과목·일반 활동으로 요건 완료를 추정하지 않는다. */
 function completedGraduationRequirements(input: AiInput) {

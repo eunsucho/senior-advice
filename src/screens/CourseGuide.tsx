@@ -13,7 +13,7 @@ import { FIELDS } from '../data/profiles';
 import { AI_ENABLED, hasAiPlan, runAiPlan } from '../lib/aiPlan';
 import { aiCourseRecs } from '../logic/aiPlan';
 import { gradStatus, recommendCourses } from '../logic/plan';
-import { displayName, getState, useApp } from '../state/store';
+import { displayName, getState, useApp, useTakenAll } from '../state/store';
 
 
 
@@ -77,7 +77,7 @@ export const skipCourseLoading = () => {
 export default function CourseGuide() {
   const nav = useNavigate();
   const r = useApp((s) => s.result)!;
-  const taken = useApp((s) => s.taken);
+  const taken = useTakenAll();
   const profile = useApp((s) => s.profile) ?? { entryYear: 24, grade: 3, semester: 1 as const };
   const [open, setOpen] = useState(false);
   const name = useApp((s) => displayName(s.user));

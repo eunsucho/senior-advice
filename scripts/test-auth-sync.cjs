@@ -7,7 +7,8 @@ const vm = require('node:vm');
 const ts = require(process.env.TYPESCRIPT_PATH || 'typescript');
 const root = path.resolve(__dirname, '..');
 function harness() {
-  let session = null, cb, inside = false, failSave = false, failRead = false, sessionError = null, deny401 = 0, refreshed = 0, reads = 0, writes = 0, inFlight = 0, maxFlight = 0;
+  let session = null, cb, inside = false, failSave = false, failRead = false, sessionError = null, deny401 = 0, refreshed = 0, reads = 0, writes = 0, inFlight = 0, maxFlight = 0, staleTerms = false;
+  let aiTerms = [];
   const db = new Map(), dbAt = new Map(), plans = [], requests = [], trace = [], timers = new Set(), storage = new Map();
   const clone = (v) => JSON.parse(JSON.stringify(v));
   const delay = (ms = 0) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -42,7 +43,17 @@ function harness() {
   const window = { setTimeout(fn, ms) { const id = setTimeout(() => { timers.delete(id); fn(); }, ms); timers.add(id); return id; }, clearTimeout(id) { clearTimeout(id); timers.delete(id); }, addEventListener() {} };
   const document = { addEventListener() {} };
   const localStorage = { getItem: (k) => storage.get(k) ?? null, setItem: (k,v) => storage.set(k,v) };
-  const ctx = vm.createContext({ window, document, localStorage, console: { info() {}, error() {} }, Date, AbortSignal, performance, __env: { VITE_SUPABASE_URL: 'https://mock.invalid', VITE_SUPABASE_ANON_KEY: 'public-mock' }, fetch: async (url, opts) => { if (deny401 > 0) { deny401--; return { ok: false, status: 401, json: async () => ({}) }; } trace.push('fetch'); const stage = url.split('/').pop(); requests.push({ stage, opts }); const body = JSON.parse(opts.body); assert.equal(opts.headers.Authorization, 'Bearer token-A'); return { ok: true, status: 200, json: async () => stage === 'ai-select' ? { run_id: 'run-1', terms: ['3-1'], view: { courses: [] } } : stage === 'ai-plan' ? { view: { persona: body.persona, semesters: [] } } : { view: { term: body.term } } }; } });
+  const ctx = vm.createContext({ window, document, localStorage, console: { info() {}, error() {} }, Date, AbortSignal, performance, __env: { VITE_SUPABASE_URL: 'https://mock.invalid', VITE_SUPABASE_ANON_KEY: 'public-mock' }, fetch: async (url, opts) => {
+    if (deny401 > 0) { deny401--; return { ok: false, status: 401, json: async () => ({}) }; }
+    trace.push('fetch'); const stage = url.split('/').pop(); requests.push({ stage, opts }); const body = JSON.parse(opts.body);
+    assert.equal(opts.headers.Authorization, 'Bearer token-A');
+    if (stage === 'ai-select') {
+      const all=['1-1','1-2','2-1','2-2','3-1','3-2','4-1','4-2'], p=body.input.profile;
+      const start=all.indexOf(`${p.grade}-${p.semester}`)+(staleTerms ? 0 : 1);
+      aiTerms=all.slice(start,start+4);
+    }
+    return { ok:true, status:200, json:async()=>stage==='ai-select' ? {run_id:'run-1',terms:aiTerms,view:{courses:[]}} : stage==='ai-plan' ? {view:{persona:body.persona,semesters:aiTerms.map(term=>({term,intent:'test',note:'',courses:[]}))}} : {view:{term:body.term}} };
+  } });
   const cache = new Map();
   function load(file) {
     file = path.resolve(root, file); if (!path.extname(file)) file += '.ts';
@@ -72,7 +83,7 @@ function harness() {
   assert(scoring.isComplete(answers));
   const progress = { profile:{entryYear:24,grade:3,semester:1}, taken:['course1','course2'], answers, result:scoring.computeResult(answers) };
   const cleanup = () => { for (const id of timers) clearTimeout(id); };
-  return { store, api, ai, db, requests, trace, progress, sess, emit, delay, cleanup, setFailSave(v){failSave=v}, setFailRead(v){failRead=v}, setSessionError(e){sessionError=e}, deny(n){deny401=n}, refreshes:()=>refreshed, plans, storage, dbAt, stats:()=>({reads,writes,maxFlight}) };
+  return { store, api, ai, db, requests, trace, progress, sess, emit, delay, cleanup, setStaleTerms(v){staleTerms=v}, setFailSave(v){failSave=v}, setFailRead(v){failRead=v}, setSessionError(e){sessionError=e}, deny(n){deny401=n}, refreshes:()=>refreshed, plans, storage, dbAt, stats:()=>({reads,writes,maxFlight}) };
 }
 (async()=>{
   const h=harness(); const {store,api,ai,db,requests,trace,progress}=h;
@@ -84,9 +95,9 @@ function harness() {
     assert.equal(h.stats().reads,1); console.log('PASS A: synchronous auth callback, deferred hydration, same-account local progress preserved');
     h.emit(h.sess('A'),'TOKEN_REFRESHED'); await h.delay(60); assert.equal(h.stats().reads,1); console.log('PASS A: token refresh does not rehydrate/overwrite state');
     store.setState({taken:['one']}); const w1=api.flushUserState(); await h.delay(1); store.setState({taken:['one','two','three']}); const w2=api.flushUserState(); await Promise.all([w1,w2]); assert.equal(h.stats().maxFlight,1); assert.equal(db.get('A').taken.length,3); console.log('PASS B: serialized upserts preserve latest state');
-    h.setFailSave(true); store.setState({taken:['one','two']}); await ai.runAiPlan(); assert.equal(requests.length,4); assert.match(api.getSyncError(),/TEST/); console.log('PASS B/C: failed write is reported with its code but does not block AI');
-    h.setFailSave(false); requests.length=0; trace.length=0; await ai.runAiPlan({fresh:true}); assert.equal(requests.length,4); assert.equal(trace[0],'saved'); assert.equal(api.getSyncError(),null); assert.equal(db.get('A').taken.length,2); assert.equal(store.getState().plan.source,'ai'); console.log('PASS C: save precedes select/plan/explain, retry clears error');
-    requests.length=0; h.deny(1); await ai.runAiPlan({fresh:true}); assert.equal(h.refreshes(),1); assert.equal(requests.length,4); console.log('PASS C: rejected token is refreshed once and the call is retried');
+    h.setFailSave(true); store.setState({taken:['one','two']}); await ai.runAiPlan(); assert.equal(requests.length,6); assert.match(api.getSyncError(),/TEST/); console.log('PASS B/C: failed write is reported with its code but does not block AI');
+    h.setFailSave(false); requests.length=0; trace.length=0; await ai.runAiPlan({fresh:true}); assert.equal(requests.length,6); assert.equal(trace[0],'saved'); assert.equal(api.getSyncError(),null); assert.equal(db.get('A').taken.length,2); assert.equal(store.getState().plan.source,'ai'); console.log('PASS C: save precedes select/plan/explain, retry clears error');
+    requests.length=0; h.deny(1); await ai.runAiPlan({fresh:true}); assert.equal(h.refreshes(),1); assert.equal(requests.length,6); console.log('PASS C: rejected token is refreshed once and the call is retried');
     const calls=requests.length; store.setState({answers:store.initialState().answers}); await assert.rejects(ai.runAiPlan({fresh:true}),e=>e.stage==='input'); assert.equal(requests.length,calls); console.log('PASS C: incomplete survey blocks AI');
     db.set('B',{...store.initialState(),taken:['B-only']}); h.emit(h.sess('B')); await h.delay(20); assert.equal(store.getState().user.id,'B'); assert.equal(store.getState().taken[0],'B-only'); await api.flushUserState(); assert.equal(db.get('B').taken.length,1); console.log('PASS A/B: account switch isolates stored data');
     h.emit(null,'SIGNED_OUT'); await h.delay(60); assert.equal(store.getState().user,null); assert.equal(await api.accessToken(),null); console.log('PASS A/C: signout clears account state and denies token');
@@ -149,7 +160,7 @@ function harness() {
     assert.equal(g.ai.buildAiInput(g.store.getState()).completedRequirements.length,0); assert(g.ai.hasAiPlan());
     g.store.setState({doneActs:['intern_co','hackathon']}); assert(!g.ai.hasAiPlan());
     g.requests.length=0; await g.ai.runAiPlan();
-    assert.equal(g.requests.length,4);
+    assert.equal(g.requests.length,6);
     assert.deepEqual(JSON.parse(g.requests[0].opts.body).input.completedRequirements,['req_intern']);
     g.store.setState({doneActs:['intern_lab']}); assert(g.ai.hasAiPlan());
     g.store.setState({doneActs:['intern_lab','sanhak_free','toy']}); assert(!g.ai.hasAiPlan());
@@ -266,4 +277,24 @@ function harness() {
     } finally { restored.cleanup(); }
     console.log('PASS L: takenPreference saves, updates, clears, restores on another device, stays account-isolated, and defaults to empty for legacy users');
   } finally { pref.cleanup(); }
+
+  const contract=harness();
+  try {
+    contract.api.startSync(); contract.emit(contract.sess('A')); await contract.delay(60);
+    contract.store.setState({...contract.progress,profile:{entryYear:24,grade:2,semester:2},taken:['ds','algo'],taking:['os'],takenPreference:{ds:'like',algo:'neutral'}});
+    await contract.ai.runAiPlan();
+    assert.deepEqual(JSON.parse(contract.requests[0].opts.body).input.takenPreference,{ds:'like',algo:'neutral'});
+    assert.equal(JSON.stringify(contract.store.getState().ai.terms),JSON.stringify(['3-1','3-2','4-1','4-2']));
+    contract.store.setState({takenPreference:{algo:'neutral',ds:'like'}}); assert(contract.ai.hasAiPlan());
+    contract.store.setState({takenPreference:{ds:'dislike'}}); assert(!contract.ai.hasAiPlan());
+    contract.requests.length=0; await contract.ai.runAiPlan();
+    assert.deepEqual(JSON.parse(contract.requests[0].opts.body).input.takenPreference,{ds:'dislike'});
+    contract.store.setState({taken:['algo']});
+    assert.deepEqual(JSON.parse(JSON.stringify(contract.ai.buildAiInput(contract.store.getState()).takenPreference)),{});
+    contract.setStaleTerms(true); contract.requests.length=0;
+    await assert.rejects(contract.ai.runAiPlan({fresh:true}),e=>e.stage==='select' && /学期|학기/.test(e.message));
+    assert.equal(contract.requests.length,1); assert(!contract.ai.hasAiPlan());
+    contract.setStaleTerms(false); await contract.ai.runAiPlan({fresh:true}); assert(contract.ai.hasAiPlan());
+    console.log('PASS M: preferences reach AI, invalidate cache, prune removed courses; current-semester server output is rejected and retry recovers');
+  } finally { contract.cleanup(); }
 })().catch(e=>{console.error(e);process.exitCode=1;});

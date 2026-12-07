@@ -12,7 +12,7 @@ import { SENIORS } from '../data/profiles';
 import { SYLLABI, type Syllabus } from '../data/syllabus';
 import '../detail.css';
 import { termLabel } from '../logic/plan';
-import { toggleReact, useApp } from '../state/store';
+import { toggleReact, useApp, useTakenAll } from '../state/store';
 
 const OFFERED: Record<string, string> = { confirmed: '2026-2 개설', not_offered: '2026-2 미개설', unconfirmed: '개설 미확인' };
 
@@ -67,7 +67,7 @@ export default function CourseDetail() {
   const st = (useLocation().state ?? {}) as { why?: string };
   const c = COURSE_BY_ID[id];
   const liked = useApp((s) => s.courseReact[id] === 'like');
-  const taken = useApp((s) => s.taken);
+  const taken = useTakenAll();
   const persona = useApp((s) => (s.result?.car === 'G' ? 'grad' : 'industry'));
   const userId = useApp((s) => s.user?.id);
   const demo = useApp((s) => s.user?.demo);

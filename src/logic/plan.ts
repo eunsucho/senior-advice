@@ -209,6 +209,13 @@ export function planTerms(p: Profile, max = 4): string[] {
   return TERMS.slice(i, Math.min(TERMS.length, i + max));
 }
 
+/** AI 추천은 현재 학기가 아닌 다음 정규 학기부터 시작한다. */
+export function recommendationTerms(p: Profile, max = 4): string[] {
+  if (p.grade >= 5) return [];
+  const i = termIndex(currentTerm(p)) + 1;
+  return TERMS.slice(i, Math.min(TERMS.length, i + max));
+}
+
 /** 받침에 맞춰 "로/으로"를 붙인다 */
 export function withRo(word: string) {
   const ch = word.charCodeAt(word.length - 1);

@@ -32,7 +32,7 @@ async function recommendation(label: string, raw: AiInput) {
   for (const call of fetchImpl.calls) {
     assert.deepEqual(call.input.student_context.learning_background, background);
     assert.equal(call.input.student_context.constraints.planning_start, prepared.terms[0]);
-    assert(!Object.prototype.hasOwnProperty.call(call.input.student_context, 'course_preferences'));
+    assert.deepEqual(call.input.student_context.course_preferences, prepared.context.course_preferences);
   }
   const explain = fetchImpl.calls.find(c => c.stage === 'explain')!;
   assert(explain.input.stage1_reasons.length > 0);
@@ -44,6 +44,7 @@ async function recommendation(label: string, raw: AiInput) {
       planning_semesters: prepared.terms,
       taken: background.taken.map((c: any) => c.course_name),
       taking: background.taking.map((c: any) => c.course_name),
+      course_preferences: prepared.context.course_preferences.map((c: any) => ({ course: c.course_name, value: c.value })),
       both_excluded_from_candidates: excluded,
       completed_requirements: explain.input.student_context.constraints.completed_graduation_requirements,
       stage1_reason_count_in_explain: explain.input.stage1_reasons.length,
@@ -87,6 +88,7 @@ async function comparison(followup: boolean) {
 const recommendations = [
   await recommendation('3-1 → 3-2', { ...sampleInput({ taken: ['db', 'ds'] }), taking: ['os'], completedRequirements: ['req_intern'] }),
   await recommendation('2-2 → 3-1', { ...sampleInput({ grade: 2, semester: 2, taken: ['intro', 'ps'] }), taking: ['ds'] }),
+  await recommendation('2-2 → 3-1 (학습 선호 입력 후)', { ...sampleInput({ grade: 2, semester: 2, taken: ['intro', 'ps'] }), taking: ['ds'], takenPreference: { intro: 'like', ps: 'dislike' } }),
 ];
 const comparisons = [await comparison(false), await comparison(true)];
 const report = { mode: 'offline-request-preview', llmInvoked: false, productionDbQueried: false, recommendations, comparisons };

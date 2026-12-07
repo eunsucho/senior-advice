@@ -18,6 +18,14 @@ function facts(overrides: Partial<FactState> = {}) {
 }
 
 describe('비교과 상담 입력 — ACT-R01/R02', () => {
+  it('수강 중 과목은 이수 완료로 표시하지 않고 학습 선호와 추천 마음함을 구분한다', () => {
+    const prompt = seniorFacts({ profile: { entryYear: 24, grade: 2, semester: 2 }, taken: ['ds'], taking: ['os'], takenPreference: { ds: 'like' }, doneActs: [], likedActs: [], passedActs: [], courseReact: { db: 'like' }, answers: emptyAnswers() }, plan, '다음 학기에 무엇을 들을까요?');
+    expect(prompt).toContain('운영체제 | 전공코어');
+    expect(prompt).toContain('현재 수강 중·아직 이수 완료 아님');
+    expect(prompt).toContain('이수 교과 학습 선호: 자료구조개론: 좋아요');
+    expect(prompt).toContain('현재 이수 수는 완료 과목만 센다');
+    expect(prompt).toContain('마음에 든 과목: 데이터베이스개론');
+  });
   it('R01: 선호·비선호·실제 경험을 서로 다른 항목으로 전달한다', () => {
     expect(facts({ likedActs: ['toy'], passedActs: ['sw_contest'], doneActs: ['hackathon'] }))
       .toBe('- 마음에 든 활동: 토이 프로젝트 / 넘긴 활동: 교내 SW 공모전 / 해 본 활동: SKKU 해커톤');

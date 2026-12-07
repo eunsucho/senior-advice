@@ -38,6 +38,10 @@ export function toAiRecord(input: AiInput) {
   if (unknownTaken.length) notes.push(`이수 과목 중 AI 카탈로그에 대응이 없는 것: ${unknownTaken.join(', ')}`);
   const completed = [...new Set(input.taken.map(slugToAi).filter((x): x is string => !!x))];
   const taking = [...new Set((input.taking ?? []).map(slugToAi).filter((x): x is string => !!x && !completed.includes(x)))];
+  const preferences = Object.entries(input.takenPreference ?? {}).flatMap(([id, value]) => {
+    const course_id = slugToAi(id);
+    return course_id && completed.includes(course_id) ? [{ course_id, value }] : [];
+  });
 
   const axis = (sum: number, label: string, level: 1 | 2 | 3) => ({
     sum, label, clarity: CLARITY[level], clarity_level: level, consistency_conflict: false, min: -WEB_RANGE, max: WEB_RANGE, normalized: sum / WEB_RANGE,
@@ -64,6 +68,7 @@ export function toAiRecord(input: AiInput) {
       goals: { industry: '', grad: '' },
       completed_courses: completed,
       taking_courses: taking,
+      taken_preferences: preferences,
     },
     survey: {
       schema_version: 3,
