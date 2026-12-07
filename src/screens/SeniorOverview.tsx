@@ -138,13 +138,18 @@ function TermCard({ plan, si }: { plan: SeniorPlan; si: number }) {
   );
 }
 
+// 채팅이나 과목 상세에 다녀와도 보던 학기로 돌아오게 기억한다
+const keep = { page: 0 };
+
 /** 15 선배가 추천하는 학기 계획 — 위는 학기 한눈 보기, 아래는 그 학기의 배치 이유 */
 export default function SeniorOverview() {
   const nav = useNavigate();
   const plan = useApp((s) => s.plan)!;
   const ai = useApp((s) => s.ai);
   const saved = useApp((s) => s.saved);
-  const [page, setPage] = useState(0);
+  const [page, setPage] = useState(() => Math.min(keep.page, Math.max(0, plan.semesters.length - 1)));
+  keep.page = page;
+  const first = useRef(true);
   const missing = missingDetails(ai);
   const row = useRef<HTMLDivElement>(null);
   const fromScroll = useRef(false);
@@ -159,7 +164,8 @@ export default function SeniorOverview() {
       fromScroll.current = false;
       return;
     }
-    row.current?.scrollTo({ left: page * step(), behavior: 'smooth' });
+    row.current?.scrollTo({ left: page * step(), behavior: first.current ? 'auto' : 'smooth' });
+    first.current = false;
   }, [page]);
 
   return (

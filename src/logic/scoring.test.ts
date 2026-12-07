@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { migrateLegacyFields } from '../state/store';
-import { computeResult, emptyAnswers, isComplete, needsTiebreak, type Answers } from './scoring';
+import { COURSES } from '../data/catalog';
+import { subsOf } from '../data/fieldGuide';
+import { KEYWORD_GROUPS, SCENES, type Field } from '../data/survey';
+import { getState, migrateLegacyFields, setKeywords } from '../state/store';
+import { computeResult, emptyAnswers, isComplete, needsTiebreak, pickedScenes, type Answers } from './scoring';
 
 // 검사 v6: 답은 0(전혀 아니다)…4(매우 그렇다). Q1·Q3·Q5=M, Q2·Q4=S / Q7·Q9=J, Q8·Q10·Q11=G, Q11-1=J
 function make(ms: number[], jg: number[], scenes: string[], roles: [number, number], tb?: number): Answers {
@@ -38,10 +41,10 @@ describe('computeResult (검사 v6 판정)', () => {
     expect(computeResult(a)).toMatchObject({ carSum: 0, car: 'J' });
   });
 
-  it('SC07을 고르고 웹이면 데이터·백엔드 보조 태그', () => {
-    const r = computeResult(make([4, 0, 4, 0, 4], [4, 0, 4, 0, 0], ['SC03', 'SC07', 'SC08'], [2, 2]));
-    expect(r.field).toBe('W');
-    expect(r.tags).toEqual(['서비스 개발', '데이터·백엔드', '인터랙션·그래픽스']);
+  it('데이터베이스 키워드는 데이터·백엔드 태그, 다른 분야 키워드는 태그에 안 들어간다', () => {
+    const a = make([4, 0, 4, 0, 4], [4, 0, 4, 0, 0], ['SC15', 'SC07', 'SC13'], [2, 2]);
+    a.fieldPick = 'W';
+    expect(computeResult(a)).toMatchObject({ field: 'W', tags: ['데이터·백엔드', '인터랙션·그래픽스'] });
   });
 
   it('분야 동점이면 직접 고른 분야, 고르기 전엔 미완료', () => {
@@ -59,6 +62,29 @@ describe('computeResult (검사 v6 판정)', () => {
     const r = computeResult(make([4, 0, 4, 4, 4], [4, 0, 4, 0, 0], ['SC03'], [0, 0]));
     expect(r.appSum).toBe(6);
     expect(r.appLevel).toBe(2);
+  });
+});
+
+describe('관심 키워드', () => {
+  it('태그가 모두 과목 매핑표에 있다', () => {
+    const subs = new Set(COURSES.flatMap((c) => c.subs ?? []));
+    expect(SCENES.filter((s) => !subs.has(s.tag))).toEqual([]);
+    expect(KEYWORD_GROUPS.flatMap((g) => SCENES.filter((s) => s.field === g.field))).toEqual(SCENES);
+  });
+  it('처음 고른 키워드의 분야가 주 분야가 된다', () => {
+    setKeywords(['SC07', 'SC03', 'SC08']);
+    expect(getState().answers).toMatchObject({ scenes: ['SC07', 'SC03', 'SC08'], fields: ['S', 'W'], fieldPick: 'S' });
+    setKeywords([]);
+    expect(getState().answers.fieldPick).toBeUndefined();
+  });
+  it('예전 답은 먼저 고른 분야의 것이 1번이 된다', () => {
+    const a = { ...emptyAnswers(), scenes: ['SC07', 'SC13', 'SC03'], fields: ['W', 'S'] as Field[], fieldPick: 'W' as Field };
+    expect(pickedScenes(a).map((s) => s.id)).toEqual(['SC13', 'SC07', 'SC03']);
+  });
+  it('결과에는 고른 키워드 이름만 보여 준다', () => {
+    expect(subsOf(['인터랙션·그래픽스'], ['SC13']).map((s) => s.text)).toEqual(['UX·화면 설계']);
+    expect(subsOf(['인터랙션·그래픽스'], ['SC08', 'SC13']).map((s) => s.text)).toEqual(['게임·그래픽', 'UX·화면 설계']);
+    expect(subsOf(['데이터·백엔드'], ['SC07']).map((s) => s.text)).toEqual(['데이터베이스']); // 예전 결과의 보조 태그
   });
 });
 

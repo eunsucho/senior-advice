@@ -2,8 +2,9 @@ import { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Cta, Steps, TopBar } from '../components/ui';
 import { JobCards } from '../components/JobCards';
-import { FIELD_GUIDE, SUB_GUIDE, SUB_NAME } from '../data/fieldGuide';
+import { FIELD_GUIDE, subsOf } from '../data/fieldGuide';
 import { FIELDS, ROLES, TYPES } from '../data/profiles';
+import { SCENES } from '../data/survey';
 import { AI_ENABLED, hasAiPlan, runAiPlan } from '../lib/aiPlan';
 import { axisAt, LEVEL_NAME, neighborTypes } from '../logic/scoring';
 import { TypeCards } from '../components/TypeCards';
@@ -15,6 +16,9 @@ export default function ResultScreen() {
   const r = useApp((s) => s.result)!;
   const t = TYPES[r.type];
   const f = FIELDS[r.field];
+  const picked = useApp((s) => s.answers.scenes);
+  const subs = subsOf(r.tags, picked);
+  const keywords = picked.map((id) => SCENES.find((s) => s.id === id)?.text).filter(Boolean);
   // 사분면 위치: 가로 = 취업(왼쪽)↔대학원(오른쪽), 세로 = 문제 정의(위)↔문제 해결(아래)
   const x = 50 - (axisAt(r.carSum, r.car === 'J') / 10) * 30;
   const y = 50 - (axisAt(r.appSum, r.app === 'M') / 10) * 30;
@@ -77,9 +81,15 @@ export default function ResultScreen() {
         <section className="card card-pad" style={{ padding: '4px 20px' }}>
           <div className="kv"><span className="sub" style={{ fontSize: 14 }}>진로</span><b>{r.car === 'J' ? '취업' : '대학원'} · {LEVEL_NAME[r.carLevel]}</b></div>
           <div className="kv"><span className="sub" style={{ fontSize: 14 }}>문제 접근</span><b>{r.app === 'M' ? '문제 정의형' : '문제 해결형'} · {LEVEL_NAME[r.appLevel]}</b></div>
-          <div className="kv"><span className="sub" style={{ fontSize: 14 }}>분야</span><b>{f.name}{r.tags.length ? ` · ${r.tags.map((t) => SUB_NAME[t]).join(', ')}` : ''}</b></div>
+          <div className="kv"><span className="sub" style={{ fontSize: 14 }}>분야</span><b>{f.name}{subs.length ? ` · ${subs.map((s) => s.text).join(', ')}` : ''}</b></div>
+          {keywords.length > 0 && (
+            <div className="kv"><span className="sub" style={{ fontSize: 14 }}>관심 키워드</span><b>{keywords.map((k, i) => `${i + 1}순위 ${k}`).join(' · ')}</b></div>
+          )}
           <div className="kv"><span className="sub" style={{ fontSize: 14 }}>맡고 싶은 역할</span><b>{ROLES[r.role1].name}{r.role2 ? ` · ${ROLES[r.role2].name}` : ''}</b></div>
         </section>
+        <button className="btn-link" style={{ textDecoration: 'underline', textUnderlineOffset: 3 }} onClick={() => nav('/survey/field', { state: { edit: true } })}>
+          키워드 다시 고르기
+        </button>
 
         {nb.length > 0 && (
           <section className="card card-pad" style={{ padding: 20 }}>
@@ -93,12 +103,12 @@ export default function ResultScreen() {
         <section className="card card-pad" style={{ padding: 20 }}>
           <h2 className="h3">{f.name}, 어떤 분야인가요?</h2>
           <p className="fg-what">{FIELD_GUIDE[r.field]}</p>
-          {r.tags.length > 0 && (
+          {subs.length > 0 && (
             <dl className="fg">
-              {r.tags.map((tag) => (
-                <div key={tag}>
-                  <dt>{SUB_NAME[tag]}</dt>
-                  <dd>{SUB_GUIDE[tag]}</dd>
+              {subs.map((s) => (
+                <div key={s.id}>
+                  <dt>{s.text}</dt>
+                  <dd>{s.guide}</dd>
                 </div>
               ))}
             </dl>

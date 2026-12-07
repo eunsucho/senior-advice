@@ -8,7 +8,7 @@ import Login from './screens/Login';
 import Grade from './screens/Grade';
 import Taken, { TakenActivities } from './screens/Taken';
 import { SurveyApproach, SurveyCareer } from './screens/SurveyScale';
-import SurveyField, { SurveySubField } from './screens/SurveyField';
+import SurveyField from './screens/SurveyField';
 import SurveyRole from './screens/SurveyRole';
 import Analyzing from './screens/Analyzing';
 import ResultScreen from './screens/Result';
@@ -62,7 +62,7 @@ export default function App() {
         <Route path="/onboard/activities" element={<Auth><TakenActivities /></Auth>} />
         <Route path="/survey/approach" element={<Auth><SurveyApproach /></Auth>} />
         <Route path="/survey/field" element={<Auth><SurveyField /></Auth>} />
-        <Route path="/survey/subfield" element={<Auth><SurveySubField /></Auth>} />
+        <Route path="/survey/subfield" element={<Navigate to="/survey/field" replace />} />
         <Route path="/survey/career" element={<Auth><SurveyCareer /></Auth>} />
         <Route path="/survey/role/:q" element={<Auth><SurveyRole /></Auth>} />
         <Route path="/analyzing" element={<Auth><Analyzing /></Auth>} />

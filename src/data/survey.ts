@@ -48,29 +48,44 @@ export const TIEBREAK: LikertItem = { id: 'Q11-1', text: '지금 당장 정해�
 /** 일관성 검사 쌍: 같은 걸 반대 방향으로 묻는 문항 (주제를 누가 정하나 · 현업 vs 석사) */
 export const CONSISTENCY_PAIRS = { app: ['Q1', 'Q4'], car: ['Q7', 'Q10'] } as const;
 
+/** Q6 관심 키워드 하나 */
 export interface Scene {
+  /** 저장된 답과 서버(adapter.ts SCENE_TO_AI)가 쓰는 번호. 뜻을 바꾸거나 다시 쓰지 않는다 */
   id: string;
+  /** 화면에 보이는 키워드 */
   text: string;
   field: Field;
+  /** 과목 매핑표의 하위 태그 (catalog 의 subs) */
   tag: string;
-  /** 결과 분야가 웹·앱(W)이면 같이 붙는 보조 태그 */
-  aux?: string;
+  /** 결과 화면의 한 줄 설명 */
+  guide: string;
+  examples: [string, string];
+  /** 서버가 아직 모르는 번호일 때 AI 추천에 대신 보내는 번호 */
+  aiId?: string;
 }
 
-/** 팀 분야 매핑표 기준 장면 12개. 분야를 섞어 둔 순서 그대로 보여 준다. */
+/** 화면에 보이는 순서대로. UX·화면 설계는 매핑표에 따로 없어서 HCI·정보시각화가 든 '인터랙션·그래픽스'를 쓴다 */
 export const SCENES: Scene[] = [
-  { id: 'SC01', text: '자율주행차가 보행자를 알아보게 하기', field: 'A', tag: '비전' },
-  { id: 'SC02', text: '드론·로봇을 움직이는 칩과 코드 만들기', field: 'S', tag: '임베디드·하드웨어' },
-  { id: 'SC03', text: '매일 쓰는 배달·쇼핑 앱 만들기', field: 'W', tag: '서비스 개발' },
-  { id: 'SC04', text: '해킹 대회 문제 풀기', field: 'X', tag: 'SW보안' },
-  { id: 'SC06', text: '유튜브 영상을 자동으로 요약하기', field: 'A', tag: '언어·생성' },
-  { id: 'SC07', text: '티켓팅 때 수만 명이 몰려도 서버가 버티게 하기', field: 'S', tag: '네트워크·분산', aux: '데이터·백엔드' },
-  { id: 'SC08', text: '직접 해 보고 싶은 게임 만들기', field: 'W', tag: '인터랙션·그래픽스' },
-  { id: 'SC09', text: '악성 앱·보이스피싱 잡아내기', field: 'X', tag: '시스템·네트워크보안' },
-  { id: 'SC11', text: '쌓인 결제 기록에서 수상한 거래 패턴 찾아내기', field: 'A', tag: '데이터·추천' },
-  { id: 'SC12', text: '컴퓨터가 더 빨리 켜지는 운영체제 만들기', field: 'S', tag: '시스템SW·언어' },
-  { id: 'SC13', text: '데이터를 한눈에 보는 대시보드 만들기', field: 'W', tag: '인터랙션·그래픽스' },
-  { id: 'SC14', text: 'AI를 속이는 사진 막기', field: 'X', tag: 'AI·데이터보안' },
+  { id: 'SC03', text: '앱·웹', field: 'W', tag: '서비스 개발', guide: '필요한 서비스를 정하고 직접 출시해요', examples: ['매일 쓰는 배달·쇼핑 앱 만들기', '동아리 모집 사이트 만들기'] },
+  { id: 'SC08', text: '게임·그래픽', field: 'W', tag: '인터랙션·그래픽스', guide: '움직이고 반응하는 화면을 만들어요', examples: ['직접 해 보고 싶은 게임 만들기', '가상현실 속 공간 만들기'] },
+  { id: 'SC13', text: 'UX·화면 설계', field: 'W', tag: '인터랙션·그래픽스', guide: '누구나 쉽게 쓰는 화면을 설계해요', examples: ['처음 쓰는 사람도 헤매지 않는 화면 만들기', '데이터를 한눈에 보는 대시보드 만들기'] },
+  { id: 'SC15', text: '데이터베이스', field: 'W', tag: '데이터·백엔드', guide: '주문이나 글을 저장하고 꺼내 줘요', examples: ['주문 수백만 건에서 내 주문 바로 찾기', '수강신청이 몰려도 남은 자리 정확히 세기'], aiId: 'SC03' },
+  { id: 'SC01', text: '이미지 인식', field: 'A', tag: '비전', guide: '사진 속 사람과 사물을 알아보게 해요', examples: ['자율주행차가 보행자를 알아보게 하기', '엑스레이 사진에서 이상한 곳 찾기'] },
+  { id: 'SC06', text: '챗봇·생성 AI', field: 'A', tag: '언어·생성', guide: '글을 이해하고 글과 그림을 만들어요', examples: ['유튜브 영상을 자동으로 요약하기', '학사 규정을 물어보면 답하는 챗봇 만들기'] },
+  { id: 'SC11', text: '데이터 분석·추천', field: 'A', tag: '데이터·추천', guide: '쌓인 기록으로 다음 행동을 예측해요', examples: ['내 취향에 맞는 노래 추천하기', '쌓인 결제 기록에서 수상한 거래 찾기'] },
+  { id: 'SC07', text: '서버·네트워크', field: 'S', tag: '네트워크·분산', guide: '많은 사람이 몰려도 안 끊기게 해요', examples: ['티켓팅에 수만 명이 몰려도 버티는 서버 만들기', '영상 통화가 끊기지 않게 하기'] },
+  { id: 'SC12', text: '운영체제·컴파일러', field: 'S', tag: '시스템SW·언어', guide: '모든 프로그램이 돌아갈 바탕을 만들어요', examples: ['컴퓨터가 더 빨리 켜지는 운영체제 만들기', '내가 쓴 코드를 컴퓨터가 알아듣게 바꾸기'] },
+  { id: 'SC02', text: '임베디드·반도체', field: 'S', tag: '임베디드·하드웨어', guide: '로봇과 가전을 움직이고 칩을 설계해요', examples: ['드론과 로봇을 움직이는 코드 만들기', '계산을 빠르게 하는 칩 설계하기'] },
+  { id: 'SC04', text: '해킹·취약점', field: 'X', tag: 'SW보안', guide: '코드 속 약점을 먼저 찾아 고쳐요', examples: ['해킹 대회 문제 풀기', '앱의 약점을 먼저 찾아 고치기'] },
+  { id: 'SC09', text: '악성코드·침입 방어', field: 'X', tag: '시스템·네트워크보안', guide: '기기와 통신망으로 오는 공격을 막아요', examples: ['악성 앱과 보이스피싱 잡아내기', '서버에 몰래 들어온 사람 찾기'] },
+  { id: 'SC14', text: 'AI·개인정보 보호', field: 'X', tag: 'AI·데이터보안', guide: 'AI를 속이거나 정보를 빼 가는 걸 막아요', examples: ['AI를 속이는 사진 막기', '개인정보를 가린 채로 데이터 분석하기'] },
+];
+
+export const KEYWORD_GROUPS: { name: string; field: Field }[] = [
+  { name: '서비스', field: 'W' },
+  { name: 'AI·데이터', field: 'A' },
+  { name: '시스템·기기', field: 'S' },
+  { name: '보안', field: 'X' },
 ];
 
 export const MAX_SCENES = 3;

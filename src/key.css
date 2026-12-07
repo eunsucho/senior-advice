@@ -147,7 +147,7 @@ html[data-nav='down']::view-transition-new(root) { animation-name: nv-stay; }
 .tk-h { margin: 22px 0 10px; font-size: 14px; line-height: 1.4; font-weight: 700; }
 .tk-grid { display: grid; grid-auto-flow: dense; grid-template-columns: 1fr 1fr; gap: 7px; }
 .tk-grid button { min-width: 0; min-height: 44px; display: flex; align-items: center; gap: 6px; padding: 6px 9px 6px 12px; border-radius: 12px; background: var(--surface); text-align: left; font-size: 13.5px; line-height: 1.3; word-break: keep-all; }
-.tk-grid span { flex: 1; min-width: 0; }
+.tk-grid span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .tk-grid .l { font-size: 12px; letter-spacing: -.04em; padding-left: 10px; }
 .tk-grid .w { grid-column: 1 / -1; }
 .tk-grid i, .tk-req i, .cm-done i { flex: none; width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid #cdd2dd; background: #fff; display: grid; place-items: center; }
@@ -186,41 +186,26 @@ html[data-nav='down']::view-transition-new(root) { animation-name: nv-stay; }
 .sv-num + .h1 { margin-top: 4px; word-break: keep-all; }
 .sv-opts { display: flex; flex-direction: column; gap: 9px; margin: 22px 0 8px; }
 
-/* Q6 분야 */
-.fd-list { display: flex; flex-direction: column; gap: 10px; margin-top: 18px; }
-.fd { border-radius: 18px; background: var(--surface); box-shadow: inset 0 0 0 1.5px transparent; transition: background .2s; }
-.fd.on { background: var(--key-3); box-shadow: inset 0 0 0 1.5px var(--key); }
-.fd-row { display: flex; align-items: center; }
-.fd-main { flex: 1; min-width: 0; display: flex; align-items: center; gap: 13px; padding: 16px 0 16px 16px; text-align: left; }
-.fd-no { flex: none; width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid #cdd2dd; background: #fff; display: grid; place-items: center; font-size: 13px; font-weight: 800; }
-.fd.on .fd-no { background: var(--key); border-color: var(--key); color: #fff; }
-.fd-main b { display: block; font-size: 18px; line-height: 25px; }
-.fd-main small { display: block; margin-top: 1px; font-size: 14px; line-height: 20px; color: var(--why); }
-.fd-more { flex: none; width: 56px; align-self: stretch; display: grid; place-items: center; color: var(--sub); }
-.fd-more svg { width: 22px; height: 22px; transition: transform .22s; }
-.fd-more[aria-expanded='true'] svg { transform: rotate(180deg); }
-.fd-sub { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .26s cubic-bezier(.2, .8, .25, 1), visibility .26s; }
-.fd-sub.open { grid-template-rows: 1fr; visibility: visible; }
-.fd-sub dl { min-height: 0; overflow: hidden; margin: 0 16px 0 55px; }
-.fd-sub dl > div { padding: 11px 0; border-top: 1px solid #e0e4ee; }
-.fd-sub dl > div:last-child { padding-bottom: 18px; }
-.fd.on .fd-sub dl > div { border-color: #d3e3a4; }
-.fd-sub dt { font-size: 15px; line-height: 21px; font-weight: 700; }
-.fd-sub dd { margin: 1px 0 0; font-size: 14px; line-height: 20px; color: var(--why); word-break: keep-all; }
+/* Q6 관심 키워드 */
+.kw-sub { margin-top: 3px; font-size: 14px; line-height: 21px; word-break: keep-all; }
+.kw { margin-top: 14px; }
+.kw h2 { font-size: 14px; line-height: 20px; font-weight: 700; }
+.kw-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.kw-row button { position: relative; height: 36px; padding: 0 14px; border-radius: 18px; background: var(--key-4); font-size: 15px; font-weight: 500; white-space: nowrap; transition: background .15s; }
+.kw-row button::after { content: ''; position: absolute; inset: -4px; }
+.kw-row .on { background: var(--key-3); box-shadow: inset 0 0 0 1.5px var(--key); }
+.kw-row button:disabled { opacity: .45; }
+.kw-row i { position: absolute; left: -5px; top: -7px; width: 20px; height: 20px; border-radius: 50%; background: var(--key); color: #fff; font-size: 12px; line-height: 20px; font-style: normal; font-weight: 700; text-align: center; }
+.kw-ex { margin-top: 8px; padding: 12px 14px 13px 16px; border-radius: 14px; box-shadow: inset 0 0 0 1.5px var(--key); scroll-margin: 90px 0 110px; animation: vt-in .2s ease; }
+.kw-ex b { font-size: 13px; line-height: 19px; color: var(--key-text); }
+.kw-ex ul { margin: 0; padding-left: 20px; }
+.kw-ex li { margin-top: 5px; font-size: 15px; line-height: 22px; word-break: keep-all; }
 .fg-what { margin-top: 10px; font-size: 15px; line-height: 1.65; word-break: keep-all; }
 .fg { margin: 4px 0 18px; }
 .fg dt { margin-top: 14px; font-size: 12.5px; font-weight: 700; color: var(--key-text); }
 .fg dd { margin: 3px 0 0; font-size: 14.5px; line-height: 1.55; word-break: keep-all; }
 .fg dd span { display: block; }
 .card .fg { margin-bottom: 0; }
-.sb { padding: 2px 0 14px; }
-.sb button { width: 100%; display: flex; align-items: center; gap: 10px; padding: 12px 12px 12px 14px; border-radius: 13px; background: var(--surface); text-align: left; font-size: 14.5px; line-height: 1.45; word-break: keep-all; }
-.sb button + button { margin-top: 7px; }
-.sb button span { flex: 1; }
-.sb button i { flex: none; width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid #cdd2dd; background: #fff; display: grid; place-items: center; }
-.sb button.on { background: var(--key-3); font-weight: 600; }
-.sb button.on i { background: var(--key); border-color: var(--key); }
-.sb button:disabled { opacity: .45; }
 
 /* ── 결과 ── */
 .quad .hx { left: 36px; right: 46px; }
@@ -489,9 +474,8 @@ html[data-nav='down']::view-transition-new(root) { animation-name: nv-stay; }
 .cm-ask { flex: none; padding: 14px 13px; font-size: 12.5px; font-weight: 700; color: var(--key-text); }
 
 @media (prefers-reduced-motion: reduce) {
-  html:not(.motion-ok) :is(.ld-hero > *, .cm-stamp, .ld-step, .rc-in) { animation: none; }
+  html:not(.motion-ok) :is(.ld-hero > *, .cm-stamp, .ld-step, .rc-in, .kw-ex) { animation: none; }
   html:not(.motion-ok) .ob-slide { transition: none; }
-  html:not(.motion-ok) :is(.fd-sub, .fd-more svg) { transition: none; }
 }
 
 /* 위 플랜과 입력창은 자리를 지키고 가운데 대화만 스크롤한다 */

@@ -66,7 +66,7 @@ export const FIELDS: Record<Field, FieldInfo> = {
   A: { code: 'A', name: 'AI·빅데이터', desc: '보고, 듣고, 데이터를 읽어 내는 똑똑한 프로그램을 만들어요.', activityM: 'AI 서비스 아이디어 공모전', activityS: 'AI 경진대회(데이콘 · 캐글)', common: ['ai_intro', 'ml', 'dnn', 'rl', 'ai_proj', 'ai_capstone', 'ai_ethics', 'prob'] },
   S: { code: 'S', name: 'System', desc: '기계와 컴퓨터, 칩부터 서버까지 더 빠르고 튼튼하게 돌아가게 만들어요.', activityM: '메이커톤 · IoT 작품 만들기', activityS: '임베디드·하드웨어 경진대회 · 오픈소스 성능 개선', common: [] },
   W: { code: 'W', name: '웹·앱 서비스', desc: '사람들이 매일 보고 누르는 앱·웹·게임을 만들어요.', activityM: '서비스 기획·개발 공모전', activityS: '오픈소스 웹·게임 프로젝트 이슈 해결', common: [] },
-  X: { code: 'X', name: '보안', desc: '해킹을 막고, 직접 뚫어 보며 약점을 찾아요.', activityM: '보안 도구 직접 만들어 보기', activityS: 'CTF · 버그바운티', common: ['infosec'] },
+  X: { code: 'X', name: '보안', desc: '해킹을 막고, 직접 뚫어 보며 약점을 찾아요.', activityM: '보안 도구 직접 만들어 보기', activityS: '해킹 대회(CTF) · 취약점 신고 포상(버그바운티)', common: ['infosec'] },
 };
 
 export const ROLES: Record<Role, { name: string; desc: string; activity: string }> = {

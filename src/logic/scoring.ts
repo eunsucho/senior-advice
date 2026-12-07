@@ -1,15 +1,15 @@
 // 판정 규칙 — 검사 v6 (동의 5점)
-import { CONSISTENCY_PAIRS, JG_ITEMS, MS_ITEMS, ROLE_QUESTIONS, SCENES, TIEBREAK, type BipolarItem, type Field, type Role } from '../data/survey';
+import { CONSISTENCY_PAIRS, JG_ITEMS, MS_ITEMS, ROLE_QUESTIONS, SCENES, TIEBREAK, type BipolarItem, type Field, type Role, type Scene } from '../data/survey';
 import type { TypeCode } from '../data/profiles';
 
 export interface Answers {
   /** 동의 문항: 0(전혀 아니다) … 2(보통) … 4(매우 그렇다) */
   bip: Record<string, number>;
-  /** 고른 장면 id (최대 3) */
+  /** 고른 키워드 id, 고른 순서대로 (최대 3) */
   scenes: string[];
-  /** 고른 대분야: 관심, 부관심 순 (최대 2) */
+  /** 고른 키워드의 분야, 고른 순서대로 */
   fields?: Field[];
-  /** 관심 분야 (fields 의 첫 번째). 장면 수와 관계없이 결과 분야가 된다 */
+  /** 처음 고른 키워드의 분야. 고른 개수와 관계없이 결과 분야가 된다 */
   fieldPick?: Field;
   /** 역할 문항: 선택지 index */
   roles: Partial<Record<'Q12' | 'Q13', number>>;
@@ -56,6 +56,13 @@ function inconsistent(a: Answers, x: BipolarItem, y: BipolarItem) {
 export function needsTiebreak(a: Answers): boolean {
   const { s, n } = sum(JG_ITEMS, a);
   return n === JG_ITEMS.length && Math.abs(s) <= 2;
+}
+
+/** 고른 키워드를 순서대로. 예전 화면의 답은 분야를 먼저 골랐으므로 그 분야의 것을 맨 앞에 둔다 */
+export function pickedScenes(a: Answers): Scene[] {
+  const list = a.scenes.flatMap((id) => SCENES.find((s) => s.id === id) ?? []);
+  const main = list.find((s) => s.field === a.fieldPick);
+  return main ? [main, ...list.filter((s) => s !== main)] : list;
 }
 
 export function fieldCounts(scenes: string[]): Record<Field, number> {
@@ -125,12 +132,7 @@ export function computeResult(a: Answers): Result {
   else field = (Object.keys(counts) as Field[]).reduce((p, f) => (counts[f] > counts[p] ? f : p), 'A' as Field);
   if (a.fieldPick && !tie) field = a.fieldPick; // 직접 고른 분야가 있으면 따름
 
-  const tags: string[] = [];
-  for (const sc of SCENES) {
-    if (!a.scenes.includes(sc.id)) continue;
-    if (sc.field === field && !tags.includes(sc.tag)) tags.push(sc.tag);
-    if (sc.aux && field === 'W' && !tags.includes(sc.aux)) tags.push(sc.aux);
-  }
+  const tags = [...new Set(pickedScenes(a).filter((s) => s.field === field).map((s) => s.tag))];
 
   // 역할: Q12 2점 + Q13 1점
   const pts: Record<Role, number> = { P: 0, U: 0, K: 0 };

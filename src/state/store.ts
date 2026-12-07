@@ -1,7 +1,7 @@
 // 앱 전체 상태. 브라우저(localStorage)에 저장하고, Supabase가 연결돼 있으면 계정에도 저장한다.
 import { useSyncExternalStore } from 'react';
 import type { Persona } from '../data/profiles';
-import { SCENES, type Field } from '../data/survey';
+import { SCENES } from '../data/survey';
 import type { PlanItem, Profile, Ref, SeniorPlan } from '../logic/plan';
 import type { ExplainView, PlanView, SelectView } from '../logic/aiPlan';
 import { emptyAnswers, type Answers, type Result } from '../logic/scoring';
@@ -168,10 +168,12 @@ export function useApp<T>(sel: (s: AppState) => T): T {
 
 // ── 자주 쓰는 갱신 ──
 export const setBip = (id: string, v: number) => setState((s) => ({ answers: { ...s.answers, bip: { ...s.answers.bip, [id]: v } } }));
-export const setScenes = (scenes: string[]) => setState((s) => ({ answers: { ...s.answers, scenes } }));
-/** 관심 분야(첫 번째)와 부관심 분야(두 번째). 빠진 분야에서 고른 장면은 지운다 */
-export const setFields = (fields: Field[]) =>
-  setState((s) => ({ answers: { ...s.answers, fields, fieldPick: fields[0], scenes: s.answers.scenes.filter((id) => fields.includes(SCENES.find((x) => x.id === id)!.field)) } }));
+/** 관심 키워드. 처음 고른 키워드의 분야가 주 분야가 된다 */
+export const setKeywords = (scenes: string[]) =>
+  setState((s) => {
+    const fields = [...new Set(scenes.map((id) => SCENES.find((x) => x.id === id)!.field))];
+    return { answers: { ...s.answers, scenes, fields, fieldPick: fields[0] } };
+  });
 /** 비교과 반응: 좋아요 · 별로 · 지우기 */
 export const reactAct = (id: string, to: 'like' | 'pass' | null) =>
   setState((s) => ({

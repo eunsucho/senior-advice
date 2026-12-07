@@ -22,7 +22,10 @@ export function buildAiInput(s: Pick<AppState, 'profile' | 'result' | 'answers' 
   return {
     profile: s.profile ?? DEFAULT_PROFILE,
     result: { appSum: r.appSum, carSum: r.carSum, app: r.app, car: r.car, appLevel: r.appLevel, carLevel: r.carLevel, type: r.type, field: r.field, tags: r.tags, role1: r.role1, role2: r.role2, code: r.code },
-    scenes: s.answers.scenes.map((id) => ({ id, text: SCENES.find((x) => x.id === id)?.text ?? id })),
+    scenes: s.answers.scenes.map((id) => {
+      const k = SCENES.find((x) => x.id === id);
+      return k ? { id: k.aiId ?? id, text: `${k.text} (예: ${k.examples.join(', ')})` } : { id, text: id };
+    }),
     taken: s.taken,
     typeInfo: { name: t.name, axis: t.axis, description: t.description, strength: t.strength, activities: t.activities, tip: t.tip },
     participant_code: s.participantCode || null,
