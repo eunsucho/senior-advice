@@ -1,0 +1,950 @@
+{
+  "student": {
+    "id": "S3",
+    "note": "웹앱·취업(J)·탐구형",
+    "ms": [
+      0,
+      4,
+      0,
+      4,
+      0
+    ],
+    "jg": [
+      4,
+      0,
+      4,
+      0,
+      0
+    ],
+    "scenes": [
+      "SC03",
+      "SC13"
+    ],
+    "roles": [
+      2,
+      2
+    ]
+  },
+  "result_code": "JS-WK",
+  "result": {
+    "appSum": -10,
+    "carSum": 10,
+    "app": "S",
+    "car": "J",
+    "appLevel": 3,
+    "carLevel": 3,
+    "type": "JS",
+    "field": "W",
+    "tags": [
+      "서비스 개발",
+      "인터랙션·그래픽스"
+    ],
+    "role1": "K",
+    "role2": null,
+    "code": "JS-WK"
+  },
+  "terms": [
+    "3-1",
+    "3-2",
+    "4-1",
+    "4-2"
+  ],
+  "stages": [
+    {
+      "spec": {
+        "kind": "select"
+      },
+      "attempt": 1,
+      "ok": true,
+      "error": null,
+      "latency_ms": 83251,
+      "usage": [
+        {
+          "stage": "select",
+          "model": "gpt-6.1-terra",
+          "prompt_version": "v3.3",
+          "prompt_sha256": "8ed4317593a8be137252062716e9eaf5ce9cbe41f330edd8739541f54ecf6aec",
+          "few_shot_count": 1,
+          "usage": {
+            "input_tokens": 28538,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 28535
+            },
+            "output_tokens": 2023,
+            "output_tokens_details": {
+              "reasoning_tokens": 667
+            },
+            "total_tokens": 30561
+          },
+          "response_id": "resp_018d637cc601b12f016b14f0ddc55087d0a9f3ac6ada5b6544",
+          "elapsed_ms": 36314,
+          "queue_wait_ms": 46935,
+          "output_budget": 4500
+        }
+      ]
+    },
+    {
+      "spec": {
+        "kind": "plan",
+        "persona": "industry"
+      },
+      "attempt": 1,
+      "ok": true,
+      "error": null,
+      "latency_ms": 42437,
+      "usage": [
+        {
+          "stage": "plan",
+          "model": "gpt-6.1-terra",
+          "prompt_version": "v3.3",
+          "prompt_sha256": "e6cc744e4fb1989736e559a49a89c43761505926e12183befd23b6b60e2c107d",
+          "few_shot_count": 0,
+          "usage": {
+            "input_tokens": 6897,
+            "input_tokens_details": {
+              "cache_write_tokens": 6894,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 6894
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 1015,
+            "output_tokens_details": {
+              "reasoning_tokens": 691
+            },
+            "total_tokens": 7912
+          },
+          "response_id": "resp_050cc8a7c194cf24016b14f118ae9c87d08d90b4f345b6761a",
+          "elapsed_ms": 17580,
+          "queue_wait_ms": 24857,
+          "output_budget": 3000
+        }
+      ]
+    },
+    {
+      "spec": {
+        "kind": "plan",
+        "persona": "grad"
+      },
+      "attempt": 1,
+      "ok": true,
+      "error": null,
+      "latency_ms": 35158,
+      "usage": [
+        {
+          "stage": "plan",
+          "model": "gpt-6.1-terra",
+          "prompt_version": "v3.3",
+          "prompt_sha256": "6b96ec47cae976769925eacea20b34d76486cb0953103acf23ee2bde501e6b64",
+          "few_shot_count": 0,
+          "usage": {
+            "input_tokens": 6899,
+            "input_tokens_details": {
+              "cache_write_tokens": 6896,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 6896
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 791,
+            "output_tokens_details": {
+              "reasoning_tokens": 399
+            },
+            "total_tokens": 7690
+          },
+          "response_id": "resp_0830b935e8034114016b14f13badd487d08cff68db4615a8ed",
+          "elapsed_ms": 17965,
+          "queue_wait_ms": 17193,
+          "output_budget": 3000
+        }
+      ]
+    },
+    {
+      "spec": {
+        "kind": "explain",
+        "term": "3-1"
+      },
+      "attempt": 1,
+      "ok": true,
+      "error": null,
+      "latency_ms": 55395,
+      "usage": [
+        {
+          "stage": "explain",
+          "model": "gpt-6.1-terra",
+          "prompt_version": "v3.3",
+          "prompt_sha256": "c6ccfcda4684b30215591ce3373fab7629538c228d357c51572c4fbfaaeca270",
+          "few_shot_count": 0,
+          "usage": {
+            "input_tokens": 6426,
+            "input_tokens_details": {
+              "cache_write_tokens": 6423,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 6423
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 1922,
+            "output_tokens_details": {
+              "reasoning_tokens": 470
+            },
+            "total_tokens": 8348
+          },
+          "response_id": "resp_0cfb34ac861a364b016b14f16cdffc87d0b069475eb0096c2e",
+          "elapsed_ms": 24724,
+          "queue_wait_ms": 30671,
+          "output_budget": 6500
+        }
+      ]
+    },
+    {
+      "spec": {
+        "kind": "explain",
+        "term": "3-2"
+      },
+      "attempt": 1,
+      "ok": true,
+      "error": null,
+      "latency_ms": 56321,
+      "usage": [
+        {
+          "stage": "explain",
+          "model": "gpt-6.1-terra",
+          "prompt_version": "v3.3",
+          "prompt_sha256": "c6ccfcda4684b30215591ce3373fab7629538c228d357c51572c4fbfaaeca270",
+          "few_shot_count": 0,
+          "usage": {
+            "input_tokens": 6355,
+            "input_tokens_details": {
+              "cache_write_tokens": 6352,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 6352
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 2675,
+            "output_tokens_details": {
+              "reasoning_tokens": 1262
+            },
+            "total_tokens": 9030
+          },
+          "response_id": "resp_0380efb1c5b4a202016b14f19caf3c87d0959c6aa2572618c0",
+          "elapsed_ms": 30885,
+          "queue_wait_ms": 25436,
+          "output_budget": 6500
+        }
+      ]
+    },
+    {
+      "spec": {
+        "kind": "explain",
+        "term": "4-1"
+      },
+      "attempt": 1,
+      "ok": true,
+      "error": null,
+      "latency_ms": 52213,
+      "usage": [
+        {
+          "stage": "explain",
+          "model": "gpt-6.1-terra",
+          "prompt_version": "v3.3",
+          "prompt_sha256": "c6ccfcda4684b30215591ce3373fab7629538c228d357c51572c4fbfaaeca270",
+          "few_shot_count": 0,
+          "usage": {
+            "input_tokens": 7416,
+            "input_tokens_details": {
+              "cache_write_tokens": 7413,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 7413
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 1984,
+            "output_tokens_details": {
+              "reasoning_tokens": 516
+            },
+            "total_tokens": 9400
+          },
+          "response_id": "resp_0330bb39292e545b016b14f1d80c5c87d0b7e77d9badf84fb0",
+          "elapsed_ms": 23808,
+          "queue_wait_ms": 28405,
+          "output_budget": 6500
+        }
+      ]
+    },
+    {
+      "spec": {
+        "kind": "explain",
+        "term": "4-2"
+      },
+      "attempt": 1,
+      "ok": true,
+      "error": null,
+      "latency_ms": 43558,
+      "usage": [
+        {
+          "stage": "explain",
+          "model": "gpt-6.1-terra",
+          "prompt_version": "v3.3",
+          "prompt_sha256": "c6ccfcda4684b30215591ce3373fab7629538c228d357c51572c4fbfaaeca270",
+          "few_shot_count": 0,
+          "usage": {
+            "input_tokens": 5730,
+            "input_tokens_details": {
+              "cache_write_tokens": 5727,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 5727
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 1574,
+            "output_tokens_details": {
+              "reasoning_tokens": 634
+            },
+            "total_tokens": 7304
+          },
+          "response_id": "resp_03e5296658ed0e8a016b14f208dca087d09db5f054dbb27b1e",
+          "elapsed_ms": 19164,
+          "queue_wait_ms": 24394,
+          "output_budget": 6500
+        }
+      ]
+    }
+  ],
+  "activities_by_term": {
+    "3-1": {
+      "industry": [
+        {
+          "activity_id": "ACT_PROJECT",
+          "priority": "primary",
+          "purpose": "작은 쇼핑 데이터 대시보드를 구상하며 데이터베이스개론의 관계형 모델로 데이터를 설계하고, 정보시각화의 시각적 표현을 적용해 필요한 정보를 한눈에 볼 수 있는지 확인합니다.",
+          "evidence_refs": [
+            "scene.SC03",
+            "scene.SC13",
+            "role.K",
+            "goal.industry"
+          ]
+        }
+      ],
+      "grad": [
+        {
+          "activity_id": "ACT_PROJECT",
+          "priority": "primary",
+          "purpose": "정보시각화와 함께 같은 데이터와 비교 과제를 표와 막대그래프로 각각 제시해 봅니다. 막대그래프가 값의 크기 비교를 더 빠르게 돕는다는 가정을 세우고 정확도와 소요 시간을 같은 조건에서 비교합니다.",
+          "evidence_refs": [
+            "scene.SC13",
+            "goal.grad",
+            "profile.semester"
+          ]
+        }
+      ]
+    },
+    "3-2": {
+      "industry": [
+        {
+          "activity_id": "ACT_PROJECT",
+          "priority": "primary",
+          "purpose": "소프트웨어공학개론의 요구·검증과 컴퓨터네트워크개론의 통신 개념을 바탕으로 작은 서버 기능을 구현하고, 요청·응답과 요구 충족 여부를 기록해 봅니다.",
+          "evidence_refs": [
+            "role.K",
+            "scene.SC03",
+            "axis.approach"
+          ]
+        }
+      ],
+      "grad": [
+        {
+          "activity_id": "ACT_PAPER",
+          "priority": "primary",
+          "purpose": "소프트웨어공학개론의 검증 관점과 연결해 검증 방법을 다룬 글을 읽고, 같은 기능에서 방법별로 발견할 수 있는 오류 유형과 비교 조건을 정리해 봅니다.",
+          "evidence_refs": [
+            "scene.SC03",
+            "goal.grad",
+            "profile.semester"
+          ]
+        }
+      ]
+    },
+    "4-1": {
+      "industry": [
+        {
+          "activity_id": "ACT_PROJECT",
+          "priority": "primary",
+          "purpose": "작은 웹 서비스의 서버 기능 하나를 정해 네트워크프로젝트에서 익힌 프로토콜 관점으로 통신을 살펴보고, 정보보호개론의 취약점 관점으로 위험 조건과 대응을 기록해 보세요.",
+          "evidence_refs": [
+            "scene.SC03",
+            "role.K",
+            "axis.approach",
+            "goal.industry"
+          ]
+        }
+      ],
+      "grad": [
+        {
+          "activity_id": "ACT_PAPER",
+          "priority": "primary",
+          "purpose": "HCI개론의 인터페이스 평가와 연결해 시각적 표현을 비교한 논문 한 편을 읽고, 표현 방식에 따른 정확도나 수행 시간의 차이를 어떤 조건에서 측정했는지 정리해 보세요.",
+          "evidence_refs": [
+            "scene.SC13",
+            "goal.grad"
+          ]
+        },
+        {
+          "activity_id": "ACT_STUDY",
+          "priority": "optional",
+          "purpose": "분산컴퓨팅원론에서 배우는 일관성과 결함 내성을 바탕으로, 같은 장애 가정에서 두 설계 방식이 데이터 일치도에 어떤 차이를 보일지 스터디에서 비교해 보세요.",
+          "evidence_refs": [
+            "role.K",
+            "goal.grad"
+          ]
+        }
+      ]
+    },
+    "4-2": {
+      "industry": [
+        {
+          "activity_id": "ACT_OSS",
+          "priority": "optional",
+          "purpose": "서버 관련 오픈소스의 성능 이슈 하나를 골라 변경과 평가 근거를 살펴보면, 캡스톤설계프로젝트의 성능설계·최적화 개념을 실제 코드 변경에 연결할 수 있습니다.",
+          "evidence_refs": [
+            "completed.SWE2021",
+            "role.K",
+            "goal.industry"
+          ]
+        }
+      ],
+      "grad": [
+        {
+          "activity_id": "ACT_PAPER",
+          "priority": "primary",
+          "purpose": "서버 성능 개선 논문 한 편을 읽고 대안별 가정과 평가 조건을 정리해, 캡스톤설계프로젝트에서 배우는 성능 최적화 선택을 어떤 기준으로 비교할지 검토합니다.",
+          "evidence_refs": [
+            "role.K",
+            "goal.grad",
+            "scene.SC03"
+          ]
+        }
+      ]
+    }
+  },
+  "plan": {
+    "source": "ai",
+    "main": "industry",
+    "semesters": [
+      {
+        "term": "3-1",
+        "label": "3학년 1학기",
+        "title": "웹·앱 서비스 기초를 다지는 학기",
+        "items": [
+          {
+            "kind": "course",
+            "id": "db",
+            "name": "데이터베이스개론",
+            "why": "ER 설계, 관계형 모델과 정규화를 통해 서비스 데이터의 구조를 설계하는 개념을 익힙니다. 배달·쇼핑 앱과 서버 개발에 관심이 있으므로 사용자와 주문처럼 연결된 데이터를 일관되게 다루는 데 맞닿아 있습니다. 이수한 자료구조개론을 데이터 설계로 확장하고, 다음 학기의 서비스 개발과 웹 구현을 준비합니다.",
+            "key": "3-1:db",
+            "tag": "교과",
+            "shared": true,
+            "whyNow": "이수한 자료구조개론을 데이터 설계로 확장하고, 다음 학기의 서비스 개발과 웹 구현을 준비합니다."
+          },
+          {
+            "kind": "course",
+            "id": "os",
+            "name": "운영체제",
+            "why": "프로세스와 메모리, 파일 및 입출력 관리의 기본 원리를 익힙니다. 서버 개발을 희망하고 주어진 기능을 안정적으로 구현·개선하는 데 관심이 있어, 서버가 쓰는 시스템 자원을 이해하는 데 연결됩니다. 이수한 시스템프로그램과 컴퓨터구조개론을 자원 관리로 연결하고, 다음 학기의 통신과 웹 구현을 뒷받침합니다.",
+            "key": "3-1:os",
+            "tag": "교과",
+            "shared": true,
+            "whyNow": "이수한 시스템프로그램과 컴퓨터구조개론을 자원 관리로 연결하고, 다음 학기의 통신과 웹 구현을 뒷받침합니다."
+          },
+          {
+            "kind": "course",
+            "id": "vis",
+            "name": "정보시각화",
+            "why": "데이터의 시각적 표현과 상호작용을 설계·평가하고 구현하는 방법을 익힙니다. 데이터를 한눈에 보는 대시보드를 만들고 싶다는 선택을 이해하기 쉬운 화면 구현으로 연결합니다. JAVA프로그래밍실습에서 쌓은 구현 경험을 정보 표현으로 넓히고, 다음 학기의 웹 구현에 적용할 관점을 마련합니다.",
+            "key": "3-1:vis",
+            "tag": "교과",
+            "shared": true,
+            "whyNow": "JAVA프로그래밍실습에서 쌓은 구현 경험을 정보 표현으로 넓히고, 다음 학기의 웹 구현에 적용할 관점을 마련합니다."
+          },
+          {
+            "kind": "activity",
+            "id": "toy",
+            "name": "토이 프로젝트",
+            "why": "작은 쇼핑 데이터 대시보드를 구상하며 데이터베이스개론의 관계형 모델로 데이터를 설계하고, 정보시각화의 시각적 표현을 적용해 필요한 정보를 한눈에 볼 수 있는지 확인합니다.",
+            "key": "3-1:toy",
+            "tag": "비교과",
+            "shared": true
+          }
+        ],
+        "summary": "3-1은 이수한 자료구조·시스템 기초를 서비스 데이터와 운영체제, 정보 표현으로 확장하는 학기입니다. 두 관점 모두 개인 프로젝트를 함께 제안하되, 취업 관점에서는 데이터 설계와 대시보드 구현을 연결하고 대학원 관점에서는 시각적 표현의 효과를 비교합니다.",
+        "difference": "두 관점의 교과는 모두 같습니다. 서버와 데이터, 정보 표현을 함께 이해하는 기반이 공통으로 필요하기 때문입니다. 취업 관점은 서비스 요구를 구현하는 데, 대학원 관점은 설계 대안과 표현 방식의 효과를 비교하는 데 초점을 둡니다."
+      },
+      {
+        "term": "3-2",
+        "label": "3학년 2학기",
+        "title": "배운 걸 작은 프로젝트로 묶어 보는 학기",
+        "items": [
+          {
+            "kind": "course",
+            "id": "se",
+            "name": "소프트웨어공학개론",
+            "why": "요구 정의부터 설계·검증·유지보수까지 서비스 개발 과정을 익힙니다. 배달·쇼핑 앱을 만들고 싶다는 선택을 바탕으로, 사용 요구를 실제 기능과 검증 기준으로 연결할 수 있습니다. 3-1에 계획한 데이터 설계를 서비스 개발 과정에 연결하고, 4-1의 서비스 보안 학습을 준비합니다.",
+            "key": "3-2:se",
+            "tag": "교과",
+            "shared": true,
+            "whyNow": "3-1에 계획한 데이터 설계를 서비스 개발 과정에 연결하고, 4-1의 서비스 보안 학습을 준비합니다."
+          },
+          {
+            "kind": "course",
+            "id": "net",
+            "name": "컴퓨터네트워크개론",
+            "why": "컴퓨터 간 데이터 통신과 인터페이스 표준, 프로토콜의 기본 개념을 익힙니다. 서버 개발에 관심이 있으므로 웹 서비스의 구성 요소들이 어떻게 정보를 주고받는지 이해하는 데 연결됩니다. 3-1에 계획한 운영체제 학습에서 시스템 간 통신으로 시야를 넓히고, 4-1의 통신 실습과 분산 시스템을 준비합니다.",
+            "key": "3-2:net",
+            "tag": "교과",
+            "shared": true,
+            "whyNow": "3-1에 계획한 운영체제 학습에서 시스템 간 통신으로 시야를 넓히고, 4-1의 통신 실습과 분산 시스템을 준비합니다."
+          },
+          {
+            "kind": "course",
+            "id": "web",
+            "name": "웹프로그래밍실습",
+            "why": "클라이언트-서버 모델과 자바스크립트를 이용한 웹 서비스 개발을 익힙니다. 서버 개발과 대시보드에 대한 관심을 화면과 서버가 연결되는 웹 서비스 구현으로 이어갈 수 있습니다. 3-1에 계획한 시각화 기초를 웹 구현에 연결하고, 4-1의 통신 실습과 서비스 보안으로 확장하는 배치입니다.",
+            "key": "3-2:web",
+            "tag": "교과",
+            "shared": true,
+            "whyNow": "3-1에 계획한 시각화 기초를 웹 구현에 연결하고, 4-1의 통신 실습과 서비스 보안으로 확장하는 배치입니다."
+          },
+          {
+            "kind": "activity",
+            "id": "toy",
+            "name": "토이 프로젝트",
+            "why": "소프트웨어공학개론의 요구·검증과 컴퓨터네트워크개론의 통신 개념을 바탕으로 작은 서버 기능을 구현하고, 요청·응답과 요구 충족 여부를 기록해 봅니다.",
+            "key": "3-2:toy",
+            "tag": "비교과",
+            "shared": false,
+            "alt": {
+              "kind": "activity",
+              "id": "paper_repro",
+              "name": "논문 재현 스터디",
+              "why": "소프트웨어공학개론의 검증 관점과 연결해 검증 방법을 다룬 글을 읽고, 같은 기능에서 방법별로 발견할 수 있는 오류 유형과 비교 조건을 정리해 봅니다."
+            }
+          }
+        ],
+        "offerNotice": true,
+        "summary": "3-2는 3-1의 데이터·시스템 학습 계획을 서비스 개발과 통신으로 연결해 4-1의 확장을 준비하는 학기입니다. 산업 관점에서는 작은 서버 기능을 구현하며 요구와 통신을 점검하고, 연구 관점에서는 검증 방법을 비교하며 설계 평가의 기준을 정리합니다. 웹프로그래밍실습은 2026-2 GLS 수업계획서 목록에 없어 미개설로 분류되어 있으므로 실제 수강 가능 여부를 확인해야 합니다.",
+        "difference": "두 관점의 3-2 교과와 3-1 기반은 같습니다. 산업 관점은 배운 내용을 서버 기능 구현에 적용하고 4-1에 통신 실습과 보안으로 확장합니다. 연구 관점은 검증 방법의 차이를 살펴보고 4-1에 객체지향·분산 시스템과 인터페이스 평가로 이어갑니다."
+      },
+      {
+        "term": "4-1",
+        "label": "4학년 1학기",
+        "title": "배운 걸 현업에 붙여 보는 학기",
+        "items": [
+          {
+            "kind": "course",
+            "id": "net_proj",
+            "name": "네트워크프로젝트",
+            "why": "인터넷 계층과 프로토콜을 소켓 프로그래밍 등 통신 실습에 연결합니다. 서버 개발을 희망하고 일상적인 웹·앱 서비스를 만들고 싶다는 관심을 통신 구현으로 이어 갈 수 있습니다. 3-2에 계획한 네트워크와 웹 학습을 구현 관점으로 확장해, 4-2의 프로젝트 계획과 성능 개선에 활용합니다.",
+            "key": "4-1:net_proj",
+            "tag": "교과",
+            "shared": false,
+            "whyNow": "3-2에 계획한 네트워크와 웹 학습을 구현 관점으로 확장해, 4-2의 프로젝트 계획과 성능 개선에 활용합니다.",
+            "alt": {
+              "kind": "course",
+              "id": "oop",
+              "name": "객체지향설계및프로그래밍",
+              "why": "객체와 클래스, 추상화와 캡슐화 등 객체지향 설계 원칙을 익힙니다. 이수한 JAVA프로그래밍실습을 발판으로 서비스 구성 요소를 설계하고, 설계 방식에 따라 변경 범위가 어떻게 달라지는지 비교할 수 있습니다. 3-2에 계획한 서비스 개발과 웹 구현 뒤에 설계 원칙을 정리해, 4-2의 기본설계 선택을 검토하는 데 연결합니다."
+            }
+          },
+          {
+            "kind": "course",
+            "id": "dist",
+            "name": "분산컴퓨팅원론",
+            "why": "분산 시스템의 일관성, 합의와 결함 내성 원리를 익힙니다. 튼튼한 서버를 만들고 싶다는 관심을 여러 컴퓨터가 함께 동작하는 서비스의 안정성으로 넓힙니다. 3-2에 계획한 통신 원리 학습을 바탕으로 시스템이 나뉘어 동작할 때의 문제를 살펴보고, 4-2의 프로젝트 평가에 연결합니다.",
+            "key": "4-1:dist",
+            "tag": "교과",
+            "shared": true,
+            "whyNow": "3-2에 계획한 통신 원리 학습을 바탕으로 시스템이 나뉘어 동작할 때의 문제를 살펴보고, 4-2의 프로젝트 평가에 연결합니다."
+          },
+          {
+            "kind": "course",
+            "id": "infosec",
+            "name": "정보보호개론",
+            "why": "소프트웨어 취약점과 공격, 안전한 개발 방법을 살펴봅니다. 배달·쇼핑 서비스에 대한 관심을 기능 구현뿐 아니라 사용자가 안전하게 이용할 수 있는 서비스 개발로 확장합니다. 3-2에 계획한 서비스 개발과 웹 구현을 바탕으로 보안 관점을 더해, 4-2에 프로젝트를 평가할 때 함께 고려합니다.",
+            "key": "4-1:infosec",
+            "tag": "교과",
+            "shared": false,
+            "whyNow": "3-2에 계획한 서비스 개발과 웹 구현을 바탕으로 보안 관점을 더해, 4-2에 프로젝트를 평가할 때 함께 고려합니다.",
+            "alt": {
+              "kind": "course",
+              "id": "hci",
+              "name": "HCI개론",
+              "why": "인터페이스 설계와 프로토타이핑, 사용성 평가 방법을 익힙니다. 대시보드 관심을 같은 데이터의 시각적 표현이 값 비교의 정확도와 시간에 어떤 차이를 만드는지 묻는 평가로 연결합니다. 3-2에 계획한 웹 구현에 사용자 평가 관점을 더해, 4-2에 설계 선택을 검토할 때 활용합니다."
+            }
+          },
+          {
+            "kind": "activity",
+            "id": "toy",
+            "name": "토이 프로젝트",
+            "why": "작은 웹 서비스의 서버 기능 하나를 정해 네트워크프로젝트에서 익힌 프로토콜 관점으로 통신을 살펴보고, 정보보호개론의 취약점 관점으로 위험 조건과 대응을 기록해 보세요.",
+            "key": "4-1:toy",
+            "tag": "비교과",
+            "shared": false,
+            "alt": {
+              "kind": "activity",
+              "id": "paper_repro",
+              "name": "논문 재현 스터디",
+              "why": "HCI개론의 인터페이스 평가와 연결해 시각적 표현을 비교한 논문 한 편을 읽고, 표현 방식에 따른 정확도나 수행 시간의 차이를 어떤 조건에서 측정했는지 정리해 보세요."
+            }
+          }
+        ],
+        "offerNotice": true,
+        "summary": "4-1은 앞서 계획한 웹·네트워크 학습을 확장해, 다음 학기의 설계와 평가로 이어 가는 학기입니다. 취업 관점에서는 통신 구현에 분산 시스템과 보안을 더하고 작은 서버 프로젝트로 적용합니다. 대학원 관점에서는 객체지향 설계와 분산 시스템, 인터페이스 평가를 배우고 논문 읽기를 통해 비교 질문을 구체화합니다.",
+        "difference": "두 관점 모두 네트워크 학습을 바탕으로 분산컴퓨팅원론을 배치해 서버의 일관성과 결함 내성을 살펴봅니다. 취업 관점은 통신 구현과 서비스 보안에, 대학원 관점은 설계 대안과 인터페이스의 평가에 더 집중합니다.",
+        "otherOnly": [
+          {
+            "kind": "activity",
+            "id": "ACT_STUDY",
+            "name": "전공 스터디",
+            "why": "분산컴퓨팅원론에서 배우는 일관성과 결함 내성을 바탕으로, 같은 장애 가정에서 두 설계 방식이 데이터 일치도에 어떤 차이를 보일지 스터디에서 비교해 보세요."
+          }
+        ]
+      },
+      {
+        "term": "4-2",
+        "label": "4학년 2학기",
+        "title": "서비스를 끝까지 출시해 보는 학기",
+        "items": [
+          {
+            "kind": "course",
+            "id": "capstone",
+            "name": "캡스톤설계프로젝트",
+            "why": "기본설계와 성능 최적화를 거쳐 최종 설계로 이어지는 과정을 익힙니다. 배달·쇼핑 앱을 만들고 서버를 튼튼하게 개발하고 싶은 관심을 서비스 설계와 성능 개선에 연결합니다. 4-1에 계획한 분산 시스템과 서비스 보안 학습을 바탕으로, 마지막 학기에 설계와 구현의 선택을 종합하기 좋습니다.",
+            "key": "4-2:capstone",
+            "tag": "교과",
+            "shared": true,
+            "whyNow": "4-1에 계획한 분산 시스템과 서비스 보안 학습을 바탕으로, 마지막 학기에 설계와 구현의 선택을 종합하기 좋습니다."
+          },
+          {
+            "kind": "course",
+            "id": "swe2028",
+            "name": "산학협력프로젝트",
+            "why": "프로젝트의 문제 정의와 접근 계획을 구현·평가로 연결하는 방법을 익힙니다. 정해진 요구를 동작하는 결과물로 개선하는 선호와 웹·앱 서비스 개발 관심에 맞닿아 있습니다. 자료구조와 자바 실습 이수에 이어 4-1에서 계획한 통신·분산 시스템 학습을 프로젝트의 계획과 평가로 종합합니다.",
+            "key": "4-2:swe2028",
+            "tag": "교과",
+            "shared": false,
+            "whyNow": "자료구조와 자바 실습 이수에 이어 4-1에서 계획한 통신·분산 시스템 학습을 프로젝트의 계획과 평가로 종합합니다."
+          },
+          {
+            "kind": "activity",
+            "id": "oss_contrib",
+            "name": "오픈소스 기여",
+            "why": "서버 관련 오픈소스의 성능 이슈 하나를 골라 변경과 평가 근거를 살펴보면, 캡스톤설계프로젝트의 성능설계·최적화 개념을 실제 코드 변경에 연결할 수 있습니다.",
+            "key": "4-2:oss_contrib",
+            "tag": "비교과",
+            "shared": false,
+            "alt": {
+              "kind": "activity",
+              "id": "paper_repro",
+              "name": "논문 재현 스터디",
+              "why": "서버 성능 개선 논문 한 편을 읽고 대안별 가정과 평가 조건을 정리해, 캡스톤설계프로젝트에서 배우는 성능 최적화 선택을 어떤 기준으로 비교할지 검토합니다."
+            }
+          }
+        ],
+        "summary": "4-2는 앞서 쌓은 서비스 설계와 구현 관점을 최종 설계와 성능 평가로 종합하는 학기입니다. 취업 관점에서는 두 프로젝트 과목에 오픈소스 이슈 검토를 보태고, 대학원 관점에서는 캡스톤의 설계 선택을 논문 비교로 확장합니다.",
+        "difference": "두 관점 모두 캡스톤설계프로젝트에서 기본설계부터 성능 최적화까지 살펴봅니다. 취업 관점에는 산학협력프로젝트를 더해 실제 요구의 계획·구현·평가를 연결하고, 대학원 관점에서는 캡스톤의 설계 대안을 비교할 질문과 검증 기준에 집중합니다."
+      }
+    ]
+  },
+  "chats": [
+    {
+      "scenario": "C1_no_pref",
+      "persona": "industry",
+      "question": "이번 학기에 어떤 비교과 활동부터 시작하면 좋을까요?",
+      "ref": null,
+      "prefs": {
+        "liked": [],
+        "passed": []
+      },
+      "ok": true,
+      "answer": "이번 학기에는 플랜에 있는 쇼핑 데이터 대시보드 토이 프로젝트부터 시작해 보세요. 데이터베이스개론에서 배우는 내용을 활용해 상품과 주문 데이터를 설계하고, 주문 목록 조회 기능 하나를 구현하는 식으로 범위를 좁히면 좋아요. 구현 과정에서 생긴 문제와 해결 방법을 기록해 두면 나중에 포트폴리오와 면접에서 설명하기도 좋아요. 가능하면 팀원과 역할을 나눠 협업 경험도 쌓아 보세요.",
+      "proposal": null,
+      "proposal_rejected": null,
+      "usage": {
+        "input_tokens": 11249,
+        "input_tokens_details": {
+          "cache_write_tokens": 11246,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 11246
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 173,
+        "output_tokens_details": {
+          "reasoning_tokens": 41
+        },
+        "total_tokens": 11422
+      },
+      "model": "gpt-6.1-terra",
+      "latency_ms": 3847,
+      "system_prompt_chars": 18002
+    },
+    {
+      "scenario": "C1_no_pref",
+      "persona": "grad",
+      "question": "이번 학기에 어떤 비교과 활동부터 시작하면 좋을까요?",
+      "ref": null,
+      "prefs": {
+        "liked": [],
+        "passed": []
+      },
+      "ok": true,
+      "answer": "이번 학기에는 플랜에 있는 쇼핑 데이터 대시보드 토이 프로젝트부터 시작해 보세요. 데이터베이스개론에서 배우는 내용을 활용해 상품·주문 데이터를 설계하고, 주문 목록을 조회하는 서버 기능 하나를 구현하면 좋아요. 완성한 뒤에는 동료에게 코드를 보여 주고 개선점을 받아 보면 협업 경험도 쌓을 수 있어요.",
+      "proposal": null,
+      "proposal_rejected": null,
+      "usage": {
+        "input_tokens": 11248,
+        "input_tokens_details": {
+          "cache_write_tokens": 11245,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 11245
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 132,
+        "output_tokens_details": {
+          "reasoning_tokens": 28
+        },
+        "total_tokens": 11380
+      },
+      "model": "gpt-6.1-terra",
+      "latency_ms": 3597,
+      "system_prompt_chars": 18004
+    },
+    {
+      "scenario": "C2_ref_activity",
+      "persona": "industry",
+      "question": "이 활동은 구체적으로 어떻게 시작하면 돼요?",
+      "ref": {
+        "key": "3-1:toy",
+        "name": "토이 프로젝트"
+      },
+      "prefs": {
+        "liked": [],
+        "passed": []
+      },
+      "ok": true,
+      "answer": "쇼핑 주문 데이터를 한눈에 보는 작은 대시보드부터 시작해 보세요. 먼저 ‘날짜별 주문 건수와 매출을 볼 수 있다’는 요구사항을 정하고, 상품·주문 테이블과 예시 데이터를 만든 뒤 SQL로 집계해 그래프로 보여주면 돼요. 마지막으로 집계 결과가 원본 데이터와 일치하는지 확인하고, 데이터 설계와 구현 과정을 README에 기록하면 포트폴리오에서도 설명하기 좋아요.",
+      "proposal": null,
+      "proposal_rejected": null,
+      "usage": {
+        "input_tokens": 11261,
+        "input_tokens_details": {
+          "cache_write_tokens": 30,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 30
+          },
+          "cached_tokens": 11228
+        },
+        "output_tokens": 160,
+        "output_tokens_details": {
+          "reasoning_tokens": 35
+        },
+        "total_tokens": 11421
+      },
+      "model": "gpt-6.1-terra",
+      "latency_ms": 3521,
+      "system_prompt_chars": 18002
+    },
+    {
+      "scenario": "C2_ref_activity",
+      "persona": "grad",
+      "question": "이 활동은 구체적으로 어떻게 시작하면 돼요?",
+      "ref": {
+        "key": "3-1:toy",
+        "name": "토이 프로젝트"
+      },
+      "prefs": {
+        "liked": [],
+        "passed": []
+      },
+      "ok": true,
+      "answer": "작은 쇼핑 데이터 대시보드에서 ‘상품별 주문 수를 보여 주기’ 기능 하나부터 시작해 보세요. 먼저 상품과 주문 데이터를 간단히 만들고, 데이터베이스개론에서 배우는 관계형 모델을 적용해 두 데이터를 연결해 보세요. 그다음 상품별 주문 수를 집계해 막대그래프로 표시하고, 어떤 상품이 많이 주문됐는지 한눈에 알 수 있는지 확인하면 돼요. 구현 과정과 화면을 기록해 두면 나중에 웹 서비스로 확장할 때도 도움이 돼요.",
+      "proposal": null,
+      "proposal_rejected": null,
+      "usage": {
+        "input_tokens": 11260,
+        "input_tokens_details": {
+          "cache_write_tokens": 30,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 30
+          },
+          "cached_tokens": 11227
+        },
+        "output_tokens": 140,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 11400
+      },
+      "model": "gpt-6.1-terra",
+      "latency_ms": 2926,
+      "system_prompt_chars": 18004
+    },
+    {
+      "scenario": "C3_with_pref",
+      "persona": "industry",
+      "question": "제가 관심 있다고 표시한 활동 위주로 남은 학기 비교과 계획을 말해 주세요.",
+      "ref": null,
+      "prefs": {
+        "liked": [
+          "논문 재현 스터디"
+        ],
+        "passed": [
+          "SKKU 해커톤"
+        ]
+      },
+      "ok": true,
+      "answer": "관심을 표시한 논문 재현 스터디를 중심으로, 서버 개발에 연결되는 결과물을 학기별로 쌓아 보세요. 3학년 1학기에는 계획한 쇼핑 대시보드 토이 프로젝트로 DB 설계와 구현 경험을 쌓고, 2학기에는 서버나 데이터베이스 관련 논문 한 편을 골라 핵심 실험을 작게 재현해 보세요. 4학년 1학기에는 재현 결과와 원 논문의 차이를 팀원과 분석해 정리하고, 2학기에는 그 경험을 바탕으로 서버 관련 오픈소스 이슈 하나에 기여하면 포트폴리오에도 설명하기 좋아요. 인턴십도 아직 남은 졸업요건이니 학기 중이나 방학을 활용할 시기를 함께 잡아 두세요.",
+      "proposal": null,
+      "proposal_rejected": null,
+      "usage": {
+        "input_tokens": 11266,
+        "input_tokens_details": {
+          "cache_write_tokens": 11263,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 11263
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 323,
+        "output_tokens_details": {
+          "reasoning_tokens": 116
+        },
+        "total_tokens": 11589
+      },
+      "model": "gpt-6.1-terra",
+      "latency_ms": 5693,
+      "system_prompt_chars": 18015
+    },
+    {
+      "scenario": "C3_with_pref",
+      "persona": "grad",
+      "question": "제가 관심 있다고 표시한 활동 위주로 남은 학기 비교과 계획을 말해 주세요.",
+      "ref": null,
+      "prefs": {
+        "liked": [
+          "논문 재현 스터디"
+        ],
+        "passed": [
+          "SKKU 해커톤"
+        ]
+      },
+      "ok": true,
+      "answer": "관심을 표시한 논문 재현 스터디를 중심으로, 서버 개발 프로젝트와 연결해 남은 학기를 보내면 좋아요. 3학년 1학기에는 쇼핑 데이터 대시보드를 만들면서 데이터베이스 성능과 관련된 논문 한 편을 골라 문제와 실험 방법을 읽어 보세요. 3학년 2학기에는 스터디에서 논문의 작은 실험 하나를 재현하고, 결과와 원래 논문의 차이를 팀원과 정리해 보세요. 4학년 1학기에는 서버 통신이나 분산 시스템 관련 실험으로 넓히고, 4학년 2학기에는 재현 경험을 오픈소스 이슈 해결이나 프로젝트 성능 평가에 활용하면 취업 포트폴리오로도 이어갈 수 있어요.",
+      "proposal": null,
+      "proposal_rejected": null,
+      "usage": {
+        "input_tokens": 11265,
+        "input_tokens_details": {
+          "cache_write_tokens": 11262,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 11262
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 316,
+        "output_tokens_details": {
+          "reasoning_tokens": 114
+        },
+        "total_tokens": 11581
+      },
+      "model": "gpt-6.1-terra",
+      "latency_ms": 6051,
+      "system_prompt_chars": 18017
+    },
+    {
+      "scenario": "C4_compare",
+      "persona": "industry",
+      "question": "해커톤이랑 학부연구생 중에 저한테 뭐가 더 맞아요?",
+      "ref": null,
+      "prefs": {
+        "liked": [],
+        "passed": []
+      },
+      "ok": true,
+      "answer": "지금은 해커톤이 더 잘 맞아요. 취업과 웹·앱 서비스 개발에 관심이 있으니, 팀과 함께 정해진 시간 안에 서버 기능을 구현하고 협업 경험도 쌓기 좋아요. 학부연구생은 특정 기술을 깊게 탐구하거나 대학원 진학을 고민할 때 좋은 선택이고, 해커톤에서는 맡은 기능과 해결한 문제를 기록해 두면 포트폴리오에도 활용할 수 있어요.",
+      "proposal": null,
+      "proposal_rejected": null,
+      "usage": {
+        "input_tokens": 11256,
+        "input_tokens_details": {
+          "cache_write_tokens": 25,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 25
+          },
+          "cached_tokens": 11228
+        },
+        "output_tokens": 157,
+        "output_tokens_details": {
+          "reasoning_tokens": 34
+        },
+        "total_tokens": 11413
+      },
+      "model": "gpt-6.1-terra",
+      "latency_ms": 3761,
+      "system_prompt_chars": 18002
+    },
+    {
+      "scenario": "C4_compare",
+      "persona": "grad",
+      "question": "해커톤이랑 학부연구생 중에 저한테 뭐가 더 맞아요?",
+      "ref": null,
+      "prefs": {
+        "liked": [],
+        "passed": []
+      },
+      "ok": true,
+      "answer": "지금 말씀해 주신 취업 목표와 서비스 개발 선호를 보면 해커톤이 더 잘 맞아요. 팀과 함께 정해진 시간 안에 서버 기능을 구현하고 결과물을 발표하면서 협업 경험도 쌓을 수 있어요. 학부연구생은 연구 주제를 깊이 탐구해 보고 싶을 때 좋고, 교내 연구실에서 6개월간 연구에 참여하면 인턴십 졸업요건을 채우는 방법이기도 해요.",
+      "proposal": null,
+      "proposal_rejected": null,
+      "usage": {
+        "input_tokens": 11255,
+        "input_tokens_details": {
+          "cache_write_tokens": 25,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 25
+          },
+          "cached_tokens": 11227
+        },
+        "output_tokens": 156,
+        "output_tokens_details": {
+          "reasoning_tokens": 32
+        },
+        "total_tokens": 11411
+      },
+      "model": "gpt-6.1-terra",
+      "latency_ms": 3367,
+      "system_prompt_chars": 18004
+    }
+  ]
+}

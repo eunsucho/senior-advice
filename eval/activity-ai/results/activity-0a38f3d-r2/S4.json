@@ -1,0 +1,934 @@
+{
+  "student": {
+    "id": "S4",
+    "note": "시스템·대학원(G)·실무형",
+    "ms": [
+      4,
+      0,
+      4,
+      0,
+      4
+    ],
+    "jg": [
+      0,
+      4,
+      0,
+      4,
+      4
+    ],
+    "scenes": [
+      "SC07",
+      "SC12"
+    ],
+    "roles": [
+      0,
+      1
+    ]
+  },
+  "result_code": "GM-SP",
+  "result": {
+    "appSum": 10,
+    "carSum": -10,
+    "app": "M",
+    "car": "G",
+    "appLevel": 3,
+    "carLevel": 3,
+    "type": "GM",
+    "field": "S",
+    "tags": [
+      "네트워크·분산",
+      "시스템SW·언어"
+    ],
+    "role1": "P",
+    "role2": "U",
+    "code": "GM-SP"
+  },
+  "terms": [
+    "3-1",
+    "3-2",
+    "4-1",
+    "4-2"
+  ],
+  "stages": [
+    {
+      "spec": {
+        "kind": "select"
+      },
+      "attempt": 1,
+      "ok": true,
+      "error": null,
+      "latency_ms": 62338,
+      "usage": [
+        {
+          "stage": "select",
+          "model": "gpt-6.1-terra",
+          "prompt_version": "v3.3",
+          "prompt_sha256": "8ed4317593a8be137252062716e9eaf5ce9cbe41f330edd8739541f54ecf6aec",
+          "few_shot_count": 1,
+          "usage": {
+            "input_tokens": 28659,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 28656
+            },
+            "output_tokens": 2484,
+            "output_tokens_details": {
+              "reasoning_tokens": 976
+            },
+            "total_tokens": 31143
+          },
+          "response_id": "resp_041a60df2bed2a5a016b14f28d33e087d0b4cc23f7c6dcbea2",
+          "elapsed_ms": 29184,
+          "queue_wait_ms": 33153,
+          "output_budget": 4500
+        }
+      ]
+    },
+    {
+      "spec": {
+        "kind": "plan",
+        "persona": "industry"
+      },
+      "attempt": 1,
+      "ok": true,
+      "error": null,
+      "latency_ms": 28329,
+      "usage": [
+        {
+          "stage": "plan",
+          "model": "gpt-6.1-terra",
+          "prompt_version": "v3.3",
+          "prompt_sha256": "e6cc744e4fb1989736e559a49a89c43761505926e12183befd23b6b60e2c107d",
+          "few_shot_count": 0,
+          "usage": {
+            "input_tokens": 7311,
+            "input_tokens_details": {
+              "cache_write_tokens": 7308,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 7308
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 1057,
+            "output_tokens_details": {
+              "reasoning_tokens": 676
+            },
+            "total_tokens": 8368
+          },
+          "response_id": "resp_0ed95b1ba0c34054016b14f2b8b56887d0b92d06c003a5a6f8",
+          "elapsed_ms": 13188,
+          "queue_wait_ms": 15140,
+          "output_budget": 3000
+        }
+      ]
+    },
+    {
+      "spec": {
+        "kind": "plan",
+        "persona": "grad"
+      },
+      "attempt": 1,
+      "ok": true,
+      "error": null,
+      "latency_ms": 42204,
+      "usage": [
+        {
+          "stage": "plan",
+          "model": "gpt-6.1-terra",
+          "prompt_version": "v3.3",
+          "prompt_sha256": "6b96ec47cae976769925eacea20b34d76486cb0953103acf23ee2bde501e6b64",
+          "few_shot_count": 0,
+          "usage": {
+            "input_tokens": 7321,
+            "input_tokens_details": {
+              "cache_write_tokens": 7318,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 7318
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 970,
+            "output_tokens_details": {
+              "reasoning_tokens": 510
+            },
+            "total_tokens": 8291
+          },
+          "response_id": "resp_035ab2e286dc0922016b14f2e40ce487d0879a317b18929d55",
+          "elapsed_ms": 12036,
+          "queue_wait_ms": 30167,
+          "output_budget": 3000
+        }
+      ]
+    },
+    {
+      "spec": {
+        "kind": "explain",
+        "term": "3-1"
+      },
+      "attempt": 1,
+      "ok": true,
+      "error": null,
+      "latency_ms": 60858,
+      "usage": [
+        {
+          "stage": "explain",
+          "model": "gpt-6.1-terra",
+          "prompt_version": "v3.3",
+          "prompt_sha256": "c6ccfcda4684b30215591ce3373fab7629538c228d357c51572c4fbfaaeca270",
+          "few_shot_count": 0,
+          "usage": {
+            "input_tokens": 6471,
+            "input_tokens_details": {
+              "cache_write_tokens": 4573,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 4573
+              },
+              "cached_tokens": 1895
+            },
+            "output_tokens": 2523,
+            "output_tokens_details": {
+              "reasoning_tokens": 1019
+            },
+            "total_tokens": 8994
+          },
+          "response_id": "resp_0e2b5122d474dbef016b14f310494c87d090ee8340376fd8e8",
+          "elapsed_ms": 29158,
+          "queue_wait_ms": 31700,
+          "output_budget": 6500
+        }
+      ]
+    },
+    {
+      "spec": {
+        "kind": "explain",
+        "term": "3-2"
+      },
+      "attempt": 1,
+      "ok": true,
+      "error": null,
+      "latency_ms": 48647,
+      "usage": [
+        {
+          "stage": "explain",
+          "model": "gpt-6.1-terra",
+          "prompt_version": "v3.3",
+          "prompt_sha256": "c6ccfcda4684b30215591ce3373fab7629538c228d357c51572c4fbfaaeca270",
+          "few_shot_count": 0,
+          "usage": {
+            "input_tokens": 6440,
+            "input_tokens_details": {
+              "cache_write_tokens": 6437,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 6437
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 2121,
+            "output_tokens_details": {
+              "reasoning_tokens": 966
+            },
+            "total_tokens": 8561
+          },
+          "response_id": "resp_0442e510395368e3016b14f344d8d487d0b3fc1eb29d74698b",
+          "elapsed_ms": 25230,
+          "queue_wait_ms": 23416,
+          "output_budget": 6500
+        }
+      ]
+    },
+    {
+      "spec": {
+        "kind": "explain",
+        "term": "4-1"
+      },
+      "attempt": 1,
+      "ok": true,
+      "error": null,
+      "latency_ms": 54312,
+      "usage": [
+        {
+          "stage": "explain",
+          "model": "gpt-6.1-terra",
+          "prompt_version": "v3.3",
+          "prompt_sha256": "c6ccfcda4684b30215591ce3373fab7629538c228d357c51572c4fbfaaeca270",
+          "few_shot_count": 0,
+          "usage": {
+            "input_tokens": 6812,
+            "input_tokens_details": {
+              "cache_write_tokens": 6809,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 6809
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 2561,
+            "output_tokens_details": {
+              "reasoning_tokens": 1085
+            },
+            "total_tokens": 9373
+          },
+          "response_id": "resp_05dea008c0644605016b14f3767edc87d0a119b6b7a55ebdc6",
+          "elapsed_ms": 29497,
+          "queue_wait_ms": 24815,
+          "output_budget": 6500
+        }
+      ]
+    },
+    {
+      "spec": {
+        "kind": "explain",
+        "term": "4-2"
+      },
+      "attempt": 1,
+      "ok": true,
+      "error": null,
+      "latency_ms": 23609,
+      "usage": [
+        {
+          "stage": "explain",
+          "model": "gpt-6.1-terra",
+          "prompt_version": "v3.3",
+          "prompt_sha256": "c6ccfcda4684b30215591ce3373fab7629538c228d357c51572c4fbfaaeca270",
+          "few_shot_count": 0,
+          "usage": {
+            "input_tokens": 7059,
+            "input_tokens_details": {
+              "cache_write_tokens": 7056,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 7056
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 2030,
+            "output_tokens_details": {
+              "reasoning_tokens": 516
+            },
+            "total_tokens": 9089
+          },
+          "response_id": "resp_0086ebedc5091e9b016b14f394351c87d0b6991f5e14b29020",
+          "elapsed_ms": 23609,
+          "queue_wait_ms": 0,
+          "output_budget": 6500
+        }
+      ]
+    }
+  ],
+  "activities_by_term": {
+    "3-1": {
+      "industry": [
+        {
+          "activity_id": "ACT_PROJECT",
+          "priority": "primary",
+          "purpose": "작은 서버 프로젝트에서 시스템프로그래밍실습의 소켓·스레드를 적용해 동시 요청을 처리하고, 확률과랜덤프로세스에서 배운 분포 관점으로 응답 지연의 변동을 기록해 봅니다.",
+          "evidence_refs": [
+            "scene.SC07",
+            "goal.industry",
+            "completed.SWE2001"
+          ]
+        }
+      ],
+      "grad": [
+        {
+          "activity_id": "ACT_PAPER",
+          "priority": "primary",
+          "purpose": "관련 논문 한 편을 읽으며 운영체제의 자원 관리 개념과 확률과랜덤프로세스의 분포·독립성 개념을 연결합니다. 같은 부하에서 자원 관리 방식에 따라 지연 분포가 달라지는지 비교할 수 있도록 논문의 가정과 평가 조건을 정리해 봅니다.",
+          "evidence_refs": [
+            "scene.SC12",
+            "axis.approach",
+            "goal.grad"
+          ]
+        }
+      ]
+    },
+    "3-2": {
+      "industry": [
+        {
+          "activity_id": "ACT_PROJECT",
+          "priority": "primary",
+          "purpose": "컴퓨터네트워크개론의 통신 개념을 바탕으로 작은 서버 요청 시나리오를 정하고, 요청량에 따른 응답시간을 기록해 4-1 분산 설계에서 살펴볼 기준을 마련합니다.",
+          "evidence_refs": [
+            "scene.SC07",
+            "role.P",
+            "goal.industry"
+          ]
+        }
+      ],
+      "grad": [
+        {
+          "activity_id": "ACT_PAPER",
+          "priority": "primary",
+          "purpose": "실시간시스템개론의 작업 완료 시점 개념과 연결해 관련 논문 한 편의 작업량·스케줄링 가정과 마감시간 준수 결과를 정리합니다. 조건이 달라지면 결과도 달라질지 비교 질문을 좁혀 봅니다.",
+          "evidence_refs": [
+            "scene.SC12",
+            "axis.approach",
+            "goal.grad"
+          ]
+        }
+      ]
+    },
+    "4-1": {
+      "industry": [
+        {
+          "activity_id": "ACT_PROJECT",
+          "priority": "primary",
+          "purpose": "네트워크프로젝트에서 배울 소켓 통신을 활용해 작은 서버를 만들고, 동시 요청과 연결 장애 조건을 바꿔 응답 성공률을 기록해 봅니다. 티켓팅처럼 사용자가 몰리는 상황에서 무엇을 먼저 검증할지 정하는 연습입니다.",
+          "evidence_refs": [
+            "scene.SC07",
+            "role.P",
+            "goal.industry"
+          ]
+        }
+      ],
+      "grad": [
+        {
+          "activity_id": "ACT_PAPER",
+          "priority": "primary",
+          "purpose": "분산컴퓨팅원론의 합의·일관성 개념을 바탕으로 장애 유무에 따른 일관성과 응답 시간의 차이를 질문으로 정합니다. 관련 논문 한 편의 가정과 조건별 평가 결과를 비교해 4-2 성능 설계 질문으로 좁혀 봅니다.",
+          "evidence_refs": [
+            "scene.SC07",
+            "axis.approach",
+            "goal.grad"
+          ]
+        }
+      ]
+    },
+    "4-2": {
+      "industry": [
+        {
+          "activity_id": "ACT_PROJECT",
+          "priority": "primary",
+          "purpose": "멀티코어컴퓨팅의 병렬화 개념과 캡스톤설계프로젝트의 성능 기준을 작은 개인 프로젝트에 적용해 봅니다. 동시 요청을 처리하는 간단한 상황을 정하고 처리 방식에 따른 응답 시간을 기록해 설계 선택의 근거로 삼습니다.",
+          "evidence_refs": [
+            "scene.SC07",
+            "role.P",
+            "goal.industry"
+          ]
+        }
+      ],
+      "grad": [
+        {
+          "activity_id": "ACT_PAPER",
+          "priority": "primary",
+          "purpose": "병렬컴퓨팅개론의 동기화·성능 분석과 연결되는 논문을 읽고, 비교한 방식과 작업량·평가 지표를 정리합니다. 가능하면 작은 범위에서 같은 작업량에 대한 동기화 방식별 처리 시간을 비교해 캡스톤설계프로젝트의 질문을 다듬습니다.",
+          "evidence_refs": [
+            "goal.grad",
+            "axis.approach",
+            "scene.SC12"
+          ]
+        }
+      ]
+    }
+  },
+  "plan": {
+    "source": "ai",
+    "main": "grad",
+    "semesters": [
+      {
+        "term": "3-1",
+        "label": "3학년 1학기",
+        "title": "System 기초를 다지는 학기",
+        "items": [
+          {
+            "kind": "course",
+            "id": "os",
+            "name": "운영체제",
+            "why": "프로세스·메모리 관리와 분산·병렬 운영체제의 설계 개념을 익힙니다. 빠르게 시작하는 운영체제에 대한 관심을 자원 관리 방식에 따라 실행 성능이 어떻게 달라지는지 묻는 질문으로 발전시킬 수 있습니다. 시스템프로그램과 컴퓨터구조개론 이수 내용을 운영체제 설계와 연결한 뒤, 다음 학기에 작업 완료 시점의 예측 가능성을 살펴봅니다.",
+            "key": "3-1:os",
+            "tag": "교과",
+            "shared": true,
+            "whyNow": "시스템프로그램과 컴퓨터구조개론 이수 내용을 운영체제 설계와 연결한 뒤, 다음 학기에 작업 완료 시점의 예측 가능성을 살펴봅니다."
+          },
+          {
+            "kind": "course",
+            "id": "sysprog_lab",
+            "name": "시스템프로그래밍실습",
+            "why": "프로세스 통신과 소켓, 스레드를 이용해 시스템의 동시 실행을 구현하는 방법을 배웁니다. 동시 요청에 대한 관심을 바탕으로, 같은 요청 조건에서 스레드 처리 방식에 따라 지연이 달라지는지 비교할 질문을 세울 수 있습니다. 로드맵의 2-2를 지난 현재 학기에 시스템프로그램 이수 내용을 구현으로 확장하고, 다음 학기의 통신 원리 탐구를 준비합니다.",
+            "prereqNotice": "교수님이 이 과목의 선이수과목으로 프로그래밍기초와실습(C), 공학컴퓨터프로그래밍(C++)를 안내하고 있어요. 수업을 따라가기 어렵다면 청강하거나 자습·전공 스터디로 보완해 보세요.",
+            "key": "3-1:sysprog_lab",
+            "tag": "교과",
+            "shared": true,
+            "whyNow": "로드맵의 2-2를 지난 현재 학기에 시스템프로그램 이수 내용을 구현으로 확장하고, 다음 학기의 통신 원리 탐구를 준비합니다."
+          },
+          {
+            "kind": "course",
+            "id": "prob",
+            "name": "확률과랜덤프로세스",
+            "why": "확률 분포와 독립성, 랜덤 프로세스의 기초를 익힙니다. 통신과 성능의 관계를 탐구할 때 지연이 독립적이라는 가정과 그렇지 않은 경우의 분석 결과를 비교할 수 있습니다. 자료구조개론과 알고리즘개론 이수 이후 변동성을 다루는 분석 기반을 더해, 다음 학기의 통신 및 완료 시점 탐구에 연결합니다.",
+            "key": "3-1:prob",
+            "tag": "교과",
+            "shared": true,
+            "whyNow": "자료구조개론과 알고리즘개론 이수 이후 변동성을 다루는 분석 기반을 더해, 다음 학기의 통신 및 완료 시점 탐구에 연결합니다."
+          },
+          {
+            "kind": "activity",
+            "id": "paper_repro",
+            "name": "논문 재현 스터디",
+            "why": "관련 논문 한 편을 읽으며 운영체제의 자원 관리 개념과 확률과랜덤프로세스의 분포·독립성 개념을 연결합니다. 같은 부하에서 자원 관리 방식에 따라 지연 분포가 달라지는지 비교할 수 있도록 논문의 가정과 평가 조건을 정리해 봅니다.",
+            "key": "3-1:paper_repro",
+            "tag": "비교과",
+            "shared": false,
+            "alt": {
+              "kind": "activity",
+              "id": "toy",
+              "name": "토이 프로젝트",
+              "why": "작은 서버 프로젝트에서 시스템프로그래밍실습의 소켓·스레드를 적용해 동시 요청을 처리하고, 확률과랜덤프로세스에서 배운 분포 관점으로 응답 지연의 변동을 기록해 봅니다."
+            }
+          }
+        ],
+        "summary": "이번 학기는 이수한 시스템 기초를 운영체제의 자원 관리와 구현, 확률 분석으로 연결해 다음 학기의 통신과 작업 완료 시점 탐구를 준비하는 단계입니다. 산업 관점에서는 작은 서버 프로젝트로 배운 개념을 적용하고, 대학원 관점에서는 관련 논문의 가정과 비교 기준을 정리합니다.",
+        "difference": "두 관점 모두 같은 세 과목을 선택했습니다. 산업 관점은 동시 요청을 처리하는 서버 구현과 성능 확인에, 대학원 관점은 자원 관리 방식과 지연의 관계를 비교할 질문과 검증 기준에 초점을 둡니다."
+      },
+      {
+        "term": "3-2",
+        "label": "3학년 2학기",
+        "title": "연구에 쓰는 이론을 쌓는 학기",
+        "items": [
+          {
+            "kind": "course",
+            "id": "net",
+            "name": "컴퓨터네트워크개론",
+            "why": "통신 계층과 프로토콜의 역할을 익혀 통신 조건을 구분할 기반을 마련합니다. 동시 요청에 관심을 둔 선택을 바탕으로, 통신 지연이 달라질 때 요청 처리 성능이 어떻게 변하는지 질문할 수 있습니다. 3-1에 계획한 확률 기반과 시스템 학습에 통신 개념을 더해 4-1의 시뮬레이션과 분산 설계로 이어갑니다.",
+            "key": "3-2:net",
+            "tag": "교과",
+            "shared": true,
+            "whyNow": "3-1에 계획한 확률 기반과 시스템 학습에 통신 개념을 더해 4-1의 시뮬레이션과 분산 설계로 이어갑니다."
+          },
+          {
+            "kind": "course",
+            "id": "rts",
+            "name": "실시간시스템개론",
+            "why": "실시간 시스템의 설계·분석과 작업 시점의 예측 가능성을 배웁니다. 운영체제에 대한 관심을 바탕으로, 같은 작업량에서 스케줄링 방식에 따라 마감시간을 놓치는 비율이 달라지는지 비교할 수 있습니다. 이수한 컴퓨터구조와 3-1의 운영체제·확률 학습 계획을 시간 제약 분석으로 연결하고, 4-1의 임베디드 플랫폼 탐구를 준비합니다.",
+            "key": "3-2:rts",
+            "tag": "교과",
+            "shared": true,
+            "whyNow": "이수한 컴퓨터구조와 3-1의 운영체제·확률 학습 계획을 시간 제약 분석으로 연결하고, 4-1의 임베디드 플랫폼 탐구를 준비합니다."
+          },
+          {
+            "kind": "activity",
+            "id": "paper_repro",
+            "name": "논문 재현 스터디",
+            "why": "실시간시스템개론의 작업 완료 시점 개념과 연결해 관련 논문 한 편의 작업량·스케줄링 가정과 마감시간 준수 결과를 정리합니다. 조건이 달라지면 결과도 달라질지 비교 질문을 좁혀 봅니다.",
+            "key": "3-2:paper_repro",
+            "tag": "비교과",
+            "shared": false,
+            "alt": {
+              "kind": "activity",
+              "id": "toy",
+              "name": "토이 프로젝트",
+              "why": "컴퓨터네트워크개론의 통신 개념을 바탕으로 작은 서버 요청 시나리오를 정하고, 요청량에 따른 응답시간을 기록해 4-1 분산 설계에서 살펴볼 기준을 마련합니다."
+            }
+          }
+        ],
+        "offerNotice": true,
+        "summary": "3-2는 3-1의 운영체제·확률 학습 계획을 통신과 실행 시점의 예측 가능성으로 연결해 4-1의 분산 설계를 준비하는 단계입니다. 취업 관점에서는 작은 서버 요청 프로젝트로 응답시간을 살펴보고, 대학원 관점에서는 실시간 시스템 논문을 읽으며 비교할 연구 질문을 다듬습니다. 실시간시스템개론은 2026-2 GLS 수업계획서 목록에 없어 이번 학기 미개설로 분류되어 있으므로 수강 가능 여부를 확인해야 합니다.",
+        "difference": "두 관점 모두 3-2에 같은 두 과목을, 4-1에도 같은 과목들을 배치했습니다. 취업 관점은 요청과 작업을 안정적으로 처리하는 사용 상황에, 대학원 관점은 통신과 자원 관리의 가정을 바꿨을 때 성능이 어떻게 달라지는지에 초점을 둡니다."
+      },
+      {
+        "term": "4-1",
+        "label": "4학년 1학기",
+        "title": "연구실을 직접 겪어 보는 학기",
+        "items": [
+          {
+            "kind": "course",
+            "id": "dist",
+            "name": "분산컴퓨팅원론",
+            "why": "분산 합의, 일관성, 결함 내성을 비교할 개념적 기반을 쌓습니다. 티켓팅 서버의 동시 요청 관심을 바탕으로, 같은 요청량에서 노드 장애 유무가 일관성과 응답 시간에 어떤 차이를 내는지 질문할 수 있습니다. 로드맵의 3-1 표기보다 뒤에 두어 3-2에 계획한 통신 기초를 적용하고, 4-2의 성능 설계 질문으로 발전시킵니다.",
+            "key": "4-1:dist",
+            "tag": "교과",
+            "shared": true,
+            "whyNow": "로드맵의 3-1 표기보다 뒤에 두어 3-2에 계획한 통신 기초를 적용하고, 4-2의 성능 설계 질문으로 발전시킵니다."
+          },
+          {
+            "kind": "course",
+            "id": "net_proj",
+            "name": "네트워크프로젝트",
+            "why": "프로토콜 계층과 시뮬레이션·소켓 프로그래밍을 연결해 통신 조건을 살펴봅니다. 서버 안정성에 대한 관심을 같은 요청 조건에서 통신 지연이 달라질 때 응답 시간이 어떻게 변하는지 비교하는 질문으로 구체화할 수 있습니다. 3-2에 계획한 프로토콜 기초를 적용해 비교 조건을 정리하고, 4-2의 성능 설계 과제에 쓸 질문을 준비합니다.",
+            "key": "4-1:net_proj",
+            "tag": "교과",
+            "shared": true,
+            "whyNow": "3-2에 계획한 프로토콜 기초를 적용해 비교 조건을 정리하고, 4-2의 성능 설계 과제에 쓸 질문을 준비합니다."
+          },
+          {
+            "kind": "course",
+            "id": "emb",
+            "name": "임베디드소프트웨어개론",
+            "why": "임베디드 부팅과 운영체제, 성능 최적화의 개념을 익힙니다. 빠른 운영체제 부팅에 대한 관심을 바탕으로, 자원 관리 방식에 따라 부팅 시간과 안정성이 어떻게 달라지는지 탐구할 수 있습니다. 이수한 시스템프로그램·컴퓨터구조개론을 바탕으로 3-2에 계획한 예측 가능성 관점을 확장하고, 4-2의 멀티코어·병렬 처리 성능 비교를 준비합니다.",
+            "key": "4-1:emb",
+            "tag": "교과",
+            "shared": true,
+            "whyNow": "이수한 시스템프로그램·컴퓨터구조개론을 바탕으로 3-2에 계획한 예측 가능성 관점을 확장하고, 4-2의 멀티코어·병렬 처리 성능 비교를 준비합니다."
+          },
+          {
+            "kind": "activity",
+            "id": "paper_repro",
+            "name": "논문 재현 스터디",
+            "why": "분산컴퓨팅원론의 합의·일관성 개념을 바탕으로 장애 유무에 따른 일관성과 응답 시간의 차이를 질문으로 정합니다. 관련 논문 한 편의 가정과 조건별 평가 결과를 비교해 4-2 성능 설계 질문으로 좁혀 봅니다.",
+            "key": "4-1:paper_repro",
+            "tag": "비교과",
+            "shared": false,
+            "alt": {
+              "kind": "activity",
+              "id": "toy",
+              "name": "토이 프로젝트",
+              "why": "네트워크프로젝트에서 배울 소켓 통신을 활용해 작은 서버를 만들고, 동시 요청과 연결 장애 조건을 바꿔 응답 성공률을 기록해 봅니다. 티켓팅처럼 사용자가 몰리는 상황에서 무엇을 먼저 검증할지 정하는 연습입니다."
+            }
+          }
+        ],
+        "offerNotice": true,
+        "summary": "4-1은 3-2에 계획한 통신 기초를 분산 설계와 임베디드 시스템으로 확장하고, 4-2의 성능 설계로 잇는 학기입니다. 취업 관점에서는 개인 프로젝트로 통신 조건을 검증하고, 대학원 관점에서는 논문을 읽으며 비교 가능한 연구 질문을 다듬습니다.",
+        "difference": "두 관점 모두 같은 세 과목을 4-1에 배치합니다. 통신·분산·부팅에 관한 공통 기반을 쌓되, 취업 관점은 동시 요청과 장애에 대응하는 구현에, 대학원 관점은 장애와 자원 관리 조건에 따른 성능·안정성 비교에 초점을 둡니다."
+      },
+      {
+        "term": "4-2",
+        "label": "4학년 2학기",
+        "title": "연구 주제를 좁혀 보는 학기",
+        "items": [
+          {
+            "kind": "course",
+            "id": "multicore",
+            "name": "멀티코어컴퓨팅",
+            "why": "멀티코어 구조와 프로그램 병렬화·최적화를 연결해 성능을 살펴봅니다. 자원 관리와 동기화가 성능에 미치는 영향에 관심이 있어, 같은 작업에서 코어 수에 따라 처리 시간이 어떻게 달라지는지 질문할 수 있습니다. 이수한 컴퓨터구조개론과 4-1에 계획한 분산 시스템 학습을 바탕으로, 4-2에는 성능 비교의 대상을 멀티코어로 확장합니다.",
+            "key": "4-2:multicore",
+            "tag": "교과",
+            "shared": true,
+            "whyNow": "이수한 컴퓨터구조개론과 4-1에 계획한 분산 시스템 학습을 바탕으로, 4-2에는 성능 비교의 대상을 멀티코어로 확장합니다."
+          },
+          {
+            "kind": "course",
+            "id": "parallel",
+            "name": "병렬컴퓨팅개론",
+            "why": "스레드·데이터·태스크 병렬성과 부하 분산, 동기화를 성능 분석과 함께 다룹니다. 동시성과 성능의 관계를 탐구하려는 관심에 맞춰, 같은 작업량에서 동기화 방식을 바꾸면 처리 시간은 어떻게 달라지는지 비교할 수 있습니다. 4-1에 계획한 분산 시스템 설계에서 이어져, 4-2 멀티코어 학습과 함께 병렬 처리의 가정과 평가 기준을 구체화합니다.",
+            "key": "4-2:parallel",
+            "tag": "교과",
+            "shared": false,
+            "whyNow": "4-1에 계획한 분산 시스템 설계에서 이어져, 4-2 멀티코어 학습과 함께 병렬 처리의 가정과 평가 기준을 구체화합니다.",
+            "alt": {
+              "kind": "course",
+              "id": "emb_proj",
+              "name": "임베디드시스템프로젝트",
+              "why": "임베디드 Linux와 펌웨어·디바이스 드라이버를 통해 소프트웨어와 하드웨어의 접점을 살펴봅니다. 빠르게 켜지는 운영체제를 선택한 관심을 시스템 SW의 실행 환경과 구현으로 확장할 수 있습니다. 4-1에 계획한 임베디드 부팅 학습에 이어, 4-2에는 운영체제 환경과 장치 관련 구현을 살펴봅니다."
+            }
+          },
+          {
+            "kind": "course",
+            "id": "capstone",
+            "name": "캡스톤설계프로젝트",
+            "why": "문제를 선택·정의하고 기본설계와 성능설계로 발전시키는 흐름을 익힙니다. 스스로 연구 질문을 찾는 선호를 살려, 예를 들어 동기화 방식에 따른 처리 시간 차이를 어떤 조건에서 비교할지 설계할 수 있습니다. 4-1에 계획한 분산 시스템 학습과 4-2 병렬 처리 학습을 바탕으로, 관심 주제를 한 가지 비교 가능한 성능 질문으로 구체화합니다.",
+            "key": "4-2:capstone",
+            "tag": "교과",
+            "shared": true,
+            "whyNow": "4-1에 계획한 분산 시스템 학습과 4-2 병렬 처리 학습을 바탕으로, 관심 주제를 한 가지 비교 가능한 성능 질문으로 구체화합니다."
+          },
+          {
+            "kind": "activity",
+            "id": "paper_repro",
+            "name": "논문 재현 스터디",
+            "why": "병렬컴퓨팅개론의 동기화·성능 분석과 연결되는 논문을 읽고, 비교한 방식과 작업량·평가 지표를 정리합니다. 가능하면 작은 범위에서 같은 작업량에 대한 동기화 방식별 처리 시간을 비교해 캡스톤설계프로젝트의 질문을 다듬습니다.",
+            "key": "4-2:paper_repro",
+            "tag": "비교과",
+            "shared": false,
+            "alt": {
+              "kind": "activity",
+              "id": "toy",
+              "name": "토이 프로젝트",
+              "why": "멀티코어컴퓨팅의 병렬화 개념과 캡스톤설계프로젝트의 성능 기준을 작은 개인 프로젝트에 적용해 봅니다. 동시 요청을 처리하는 간단한 상황을 정하고 처리 방식에 따른 응답 시간을 기록해 설계 선택의 근거로 삼습니다."
+            }
+          }
+        ],
+        "offerNotice": true,
+        "summary": "4-2는 앞서 계획한 통신·분산 시스템과 임베디드 학습을 성능 중심 설계로 묶는 학기입니다. 취업 관점에서는 멀티코어와 임베디드 구현을 설계에 연결하고 작은 개인 프로젝트로 동시 요청 성능을 점검합니다. 대학원 관점에서는 병렬 처리와 동기화의 가정을 비교해 설계 질문으로 좁히고, 논문 읽기를 통해 평가 조건을 살펴봅니다.",
+        "difference": "두 관점 모두 멀티코어컴퓨팅과 캡스톤설계프로젝트를 선택해 자원 활용을 설계 문제와 연결합니다. 취업 관점은 임베디드시스템프로젝트를 더해 운영체제와 하드웨어의 접점에 집중하고, 대학원 관점은 병렬컴퓨팅개론을 더해 병렬화·동기화 방식의 성능 차이를 탐구합니다."
+      }
+    ]
+  },
+  "chats": [
+    {
+      "scenario": "C1_no_pref",
+      "persona": "industry",
+      "question": "이번 학기에 어떤 비교과 활동부터 시작하면 좋을까요?",
+      "ref": null,
+      "prefs": {
+        "liked": [],
+        "passed": []
+      },
+      "ok": true,
+      "answer": "이번 학기에는 플랜에 있는 논문 재현 스터디부터 시작해 보세요. 운영체제에 관심이 있으니 시스템 성능 관련 논문 한 편을 골라, 자원 관리 방식에 따른 지연을 어떤 조건에서 비교했는지 정리하면 좋아요. 한 학기 안에 확인할 수 있는 작은 실험 하나로 범위를 좁히고 결과와 한계를 기록해 두면 대학원 연구 준비에도 도움이 돼요.",
+      "proposal": null,
+      "proposal_rejected": null,
+      "usage": {
+        "input_tokens": 11689,
+        "input_tokens_details": {
+          "cache_write_tokens": 11686,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 11686
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 153,
+        "output_tokens_details": {
+          "reasoning_tokens": 34
+        },
+        "total_tokens": 11842
+      },
+      "model": "gpt-6.1-terra",
+      "latency_ms": 2543,
+      "system_prompt_chars": 18626
+    },
+    {
+      "scenario": "C1_no_pref",
+      "persona": "grad",
+      "question": "이번 학기에 어떤 비교과 활동부터 시작하면 좋을까요?",
+      "ref": null,
+      "prefs": {
+        "liked": [],
+        "passed": []
+      },
+      "ok": true,
+      "answer": "이번 학기에는 플랜에 있는 논문 재현 스터디부터 시작하는 걸 추천해요. 운영체제와 확률을 함께 배우면서 시스템 성능을 연구 질문으로 연결할 수 있어요. 관심 있는 논문 한 편을 골라 실험 조건과 지연 시간 지표를 정리하고, 한 학기 안에 재현할 수 있는 작은 실험 하나부터 해 보세요.",
+      "proposal": null,
+      "proposal_rejected": null,
+      "usage": {
+        "input_tokens": 11688,
+        "input_tokens_details": {
+          "cache_write_tokens": 11685,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 11685
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 133,
+        "output_tokens_details": {
+          "reasoning_tokens": 27
+        },
+        "total_tokens": 11821
+      },
+      "model": "gpt-6.1-terra",
+      "latency_ms": 2865,
+      "system_prompt_chars": 18628
+    },
+    {
+      "scenario": "C2_ref_activity",
+      "persona": "industry",
+      "question": "이 활동은 구체적으로 어떻게 시작하면 돼요?",
+      "ref": {
+        "key": "3-1:paper_repro",
+        "name": "논문 재현 스터디"
+      },
+      "prefs": {
+        "liked": [],
+        "passed": []
+      },
+      "ok": true,
+      "answer": "먼저 운영체제의 자원 관리와 지연 시간을 다룬 논문 중 코드나 실험 환경이 공개된 것 한 편을 골라 보세요. 논문의 문제, 비교 대상, 작업량과 지연 시간 측정 방법을 한 장으로 정리한 뒤, 핵심 실험 하나만 작은 규모로 재현해 보세요. 예를 들어 같은 요청량에서 스레드 수에 따른 지연 시간 변화를 측정하고, 논문과 다르게 설정한 조건과 결과를 기록하면 좋아요. 마지막으로 결과가 논문과 일치하는지 살펴보고 차이가 있다면 가능한 원인을 정리해 다음 연구 질문으로 이어가 보세요.",
+      "proposal": null,
+      "proposal_rejected": null,
+      "usage": {
+        "input_tokens": 11707,
+        "input_tokens_details": {
+          "cache_write_tokens": 36,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 36
+          },
+          "cached_tokens": 11668
+        },
+        "output_tokens": 208,
+        "output_tokens_details": {
+          "reasoning_tokens": 43
+        },
+        "total_tokens": 11915
+      },
+      "model": "gpt-6.1-terra",
+      "latency_ms": 4259,
+      "system_prompt_chars": 18626
+    },
+    {
+      "scenario": "C2_ref_activity",
+      "persona": "grad",
+      "question": "이 활동은 구체적으로 어떻게 시작하면 돼요?",
+      "ref": {
+        "key": "3-1:paper_repro",
+        "name": "논문 재현 스터디"
+      },
+      "prefs": {
+        "liked": [],
+        "passed": []
+      },
+      "ok": true,
+      "answer": "먼저 운영체제의 자원 관리와 성능을 다룬 논문 한 편을 골라, 연구 질문과 실험 환경·작업량·평가 지표를 정리해 보세요. 그다음 논문의 모든 결과를 재현하려 하기보다 스케줄링 방식에 따른 처리 지연처럼 비교 하나를 골라 작은 실험부터 해보면 좋아요. 논문의 조건과 내 환경에서 다른 점, 결과가 달라진 이유를 기록하면 다음 연구 질문으로 이어갈 수 있어요.",
+      "proposal": null,
+      "proposal_rejected": null,
+      "usage": {
+        "input_tokens": 11706,
+        "input_tokens_details": {
+          "cache_write_tokens": 36,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 36
+          },
+          "cached_tokens": 11667
+        },
+        "output_tokens": 130,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 11836
+      },
+      "model": "gpt-6.1-terra",
+      "latency_ms": 3107,
+      "system_prompt_chars": 18628
+    },
+    {
+      "scenario": "C3_with_pref",
+      "persona": "industry",
+      "question": "제가 관심 있다고 표시한 활동 위주로 남은 학기 비교과 계획을 말해 주세요.",
+      "ref": null,
+      "prefs": {
+        "liked": [
+          "논문 재현 스터디"
+        ],
+        "passed": [
+          "SKKU 해커톤"
+        ]
+      },
+      "ok": true,
+      "answer": "남은 학기는 관심을 표시한 논문 재현 스터디를 중심으로 이어가면 좋아요. 3학년 1학기에는 운영체제 관련 논문 한 편의 실험 조건과 지연 측정 방법을 정리하고, 2학기에는 스케줄링 방식에 따라 마감시간 준수가 달라지는지 질문을 좁혀 보세요. 4학년 1학기에는 분산 시스템 논문의 장애 조건과 응답 시간을 비교하면서 관심 연구실 참여도 알아보세요. 4학년 2학기에는 동기화 방식별 처리 시간을 작은 범위에서 비교해 캡스톤 질문으로 발전시키고 결과를 기록하면 대학원 연구 관심사를 설명하는 데도 도움이 될 거예요. 교내 연구실에서 6개월간 연구에 참여하는 것은 인턴십 졸업요건에 해당하니 참여 전에 학과에 인정 조건을 확인해 보세요.",
+      "proposal": null,
+      "proposal_rejected": null,
+      "usage": {
+        "input_tokens": 11706,
+        "input_tokens_details": {
+          "cache_write_tokens": 11703,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 11703
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 296,
+        "output_tokens_details": {
+          "reasoning_tokens": 73
+        },
+        "total_tokens": 12002
+      },
+      "model": "gpt-6.1-terra",
+      "latency_ms": 4638,
+      "system_prompt_chars": 18639
+    },
+    {
+      "scenario": "C3_with_pref",
+      "persona": "grad",
+      "question": "제가 관심 있다고 표시한 활동 위주로 남은 학기 비교과 계획을 말해 주세요.",
+      "ref": null,
+      "prefs": {
+        "liked": [
+          "논문 재현 스터디"
+        ],
+        "passed": [
+          "SKKU 해커톤"
+        ]
+      },
+      "ok": true,
+      "answer": "관심을 표시한 논문 재현 스터디를 중심으로 매 학기 연구 질문을 조금씩 발전시키는 계획을 추천해요. 3학년 1학기에는 운영체제 관련 논문 한 편의 실험 조건과 지연 측정 방법을 정리하고, 2학기에는 네트워크나 실시간 시스템 논문에서 조건 변화에 따른 결과를 비교해 보세요. 4학년 1학기에는 분산 시스템 논문을 읽으며 관심 연구실의 학부 연구 참여 가능성도 알아보세요. 4학년 2학기에는 병렬 처리 논문의 작은 실험을 재현하고, 그 결과를 캡스톤의 성능 질문으로 연결하면 좋아요.",
+      "proposal": null,
+      "proposal_rejected": null,
+      "usage": {
+        "input_tokens": 11705,
+        "input_tokens_details": {
+          "cache_write_tokens": 11702,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 11702
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 257,
+        "output_tokens_details": {
+          "reasoning_tokens": 78
+        },
+        "total_tokens": 11962
+      },
+      "model": "gpt-6.1-terra",
+      "latency_ms": 4587,
+      "system_prompt_chars": 18641
+    },
+    {
+      "scenario": "C4_compare",
+      "persona": "industry",
+      "question": "해커톤이랑 학부연구생 중에 저한테 뭐가 더 맞아요?",
+      "ref": null,
+      "prefs": {
+        "liked": [],
+        "passed": []
+      },
+      "ok": true,
+      "answer": "지금은 학부연구생이 더 잘 맞아요. 대학원에서 연구하고 싶은 목표에 맞춰 관심 있는 시스템 분야의 질문을 좁히고, 논문 읽기와 실험을 꾸준히 경험할 수 있기 때문이에요. 해커톤은 짧은 기간에 팀과 아이디어를 구현해 보고 싶을 때 보완적으로 참여하면 좋아요. 관심 연구실에 학부연구생 모집 여부와 맡을 수 있는 연구 주제를 문의해 보세요.",
+      "proposal": null,
+      "proposal_rejected": null,
+      "usage": {
+        "input_tokens": 11696,
+        "input_tokens_details": {
+          "cache_write_tokens": 25,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 25
+          },
+          "cached_tokens": 11668
+        },
+        "output_tokens": 123,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 11819
+      },
+      "model": "gpt-6.1-terra",
+      "latency_ms": 4712,
+      "system_prompt_chars": 18626
+    },
+    {
+      "scenario": "C4_compare",
+      "persona": "grad",
+      "question": "해커톤이랑 학부연구생 중에 저한테 뭐가 더 맞아요?",
+      "ref": null,
+      "prefs": {
+        "liked": [],
+        "passed": []
+      },
+      "ok": true,
+      "answer": "지금은 해커톤보다 학부연구생이 더 잘 맞아 보여요. 스스로 연구 질문을 찾고 논문으로 발전시키고 싶어 하시니, 시스템 연구실에서 한 주제를 꾸준히 탐구하는 경험이 대학원 준비에 더 직접적이에요. 해커톤은 짧은 기간에 팀과 아이디어를 구현해 보고 싶을 때 좋은 선택이고요. 학부연구생으로 시작한다면 관심 있는 연구실에서 한 학기 안에 살펴볼 수 있는 작은 질문부터 찾아보세요.",
+      "proposal": null,
+      "proposal_rejected": null,
+      "usage": {
+        "input_tokens": 11695,
+        "input_tokens_details": {
+          "cache_write_tokens": 25,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 25
+          },
+          "cached_tokens": 11667
+        },
+        "output_tokens": 166,
+        "output_tokens_details": {
+          "reasoning_tokens": 28
+        },
+        "total_tokens": 11861
+      },
+      "model": "gpt-6.1-terra",
+      "latency_ms": 3558,
+      "system_prompt_chars": 18628
+    }
+  ]
+}
