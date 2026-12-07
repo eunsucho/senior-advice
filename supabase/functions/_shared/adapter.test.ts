@@ -31,8 +31,9 @@ describe('toAiRecord (웹 v6 -> AI record)', () => {
     expect(s.career.clarity).toBe(['경계', '약간', '뚜렷함'][input.result.carLevel - 1]);
     expect(s.career.min).toBe(-10);
     expect(s.roles).toEqual([input.result.role1].concat(input.result.role2 ? [input.result.role2] : []));
-    expect(record.profile.semester).toBe('3-1');
-    expect(record.profile.horizon).toBe(4);
+    expect(record.profile.current_semester).toBe('3-1');
+    expect(record.profile.semester).toBe('3-2');
+    expect(record.profile.horizon).toBe(3);
     expect(record.profile.entry_year).toBe(2024);
     expect(record.profile.credit_cap).toBeNull();
   });
@@ -44,13 +45,14 @@ describe('toAiRecord (웹 v6 -> AI record)', () => {
   });
   it('prepareStudent 가 던지지 않고, 이수 과목은 후보에서 빠진다', () => {
     const prepared = prepareStudent({ record, catalog: CATALOG, definition: AI_DEFINITION, interests: AI_INTERESTS });
-    expect(prepared.semesters).toEqual(['3-1', '3-2', '4-1', '4-2']);
+    expect(prepared.semesters).toEqual(['3-2', '4-1', '4-2']);
     const ids = new Set<string>(prepared.candidates.map((c: any) => c.course_id));
     for (const id of record.profile.completed_courses) expect(ids.has(id)).toBe(false);
     expect(prepared.context.axes.career.positive.definition).toBeTruthy();
     expect(prepared.context.type.description).toBe(input.typeInfo.description);
   });
-  it('5학년 이상은 마지막 한 학기', () => {
-    expect(toAiRecord(sampleInput({ grade: 5 })).record.profile.horizon).toBe(1);
+  it('정규 8학기 이후를 현재 학기로 되돌려 추천하지 않는다', () => {
+    expect(() => toAiRecord(sampleInput({ grade: 5 }))).toThrow('다음 학기');
+    expect(() => toAiRecord(sampleInput({ grade: 4, semester: 2 }))).toThrow('다음 학기');
   });
 });

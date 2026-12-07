@@ -55,7 +55,7 @@ function harness() {
     fn((spec) => {
       if (spec === '@supabase/supabase-js') return { createClient: () => client };
       if (spec === 'react') return { useSyncExternalStore() {} };
-      if (spec === '../logic/aiPlan') return { buildAiSeniorPlan: () => ({ source:'ai', semesters:[] }), finishPath: (p) => p, extendPath: () => ({ semesters:[] }), fillPath: (p) => p, finishActs: (p) => p, mergeAiPlan: (_old,next) => next };
+      if (spec === '../logic/aiPlan') return { buildAiSeniorPlan: () => ({ source:'ai', semesters:[] }), dropActs: (p) => p, finishPath: (p) => p, extendPath: () => ({ semesters:[] }), fillPath: (p) => p, finishActs: (p) => p, mergeAiPlan: (_old,next) => next };
       return load(path.resolve(path.dirname(file), spec));
     }, mod, mod.exports);
     return mod.exports;
@@ -139,4 +139,73 @@ function harness() {
     const old=l.ai.runAiPlan({fresh:true}); l.store.setState({taken:['course3']}); const now=l.ai.runAiPlan(); assert.notEqual(now,old);
     await assert.rejects(old); await now; assert(l.ai.hasAiPlan()); assert.equal(l.store.getState().ai.error,null); console.log('PASS H: changed input starts a new plan instead of waiting for the old one');
   } finally { l.cleanup(); }
+
+  // 완료 요건은 실제 AI 요청과 캐시에 반영하되 일반 비교과 경험은 제외하지 않는다.
+  const g=harness();
+  try {
+    g.api.startSync(); g.emit(g.sess('A')); await g.delay(60); g.store.setState(g.progress);
+    await g.ai.runAiPlan(); assert(g.ai.hasAiPlan());
+    g.store.setState({doneActs:['hackathon','toy']});
+    assert.equal(g.ai.buildAiInput(g.store.getState()).completedRequirements.length,0); assert(g.ai.hasAiPlan());
+    g.store.setState({doneActs:['intern_co','hackathon']}); assert(!g.ai.hasAiPlan());
+    g.requests.length=0; await g.ai.runAiPlan();
+    assert.equal(g.requests.length,4);
+    assert.deepEqual(JSON.parse(g.requests[0].opts.body).input.completedRequirements,['req_intern']);
+    g.store.setState({doneActs:['intern_lab']}); assert(g.ai.hasAiPlan());
+    g.store.setState({doneActs:['intern_lab','sanhak_free','toy']}); assert(!g.ai.hasAiPlan());
+    g.requests.length=0; await g.ai.runAiPlan();
+    assert.deepEqual(JSON.parse(g.requests[0].opts.body).input.completedRequirements,['req_intern','req_sanhak']);
+    g.store.setState({doneActs:[]}); assert(!g.ai.hasAiPlan());
+    g.store.setState({taken:[...g.progress.taken,'req_sanhak','req_intern']});
+    assert.equal(JSON.stringify(g.ai.buildAiInput(g.store.getState()).completedRequirements),JSON.stringify(['req_intern','req_sanhak']));
+    g.store.setState({...g.progress,doneActs:[]});
+    const old=g.ai.runAiPlan({fresh:true}); g.store.setState({doneActs:['intern_co']});
+    const now=g.ai.runAiPlan(); assert.notEqual(now,old);
+    await assert.rejects(old); await now; assert(g.ai.hasAiPlan());
+    console.log('PASS I: requirement completion reaches AI, invalidates stale runs, and keeps ordinary experience eligible');
+  } finally { g.cleanup(); }
+
+  // 마음함은 현재 user_state 스냅샷에 포함된다. 실제 저장·복원 함수를 가짜 DB로 검증한다.
+  const b=harness();
+  try {
+    b.api.startSync(); b.emit(b.sess('A')); await b.delay(60); b.store.setState(b.progress);
+    b.store.toggleReact('db','like'); b.store.reactAct('hackathon','like'); await b.api.flushUserState();
+    assert.equal(b.db.get('A').courseReact.db,'like');
+    assert.equal(JSON.stringify(b.db.get('A').likedActs),JSON.stringify(['hackathon']));
+    b.store.reactAct('hackathon','pass'); b.store.toggleReact('db','like'); await b.api.flushUserState();
+    assert.equal(b.db.get('A').likedActs.length,0); assert.equal(b.db.get('A').passedActs[0],'hackathon');
+    assert.equal(b.db.get('A').courseReact.db,undefined);
+    b.store.reactAct('hackathon',null); b.store.reactAct('toy','like'); b.store.toggleReact('os','like');
+    b.setFailSave(true); await assert.rejects(b.api.flushUserState());
+    assert.equal(b.store.getState().likedActs[0],'toy'); assert(b.api.getSyncError());
+    b.setFailSave(false); await b.api.resync(); assert.equal(b.db.get('A').likedActs[0],'toy');
+    assert.equal(b.db.get('A').passedActs.length,0); assert.equal(b.api.getSyncError(),null);
+    const restored=harness();
+    try {
+      restored.db.set('A',JSON.parse(JSON.stringify(b.db.get('A'))));
+      restored.api.startSync(); restored.emit(restored.sess('A')); await restored.delay(60);
+      assert.equal(restored.store.getState().courseReact.os,'like');
+      assert.equal(restored.store.getState().likedActs[0],'toy');
+      restored.emit(restored.sess('B')); await restored.delay(60);
+      assert.equal(Object.keys(restored.store.getState().courseReact).length,0);
+      assert.equal(restored.store.getState().likedActs.length,0);
+    } finally { restored.cleanup(); }
+    console.log('PASS J: favorites save, clear, switch to pass, recover after failure, restore on another device, and stay account-isolated');
+  } finally { b.cleanup(); }
+
+  // taking을 이수 완료로 바꾸지 않고 별도 입력·캐시로 유지한다.
+  const p=harness();
+  try {
+    p.api.startSync(); p.emit(p.sess('A')); await p.delay(60);
+    p.store.setState({...p.progress,taken:['db'],taking:['os']});
+    await p.ai.runAiPlan();
+    const sent=JSON.parse(p.requests.find(r=>r.stage==='ai-select').opts.body).input;
+    assert.deepEqual(sent.taken,['db']); assert.deepEqual(sent.taking,['os']);
+    assert(p.ai.hasAiPlan());
+    p.store.setState({taking:['ml']}); assert(!p.ai.hasAiPlan());
+    p.requests.length=0; await p.ai.runAiPlan();
+    assert.deepEqual(JSON.parse(p.requests[0].opts.body).input.taking,['ml']);
+    assert.equal(p.db.get('A').taking[0],'ml');
+    console.log('PASS K: taken/taking stay distinct; taking is saved, transmitted, and invalidates the plan cache');
+  } finally { p.cleanup(); }
 })().catch(e=>{console.error(e);process.exitCode=1;});

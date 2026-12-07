@@ -66,7 +66,7 @@ export const SYLLABI: Record<string, Syllabus> = {
         ],
       },
     ],
-    prereqText: ['컴퓨터구조', '시스템소프트웨어'],
+    prereqText: ['컴퓨터구조개론', '시스템프로그래밍'],
     source: '2026-2 운영체제 강의계획서 (SWE3004-41, 신동군)',
   },
   db: {
