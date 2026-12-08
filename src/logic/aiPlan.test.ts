@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { ACT_TO_WEB, buildAiSeniorPlan, dropActs, extendPath, fillPath, finishActs, finishPath, mergeAiPlan, type AiStageViews, type ExplainView, type PlanView } from './aiPlan';
 import { ACTIVITY_BY_ID, COURSE_BY_ID } from '../data/catalog';
 import { computeResult, emptyAnswers } from './scoring';
-import { gradStatus, prereqNoticeText } from './plan';
+import { gradStatus, prereqNoticeText, recommendationTerms } from './plan';
 import { candidates } from '../lib/chat';
 import { mentioned, seniorFacts } from '../lib/seniorFacts';
 import { initialState } from '../state/store';
@@ -27,6 +27,16 @@ const detail = (term: string, courses: ExplainView['courses'], ind: string[] = [
 const sel = { courses: [{ id: 'db', fit_reason: 'DB 적합', priority: 'core' }, { id: 'ml', fit_reason: 'ML 적합', priority: 'core' }] };
 
 describe('buildAiSeniorPlan', () => {
+  it('현재 2-2의 미이수 과목과 졸업요건 보충 과목도 3-1 이후에만 배치한다', () => {
+    const profile = { entryYear: 24, grade: 2, semester: 2 as const };
+    const terms = recommendationTerms(profile, 8);
+    const path = pv('industry', [['arch', 'sysprog_lab'], ['db', 'os']]);
+    const opts = { entryYear: 24, taken: ['intro', 'sysprog'], futurePlan: true };
+    const final = fillPath(finishPath(extendPath(path, terms), opts), opts);
+    const built = buildAiSeniorPlan(result('J'), opts.taken, { select: sel, paths: { industry: final, grad: { ...final, persona: 'grad' } }, details: {} }, true);
+    expect(built.semesters.map(s => s.term)).toEqual(['3-1', '3-2', '4-1', '4-2']);
+    expect(built.semesters.flatMap(s => s.items.map(i => i.key)).every(key => !key.startsWith('2-2:'))).toBe(true);
+  });
   const ind = [['db', 'web'], ['os'], ['net'], ['capstone']];
   const grad = [['db', 'ml'], ['os', 'prob'], ['net'], []];
   const views: AiStageViews = {

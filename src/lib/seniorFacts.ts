@@ -6,6 +6,7 @@ import { getGraduationRequirement } from '../data/graduation';
 import { FIELDS } from '../data/profiles';
 import { SYLLABI } from '../data/syllabus';
 import { currentTerm, gradStatus, termLabel, type SeniorPlan } from '../logic/plan';
+import { takenAll } from '../logic/taking';
 import type { AppState } from '../state/store';
 
 const nameOf = (id: string) => COURSE_BY_ID[id]?.name ?? ACTIVITY_BY_ID[id]?.name ?? id;
@@ -52,19 +53,20 @@ export const GUIDE = `상담 범위 안에서 답하는 법 (최우선 상담 �
 - 일반적인 활동 예시와 실제 모집 공고를 구분한다. 직접 수행할 수 있는 프로젝트나 학습 활동은 구체적으로 제안하되 실제 모집 중인 프로그램처럼 설명하지 않는다.
 - 관련 없는 질문에는 비교과 선호를 억지로 연결하지 않는다. 일반 개념 설명과 교과 상담에는 질문에 필요한 정보만 활용한다.`;
 
-type FactState = Pick<AppState, 'profile' | 'taken' | 'doneActs' | 'likedActs' | 'passedActs' | 'courseReact' | 'answers'>;
+type FactState = Pick<AppState, 'profile' | 'taken' | 'doneActs' | 'likedActs' | 'passedActs' | 'courseReact' | 'answers' | 'takenPreference'> & Partial<Pick<AppState, 'taking'>>;
 
 export function seniorFacts(s: FactState, plan: SeniorPlan, text: string, refId?: string): string {
   const p = s.profile ?? { entryYear: 24, grade: 3, semester: 1 as const };
   const req = gradReqFor(p.entryYear);
   const planned = plan.semesters.flatMap((x) => x.items.filter((i) => i.kind === 'course').map((i) => i.id));
-  const now = gradStatus(s.taken, p.entryYear);
-  const after = gradStatus([...s.taken, ...planned], p.entryYear);
+  const taken = s.taken;
+  const now = gradStatus(taken, p.entryYear);
+  const after = gradStatus([...takenAll(s), ...planned], p.entryYear);
   const left = (x: { done: number; total: number }) => Math.max(0, x.total - x.done);
   const row = (name: string, k: 'core' | 'adv' | 'tenK') =>
     now[k].total ? `- ${name}: ${now[k].total}과목 중 ${now[k].done}과목 이수, ${left(now[k])}과목 남음. 플랜대로 들으면 ${left(after[k])}과목 남음` : '';
-  const basics = req.basics.filter((id) => !s.taken.includes(id));
-  const done = finishedReqs(s.taken, s.doneActs).map((id) => ACTIVITY_BY_ID[id].cat);
+  const basics = req.basics.filter((id) => !taken.includes(id));
+  const done = finishedReqs(taken, s.doneActs).map((id) => ACTIVITY_BY_ID[id].cat);
   const internNeeded = getGraduationRequirement(p.entryYear)?.internshipRequired;
   const acts = REQ_ACTS.filter((a) => a.id !== 'req_intern' || internNeeded).map(
     (a) => `- ${a.name}: ${done.includes(a.id === 'req_intern' ? 'intern' : 'industry') ? '끝냄' : `아직 안 함. ${a.desc}`}`,
@@ -73,7 +75,7 @@ export function seniorFacts(s: FactState, plan: SeniorPlan, text: string, refId?
   const fields = s.answers.fields ?? (s.answers.fieldPick ? [s.answers.fieldPick] : []);
 
   const catalog = COURSES.filter((c) => !c.excludeFromRec).map((c) => {
-    const pre = (c.pre ?? []).map((id) => `${nameOf(id)}(${s.taken.includes(id) ? '이수' : '미이수'})`).join(', ');
+    const pre = (c.pre ?? []).map((id) => `${nameOf(id)}(${taken.includes(id) ? '이수' : s.taking?.includes(id) ? '수강 중·완료 아님' : '미이수'})`).join(', ');
     return [
       c.name,
       c.cat,
@@ -82,7 +84,7 @@ export function seniorFacts(s: FactState, plan: SeniorPlan, text: string, refId?
       `선이수 ${pre || '없음'}`,
       c.field ? FIELDS[c.field].name : '',
       c.tenK ? '1만라인 지정' : '',
-      s.taken.includes(c.id) ? '이미 들음' : '',
+      taken.includes(c.id) ? '이미 들음' : s.taking?.includes(c.id) ? '현재 수강 중·아직 이수 완료 아님' : '',
     ]
       .filter(Boolean)
       .join(' | ');
@@ -102,6 +104,7 @@ export function seniorFacts(s: FactState, plan: SeniorPlan, text: string, refId?
 ${GUIDE}
 
 졸업요건 (${p.entryYear}학번, 학과 표로 계산):
+현재 이수 수는 완료 과목만 센다. 플랜 이행 후의 예상 수에는 수강 중 과목의 이수 예정도 포함하며 완료를 보장하지 않는다.
 ${[
   req.basics.length ? `- 기초필수: ${basics.length ? `${list(basics)} 안 들음 (꼭 들어야 함)` : '모두 이수'}` : '- 기초필수: 이 학번은 따로 없고 전공코어에 넣어 센다',
   row(req.basics.length ? '전공코어 (기초필수 제외)' : '전공코어', 'core'),
@@ -118,6 +121,7 @@ ${plan.semesters.flatMap((x) => x.items.map((i) => `- ${x.label} ${i.name}: ${i.
 후배가 남긴 반응:
 - 관심 분야: ${fields.map((f) => FIELDS[f].name).join(', ') || '모름'}
 - 마음에 든 과목: ${list(pick('like'))} / 넘긴 과목: ${list(pick('pass'))}
+- 이수 교과 학습 선호: ${Object.entries(s.takenPreference ?? {}).filter(([id]) => s.taken.includes(id) && COURSE_BY_ID[id]).map(([id, value]) => `${nameOf(id)}: ${{ like: '좋아요', neutral: '보통', dislike: '별로예요' }[value]}`).join(', ') || '미입력'}. 학습 선호는 성적·능력·난이도의 근거가 아니며 보통·미입력은 중립이다.
 - 마음에 든 활동: ${activityList(s.likedActs)} / 넘긴 활동: ${activityList(s.passedActs)} / 해 본 활동: ${activityList(s.doneActs)}
 
 과목 소개:

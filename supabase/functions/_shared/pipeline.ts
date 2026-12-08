@@ -8,7 +8,7 @@ import { enforcePath, filterCandidates, graduationContext, MAX_COURSES_PER_SEMES
 import type { RunRecord, RunStore, StepRecord } from './store.ts';
 import { GRADUATION_REQUIREMENTS, PERSONAS, StageError, type AiInput, type DroppedItem, type PathOut, type Persona } from './types.ts';
 
-export const ADAPTER_VERSION = 'ai-int-3';
+export const ADAPTER_VERSION = 'ai-int-4';
 
 /** 구버전 taken의 요건 ID도 보존한다. 과목·일반 활동으로 요건 완료를 추정하지 않는다. */
 function completedGraduationRequirements(input: AiInput) {
@@ -34,7 +34,9 @@ async function sha256Hex(text: string) {
 }
 export async function inputHash(input: AiInput) {
   const { profile, result, scenes, taken } = input;
-  return sha256Hex(JSON.stringify({ v: ADAPTER_VERSION, profile, result, scenes: scenes.map((s) => s.id), taken: [...taken].sort(), taking: [...new Set(input.taking ?? [])].sort(), completedRequirements: completedGraduationRequirements(input).map((r) => r.id) }));
+  // 순서가 다른 동일 선호는 같은 입력. 미입력과 빈 객체는 기존 해시를 유지한다.
+  const takenPreference = Object.entries(input.takenPreference ?? {}).sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0);
+  return sha256Hex(JSON.stringify({ v: ADAPTER_VERSION, profile, result, scenes: scenes.map((s) => s.id), taken: [...taken].sort(), taking: [...new Set(input.taking ?? [])].sort(), completedRequirements: completedGraduationRequirements(input).map((r) => r.id), ...(takenPreference.length ? { takenPreference } : {}) }));
 }
 
 /** 같은 입력(해시)의 가장 최근 실행을 다시 쓴다. fresh 면 새로 만든다. */
