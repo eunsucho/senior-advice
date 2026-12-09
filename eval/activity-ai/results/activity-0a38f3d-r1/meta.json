@@ -1,0 +1,8 @@
+{
+  "commit": "0a38f3d72fc1fa5fddada85471033d236e009309",
+  "model": "gpt-6.1-terra",
+  "plan_effort": "high",
+  "chat_effort": "medium",
+  "started": "2026-12-06T05:20:42.784Z",
+  "syllabus_rag": "hits 없음으로 고정 (Supabase 미연결)"
+}

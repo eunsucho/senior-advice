@@ -1,0 +1,9 @@
+{
+  "commit": "0a38f3d72fc1fa5fddada85471033d236e009309",
+  "model": "gpt-6.1-terra",
+  "effort": "medium",
+  "plan_source": "/home/kunghun/swe-team1-ft/baseline-out/activity-0a38f3d-r1",
+  "reps": 3,
+  "syllabus_rag": "hits 없음 고정",
+  "started": "2026-12-07T04:35:11.404Z"
+}

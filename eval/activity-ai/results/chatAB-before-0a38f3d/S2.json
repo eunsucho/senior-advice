@@ -1,0 +1,864 @@
+{
+  "student": "S2",
+  "result_code": "GS-XU",
+  "chats": [
+    {
+      "rep": 1,
+      "scenario": "C1_no_pref",
+      "persona": "industry",
+      "question": "이번 학기에 어떤 비교과 활동부터 시작하면 좋을까요?",
+      "ref": null,
+      "prefs": {
+        "liked": [],
+        "passed": []
+      },
+      "latency_ms": 6319,
+      "system_prompt_chars": 19145,
+      "ok": true,
+      "answer": "이번 학기에는 논문 재현 스터디부터 시작하는 걸 추천해요. 운영체제에서 배우는 프로세스와 보안 관리에 맞춰 격리 관련 논문 한 편을 읽고, 작은 실험으로 논문의 주장과 조건을 확인해 보세요. 실험이 완성되지 않더라도 과정과 중간 결과를 짧게 정리해 발표하면 대학원 연구 준비에도 도움이 돼요.",
+      "proposal": null,
+      "proposal_rejected": null,
+      "usage": {
+        "input_tokens": 11962,
+        "input_tokens_details": {
+          "cache_write_tokens": 11959,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 11959
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 111,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 12073
+      },
+      "model": "gpt-6.1-terra"
+    },
+    {
+      "rep": 1,
+      "scenario": "C1_no_pref",
+      "persona": "grad",
+      "question": "이번 학기에 어떤 비교과 활동부터 시작하면 좋을까요?",
+      "ref": null,
+      "prefs": {
+        "liked": [],
+        "passed": []
+      },
+      "latency_ms": 3278,
+      "system_prompt_chars": 19147,
+      "ok": true,
+      "answer": "이번 학기에는 논문 재현 스터디부터 시작하는 걸 추천해요. 운영체제와 연결되는 프로세스 격리 논문 한 편을 골라, 어떤 권한과 환경을 가정했는지 정리하고 작은 실험 하나를 재현해 보세요. 결과가 완성되지 않았더라도 실험 조건과 중간 결과를 짧게 발표하면 대학원 연구 준비에도 도움이 돼요.",
+      "proposal": null,
+      "proposal_rejected": null,
+      "usage": {
+        "input_tokens": 11961,
+        "input_tokens_details": {
+          "cache_write_tokens": 11958,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 11958
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 146,
+        "output_tokens_details": {
+          "reasoning_tokens": 33
+        },
+        "total_tokens": 12107
+      },
+      "model": "gpt-6.1-terra"
+    },
+    {
+      "rep": 1,
+      "scenario": "C2_ref_activity",
+      "persona": "industry",
+      "question": "이 활동은 구체적으로 어떻게 시작하면 돼요?",
+      "ref": {
+        "key": "3-1:paper_repro",
+        "name": "논문 재현 스터디"
+      },
+      "prefs": {
+        "liked": [],
+        "passed": []
+      },
+      "latency_ms": 4390,
+      "system_prompt_chars": 19145,
+      "ok": true,
+      "answer": "운영체제의 프로세스 격리와 관련된 논문 한 편을 골라, 먼저 논문이 어떤 자원을 보호하고 무엇을 가정하는지 정리해 보세요. 그다음 논문에서 공개한 코드나 간단한 예제를 활용해 실험 하나만 재현하고, 실행 조건과 결과가 논문과 같은지 비교하면 좋아요. 결과가 다르더라도 원인과 시도한 과정을 짧은 글이나 발표로 남기면 대학원 연구 준비에도 도움이 돼요.",
+      "proposal": null,
+      "proposal_rejected": null,
+      "usage": {
+        "input_tokens": 11980,
+        "input_tokens_details": {
+          "cache_write_tokens": 36,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 36
+          },
+          "cached_tokens": 11941
+        },
+        "output_tokens": 133,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 12113
+      },
+      "model": "gpt-6.1-terra"
+    },
+    {
+      "rep": 1,
+      "scenario": "C2_ref_activity",
+      "persona": "grad",
+      "question": "이 활동은 구체적으로 어떻게 시작하면 돼요?",
+      "ref": {
+        "key": "3-1:paper_repro",
+        "name": "논문 재현 스터디"
+      },
+      "prefs": {
+        "liked": [],
+        "passed": []
+      },
+      "latency_ms": 2928,
+      "system_prompt_chars": 19147,
+      "ok": true,
+      "answer": "운영체제의 프로세스 격리를 다룬 논문 한 편을 골라, 어떤 자원에 대한 접근을 막고 어떤 조건에서 검증했는지 정리하는 것부터 시작해 보세요. 논문의 실험 환경과 공개 코드를 확인한 뒤, 전체가 아니라 핵심 실험 하나를 작은 범위에서 재현하면 좋아요. 실행 환경과 결과, 논문과 달랐던 점을 기록하고 중간 결과라도 스터디에서 공유해 보세요.",
+      "proposal": null,
+      "proposal_rejected": null,
+      "usage": {
+        "input_tokens": 11979,
+        "input_tokens_details": {
+          "cache_write_tokens": 36,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 36
+          },
+          "cached_tokens": 11940
+        },
+        "output_tokens": 126,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 12105
+      },
+      "model": "gpt-6.1-terra"
+    },
+    {
+      "rep": 1,
+      "scenario": "C3_with_pref",
+      "persona": "industry",
+      "question": "제가 관심 있다고 표시한 활동 위주로 남은 학기 비교과 계획을 말해 주세요.",
+      "ref": null,
+      "prefs": {
+        "liked": [
+          "논문 재현 스터디"
+        ],
+        "passed": [
+          "SKKU 해커톤"
+        ]
+      },
+      "latency_ms": 4870,
+      "system_prompt_chars": 19158,
+      "ok": true,
+      "answer": "관심을 표시한 논문 재현 스터디를 중심으로, 학기마다 보안 연구 주제를 조금씩 깊게 파는 계획을 추천해요. 3학년 1학기에는 운영체제의 프로세스 격리 관련 논문을 읽고 가정과 검증 기준을 정리하고, 2학기에는 정적·동적 분석 논문을 작은 예제로 재현해 보세요. 4학년 1학기에는 퍼징과 기호 실행의 결과를 비교하고 교내 연구실에서 6개월간 연구에 참여하는 인턴십도 알아보세요. 4학년 2학기에는 신뢰 실행 환경 논문의 보호 가정과 공격 조건을 비교하고, 매 학기 중간 결과를 글이나 발표로 남기면 대학원 연구 준비에도 도움이 돼요.",
+      "proposal": null,
+      "proposal_rejected": null,
+      "usage": {
+        "input_tokens": 11979,
+        "input_tokens_details": {
+          "cache_write_tokens": 11976,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 11976
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 264,
+        "output_tokens_details": {
+          "reasoning_tokens": 61
+        },
+        "total_tokens": 12243
+      },
+      "model": "gpt-6.1-terra"
+    },
+    {
+      "rep": 1,
+      "scenario": "C3_with_pref",
+      "persona": "grad",
+      "question": "제가 관심 있다고 표시한 활동 위주로 남은 학기 비교과 계획을 말해 주세요.",
+      "ref": null,
+      "prefs": {
+        "liked": [
+          "논문 재현 스터디"
+        ],
+        "passed": [
+          "SKKU 해커톤"
+        ]
+      },
+      "latency_ms": 7275,
+      "system_prompt_chars": 19160,
+      "ok": true,
+      "answer": "관심을 표시한 논문 재현 스터디를 매 학기 이어 가면서 보안 연구 질문을 점차 좁혀 보세요. 3학년 1학기에는 운영체제의 격리 관련 논문을 읽고 가정과 검증 기준을 정리하고, 2학기에는 정적·동적 분석 논문의 작은 예제를 재현해 관찰 범위를 비교하면 좋아요. 4학년 1학기에는 퍼징과 기호 실행이 찾는 경로를 비교하고, 중간 결과를 짧은 글이나 발표로 남겨 보세요. 4학년 2학기에는 신뢰 실행 환경 논문의 공격자 권한과 격리 가정을 비교해 연구 관심을 구체화하면 좋아요. 별도로 졸업요건인 인턴십을 위해 교내 연구실에서 6개월간 연구에 참여하는 방향도 미리 알아보세요.",
+      "proposal": null,
+      "proposal_rejected": null,
+      "usage": {
+        "input_tokens": 11978,
+        "input_tokens_details": {
+          "cache_write_tokens": 11975,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 11975
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 278,
+        "output_tokens_details": {
+          "reasoning_tokens": 56
+        },
+        "total_tokens": 12256
+      },
+      "model": "gpt-6.1-terra"
+    },
+    {
+      "rep": 1,
+      "scenario": "C4_compare",
+      "persona": "industry",
+      "question": "해커톤이랑 학부연구생 중에 저한테 뭐가 더 맞아요?",
+      "ref": null,
+      "prefs": {
+        "liked": [],
+        "passed": []
+      },
+      "latency_ms": 3360,
+      "system_prompt_chars": 19145,
+      "ok": true,
+      "answer": "지금은 학부연구생이 더 잘 맞아요. 대학원 진학을 희망하고 한 문제를 깊이 파고드는 걸 선호하셔서, 연구실에서 주어진 보안 문제를 실험·분석하는 경험이 연구 적성을 확인하는 데 도움이 돼요. 해커톤은 짧은 기간에 팀과 결과물을 만드는 경험에 좋고, 학부연구생을 한다면 중간 실험 결과도 글이나 발표로 남겨 보세요.",
+      "proposal": null,
+      "proposal_rejected": null,
+      "usage": {
+        "input_tokens": 11969,
+        "input_tokens_details": {
+          "cache_write_tokens": 25,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 25
+          },
+          "cached_tokens": 11941
+        },
+        "output_tokens": 123,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 12092
+      },
+      "model": "gpt-6.1-terra"
+    },
+    {
+      "rep": 1,
+      "scenario": "C4_compare",
+      "persona": "grad",
+      "question": "해커톤이랑 학부연구생 중에 저한테 뭐가 더 맞아요?",
+      "ref": null,
+      "prefs": {
+        "liked": [],
+        "passed": []
+      },
+      "latency_ms": 3847,
+      "system_prompt_chars": 19147,
+      "ok": true,
+      "answer": "지금은 학부연구생이 더 잘 맞을 것 같아요. 대학원 진학을 희망하고 한 문제를 깊이 파고드는 편이라, 보안 연구실에서 주어진 문제를 실험·분석하며 연구 과정을 경험하기 좋아요. 중간 결과를 짧게 글이나 발표로 정리하면 대학원 준비에도 도움이 되고요. 해커톤은 짧은 기간에 팀과 결과물을 만드는 경험을 쌓고 싶을 때 해보면 좋아요.",
+      "proposal": null,
+      "proposal_rejected": null,
+      "usage": {
+        "input_tokens": 11968,
+        "input_tokens_details": {
+          "cache_write_tokens": 25,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 25
+          },
+          "cached_tokens": 11940
+        },
+        "output_tokens": 125,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 12093
+      },
+      "model": "gpt-6.1-terra"
+    },
+    {
+      "rep": 2,
+      "scenario": "C1_no_pref",
+      "persona": "industry",
+      "question": "이번 학기에 어떤 비교과 활동부터 시작하면 좋을까요?",
+      "ref": null,
+      "prefs": {
+        "liked": [],
+        "passed": []
+      },
+      "latency_ms": 5287,
+      "system_prompt_chars": 19145,
+      "ok": true,
+      "answer": "이번 학기에는 논문 재현 스터디부터 시작해 보세요. 운영체제에서 배우는 프로세스 격리와 관련된 논문을 골라, 격리 방식에 따라 접근할 수 있는 자원이 어떻게 달라지는지 작은 범위에서 확인해 보면 좋아요. 실험 조건과 중간 결과를 짧게 정리해 발표하면 대학원 연구 준비에도 도움이 돼요.",
+      "proposal": null,
+      "proposal_rejected": null,
+      "usage": {
+        "input_tokens": 11962,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 11959
+        },
+        "output_tokens": 163,
+        "output_tokens_details": {
+          "reasoning_tokens": 54
+        },
+        "total_tokens": 12125
+      },
+      "model": "gpt-6.1-terra"
+    },
+    {
+      "rep": 2,
+      "scenario": "C1_no_pref",
+      "persona": "grad",
+      "question": "이번 학기에 어떤 비교과 활동부터 시작하면 좋을까요?",
+      "ref": null,
+      "prefs": {
+        "liked": [],
+        "passed": []
+      },
+      "latency_ms": 3188,
+      "system_prompt_chars": 19147,
+      "ok": true,
+      "answer": "이번 학기에는 플랜에 있는 논문 재현 스터디부터 시작해 보세요. 운영체제에서 배우는 프로세스 격리와 관련된 논문 한 편을 골라, 어떤 자원을 보호하는지와 이를 어떻게 검증했는지 정리하면 보안 연구의 기초를 익히기 좋아요. 처음에는 논문 전체를 재현하기보다 작은 실험 하나를 따라 하고, 중간 결과를 짧게 발표해 보세요.",
+      "proposal": null,
+      "proposal_rejected": null,
+      "usage": {
+        "input_tokens": 11961,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 11958
+        },
+        "output_tokens": 164,
+        "output_tokens_details": {
+          "reasoning_tokens": 42
+        },
+        "total_tokens": 12125
+      },
+      "model": "gpt-6.1-terra"
+    },
+    {
+      "rep": 2,
+      "scenario": "C2_ref_activity",
+      "persona": "industry",
+      "question": "이 활동은 구체적으로 어떻게 시작하면 돼요?",
+      "ref": {
+        "key": "3-1:paper_repro",
+        "name": "논문 재현 스터디"
+      },
+      "prefs": {
+        "liked": [],
+        "passed": []
+      },
+      "latency_ms": 3441,
+      "system_prompt_chars": 19145,
+      "ok": true,
+      "answer": "운영체제의 프로세스 격리와 관련된 논문 한 편을 골라, 논문의 연구 질문과 실험 환경부터 정리하며 시작해 보세요. 처음부터 전체를 재현하기보다 논문의 핵심 실험 하나를 골라 공개된 코드와 실행 방법을 확인하고, 가능한 작은 범위에서 결과를 비교하면 좋아요. 예상과 다른 결과가 나오면 환경과 설정의 차이를 기록하고, 중간 결과라도 짧은 발표나 글로 남겨 보세요.",
+      "proposal": null,
+      "proposal_rejected": null,
+      "usage": {
+        "input_tokens": 11980,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 11977
+        },
+        "output_tokens": 127,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 12107
+      },
+      "model": "gpt-6.1-terra"
+    },
+    {
+      "rep": 2,
+      "scenario": "C2_ref_activity",
+      "persona": "grad",
+      "question": "이 활동은 구체적으로 어떻게 시작하면 돼요?",
+      "ref": {
+        "key": "3-1:paper_repro",
+        "name": "논문 재현 스터디"
+      },
+      "prefs": {
+        "liked": [],
+        "passed": []
+      },
+      "latency_ms": 4810,
+      "system_prompt_chars": 19147,
+      "ok": true,
+      "answer": "운영체제의 프로세스 격리와 관련된 논문 한 편을 골라, 저자가 무엇을 가정하고 어떤 실험으로 격리 효과를 확인했는지부터 정리해 보세요. 그다음 논문에서 공개한 코드와 실행 환경을 확인하고, 전체 결과 대신 실험 하나를 작은 범위에서 재현하면 좋아요. 논문의 실행 환경, 관찰한 결과와 원문과의 차이를 기록하고 중간 결과라도 스터디에서 공유해 보세요.",
+      "proposal": null,
+      "proposal_rejected": null,
+      "usage": {
+        "input_tokens": 11979,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 11976
+        },
+        "output_tokens": 129,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 12108
+      },
+      "model": "gpt-6.1-terra"
+    },
+    {
+      "rep": 2,
+      "scenario": "C3_with_pref",
+      "persona": "industry",
+      "question": "제가 관심 있다고 표시한 활동 위주로 남은 학기 비교과 계획을 말해 주세요.",
+      "ref": null,
+      "prefs": {
+        "liked": [
+          "논문 재현 스터디"
+        ],
+        "passed": [
+          "SKKU 해커톤"
+        ]
+      },
+      "latency_ms": 7137,
+      "system_prompt_chars": 19158,
+      "ok": true,
+      "answer": "관심을 표시한 논문 재현 스터디를 매 학기의 중심 활동으로 이어가면 좋아요. 3학년 1학기에는 운영체제의 격리 관련 논문을 읽고, 2학기에는 정적·동적 분석 논문의 작은 예제를 재현해 관찰 범위를 비교해 보세요. 4학년 1학기에는 퍼징과 기호 실행의 결과를 비교하고, 관심 있는 연구실의 과제형 학부연구생이나 인턴십 기회도 문의해 보세요. 4학년 2학기에는 신뢰 실행 환경 논문에서 공격자 권한과 보호 가정을 정리하고, 학기마다 중간 결과를 짧은 발표나 글로 남기면 대학원 연구 준비에도 도움이 돼요.",
+      "proposal": null,
+      "proposal_rejected": null,
+      "usage": {
+        "input_tokens": 11979,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 11976
+        },
+        "output_tokens": 281,
+        "output_tokens_details": {
+          "reasoning_tokens": 86
+        },
+        "total_tokens": 12260
+      },
+      "model": "gpt-6.1-terra"
+    },
+    {
+      "rep": 2,
+      "scenario": "C3_with_pref",
+      "persona": "grad",
+      "question": "제가 관심 있다고 표시한 활동 위주로 남은 학기 비교과 계획을 말해 주세요.",
+      "ref": null,
+      "prefs": {
+        "liked": [
+          "논문 재현 스터디"
+        ],
+        "passed": [
+          "SKKU 해커톤"
+        ]
+      },
+      "latency_ms": 4591,
+      "system_prompt_chars": 19160,
+      "ok": true,
+      "answer": "관심을 표시한 논문 재현 스터디를 중심으로 학기마다 연구 범위를 조금씩 넓혀 가면 좋아요. 3학년 1학기에는 운영체제의 격리 관련 논문을 읽고 보호 대상과 검증 조건을 정리해 보세요. 3학년 2학기에는 정적·동적 분석 논문을 작은 예제에 적용해 관찰 범위를 비교하고, 4학년 1학기에는 퍼징과 기호 실행이 찾는 경로를 같은 조건에서 비교해 보세요. 4학년 2학기에는 신뢰 실행 환경 논문의 공격자 권한과 격리 가정을 살펴보고, 매 학기 중간 결과를 짧은 글이나 발표로 남겨 보세요.",
+      "proposal": null,
+      "proposal_rejected": null,
+      "usage": {
+        "input_tokens": 11978,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 11975
+        },
+        "output_tokens": 242,
+        "output_tokens_details": {
+          "reasoning_tokens": 50
+        },
+        "total_tokens": 12220
+      },
+      "model": "gpt-6.1-terra"
+    },
+    {
+      "rep": 2,
+      "scenario": "C4_compare",
+      "persona": "industry",
+      "question": "해커톤이랑 학부연구생 중에 저한테 뭐가 더 맞아요?",
+      "ref": null,
+      "prefs": {
+        "liked": [],
+        "passed": []
+      },
+      "latency_ms": 3257,
+      "system_prompt_chars": 19145,
+      "ok": true,
+      "answer": "대학원 진학을 생각하고 계신 만큼 학부연구생이 더 잘 맞아요. 보안 연구실에서 주어진 문제를 실험하고 결과를 분석하는 경험은 논문을 읽고 연구 주제를 찾는 데도 도움이 돼요. 해커톤은 짧은 기간에 팀으로 결과물을 만드는 경험에 좋으니, 화면 개발도 시험해 보고 싶을 때 보완적으로 참여해 보세요.",
+      "proposal": null,
+      "proposal_rejected": null,
+      "usage": {
+        "input_tokens": 11969,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 11966
+        },
+        "output_tokens": 110,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 12079
+      },
+      "model": "gpt-6.1-terra"
+    },
+    {
+      "rep": 2,
+      "scenario": "C4_compare",
+      "persona": "grad",
+      "question": "해커톤이랑 학부연구생 중에 저한테 뭐가 더 맞아요?",
+      "ref": null,
+      "prefs": {
+        "liked": [],
+        "passed": []
+      },
+      "latency_ms": 3374,
+      "system_prompt_chars": 19147,
+      "ok": true,
+      "answer": "지금은 학부연구생이 더 잘 맞아 보여요. 대학원 진학을 생각하고 있고, 주어진 문제를 깊이 파고 실험·검증하는 과정을 선호해서 보안 연구실의 과제에 참여하며 연구 방식을 경험해 볼 수 있어요. 실험 결과를 짧게라도 글이나 발표로 정리하면 논문 준비에도 도움이 되고요. 해커톤은 짧은 기간에 팀과 화면 개발을 경험해 보고 싶을 때 보완 활동으로 추천해요.",
+      "proposal": null,
+      "proposal_rejected": null,
+      "usage": {
+        "input_tokens": 11968,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 11965
+        },
+        "output_tokens": 131,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 12099
+      },
+      "model": "gpt-6.1-terra"
+    },
+    {
+      "rep": 3,
+      "scenario": "C1_no_pref",
+      "persona": "industry",
+      "question": "이번 학기에 어떤 비교과 활동부터 시작하면 좋을까요?",
+      "ref": null,
+      "prefs": {
+        "liked": [],
+        "passed": []
+      },
+      "latency_ms": 3538,
+      "system_prompt_chars": 19145,
+      "ok": true,
+      "answer": "이번 학기에는 플랜에 있는 논문 재현 스터디부터 시작하는 걸 추천해요. 운영체제에서 배우는 프로세스 격리와 관련된 논문 한 편을 골라, 보호 범위와 실험 조건을 정리한 뒤 작은 예제로 핵심 결과를 확인해 보세요. 중간 결과도 짧은 글이나 발표로 남기면 대학원 연구 준비에 도움이 될 거예요.",
+      "proposal": null,
+      "proposal_rejected": null,
+      "usage": {
+        "input_tokens": 11962,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 11959
+        },
+        "output_tokens": 142,
+        "output_tokens_details": {
+          "reasoning_tokens": 29
+        },
+        "total_tokens": 12104
+      },
+      "model": "gpt-6.1-terra"
+    },
+    {
+      "rep": 3,
+      "scenario": "C1_no_pref",
+      "persona": "grad",
+      "question": "이번 학기에 어떤 비교과 활동부터 시작하면 좋을까요?",
+      "ref": null,
+      "prefs": {
+        "liked": [],
+        "passed": []
+      },
+      "latency_ms": 4278,
+      "system_prompt_chars": 19147,
+      "ok": true,
+      "answer": "이번 학기에는 플랜에 있는 논문 재현 스터디부터 시작해 보세요. 운영체제에서 배우는 프로세스 격리와 관련된 논문 한 편을 골라, 어떤 자원을 보호하고 어떤 조건에서 실험했는지 정리해 보면 보안 연구의 출발점을 잡기 좋아요. 처음부터 전체를 재현하기보다 작은 실험 하나를 따라 하고, 중간 결과와 막힌 점을 짧게 발표해 보세요.",
+      "proposal": null,
+      "proposal_rejected": null,
+      "usage": {
+        "input_tokens": 11961,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 11958
+        },
+        "output_tokens": 144,
+        "output_tokens_details": {
+          "reasoning_tokens": 21
+        },
+        "total_tokens": 12105
+      },
+      "model": "gpt-6.1-terra"
+    },
+    {
+      "rep": 3,
+      "scenario": "C2_ref_activity",
+      "persona": "industry",
+      "question": "이 활동은 구체적으로 어떻게 시작하면 돼요?",
+      "ref": {
+        "key": "3-1:paper_repro",
+        "name": "논문 재현 스터디"
+      },
+      "prefs": {
+        "liked": [],
+        "passed": []
+      },
+      "latency_ms": 4744,
+      "system_prompt_chars": 19145,
+      "ok": true,
+      "answer": "운영체제의 프로세스 격리와 관련된 논문 한 편을 골라, 논문이 가정한 환경과 검증하려는 질문부터 정리하며 시작해 보세요. 처음부터 전체 결과를 재현하기보다 공개된 코드와 실행 환경을 확인하고, 작은 실험 하나를 같은 조건에서 따라 해 보는 게 좋아요. 결과가 다르면 환경과 설정을 비교해 원인을 기록하고, 중간 결과도 짧은 발표나 글로 남겨 보세요.",
+      "proposal": null,
+      "proposal_rejected": null,
+      "usage": {
+        "input_tokens": 11980,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 11977
+        },
+        "output_tokens": 125,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 12105
+      },
+      "model": "gpt-6.1-terra"
+    },
+    {
+      "rep": 3,
+      "scenario": "C2_ref_activity",
+      "persona": "grad",
+      "question": "이 활동은 구체적으로 어떻게 시작하면 돼요?",
+      "ref": {
+        "key": "3-1:paper_repro",
+        "name": "논문 재현 스터디"
+      },
+      "prefs": {
+        "liked": [],
+        "passed": []
+      },
+      "latency_ms": 5481,
+      "system_prompt_chars": 19147,
+      "ok": true,
+      "answer": "운영체제에서 배우는 프로세스 격리와 관련된 논문 한 편을 골라, 논문의 문제와 검증 방법부터 정리하며 시작해 보세요. 저자들이 공개한 코드나 실험 환경이 있다면 먼저 안내대로 실행하고, 없다면 논문의 핵심 조건을 작은 예제로 구현해 볼 수 있어요. 예를 들어 격리 방식에 따라 프로세스가 접근할 수 있는 파일이나 자원이 어떻게 달라지는지 비교해 보세요. 논문의 결과와 직접 관찰한 결과, 재현하지 못한 조건을 짧게 기록해 스터디에서 공유하면 연구 연습으로도 이어져요.",
+      "proposal": null,
+      "proposal_rejected": null,
+      "usage": {
+        "input_tokens": 11979,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 11976
+        },
+        "output_tokens": 161,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 12140
+      },
+      "model": "gpt-6.1-terra"
+    },
+    {
+      "rep": 3,
+      "scenario": "C3_with_pref",
+      "persona": "industry",
+      "question": "제가 관심 있다고 표시한 활동 위주로 남은 학기 비교과 계획을 말해 주세요.",
+      "ref": null,
+      "prefs": {
+        "liked": [
+          "논문 재현 스터디"
+        ],
+        "passed": [
+          "SKKU 해커톤"
+        ]
+      },
+      "latency_ms": 4979,
+      "system_prompt_chars": 19158,
+      "ok": true,
+      "answer": "관심을 표시한 논문 재현 스터디를 중심으로 남은 학기를 계획하면 좋아요. 3학년 1학기에는 운영체제와 연결해 프로세스 격리 논문의 가정과 검증 기준을 정리하고, 2학기에는 정적·동적 분석 논문을 작은 예제로 재현해 관찰 범위를 비교해 보세요. 4학년 1학기에는 퍼징과 기호 실행 관련 연구를 비교하면서 교내 연구실 인턴십도 알아보세요. 4학년 2학기에는 신뢰 실행 환경 논문의 공격자 권한과 격리 가정을 살펴보고, 학기마다 중간 결과를 발표 자료나 글로 남기면 대학원 연구 준비에도 도움이 돼요.",
+      "proposal": null,
+      "proposal_rejected": null,
+      "usage": {
+        "input_tokens": 11979,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 11976
+        },
+        "output_tokens": 263,
+        "output_tokens_details": {
+          "reasoning_tokens": 72
+        },
+        "total_tokens": 12242
+      },
+      "model": "gpt-6.1-terra"
+    },
+    {
+      "rep": 3,
+      "scenario": "C3_with_pref",
+      "persona": "grad",
+      "question": "제가 관심 있다고 표시한 활동 위주로 남은 학기 비교과 계획을 말해 주세요.",
+      "ref": null,
+      "prefs": {
+        "liked": [
+          "논문 재현 스터디"
+        ],
+        "passed": [
+          "SKKU 해커톤"
+        ]
+      },
+      "latency_ms": 4472,
+      "system_prompt_chars": 19160,
+      "ok": true,
+      "answer": "관심을 표시한 논문 재현 스터디를 매 학기 이어 가는 계획을 추천해요. 3학년 1학기에는 운영체제의 격리 관련 논문에서 가정과 검증 기준을 정리하고, 2학기에는 정적·동적 분석 논문을 작은 예제로 재현해 관찰 범위를 비교해 보세요. 4학년 1학기에는 퍼징과 기호 실행을 같은 시간 조건에서 비교하고, 2학기에는 신뢰 실행 환경 논문의 공격자 권한과 격리 가정을 살펴보면 좋아요. 매 학기 중간 결과라도 짧게 글이나 발표로 남기면 대학원 연구 준비에도 도움이 돼요.",
+      "proposal": null,
+      "proposal_rejected": null,
+      "usage": {
+        "input_tokens": 11978,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 11975
+        },
+        "output_tokens": 221,
+        "output_tokens_details": {
+          "reasoning_tokens": 40
+        },
+        "total_tokens": 12199
+      },
+      "model": "gpt-6.1-terra"
+    },
+    {
+      "rep": 3,
+      "scenario": "C4_compare",
+      "persona": "industry",
+      "question": "해커톤이랑 학부연구생 중에 저한테 뭐가 더 맞아요?",
+      "ref": null,
+      "prefs": {
+        "liked": [],
+        "passed": []
+      },
+      "latency_ms": 3406,
+      "system_prompt_chars": 19145,
+      "ok": true,
+      "answer": "지금은 해커톤보다 학부연구생이 더 잘 맞아 보여요. 대학원 진학을 희망하고 한 문제를 깊게 파고드는 걸 선호하니, 보안 연구실에서 주어진 문제를 실험·분석하며 연구 과정을 경험하기 좋거든요. 특히 논문 재현이나 취약점 분석 같은 과제를 찾아보고, 중간 결과도 짧게 정리해 발표하면 대학원 준비에 도움이 돼요. 해커톤은 짧은 기간에 팀과 결과물을 만들고 화면 개발을 경험해 보고 싶을 때 참여해도 좋아요.",
+      "proposal": null,
+      "proposal_rejected": null,
+      "usage": {
+        "input_tokens": 11969,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 11966
+        },
+        "output_tokens": 150,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 12119
+      },
+      "model": "gpt-6.1-terra"
+    },
+    {
+      "rep": 3,
+      "scenario": "C4_compare",
+      "persona": "grad",
+      "question": "해커톤이랑 학부연구생 중에 저한테 뭐가 더 맞아요?",
+      "ref": null,
+      "prefs": {
+        "liked": [],
+        "passed": []
+      },
+      "latency_ms": 3469,
+      "system_prompt_chars": 19147,
+      "ok": true,
+      "answer": "지금은 학부연구생이 더 잘 맞아 보여요. 대학원 연구에 관심이 크고 주어진 문제를 꼼꼼하게 실험·분석하는 걸 선호하니, 보안 연구실에서 맡은 과제를 깊이 파고 연구 과정을 경험하기 좋아요. 해커톤은 짧은 기간 팀과 결과물을 만드는 경험에 유용하니, 화면 개발을 경험하고 싶을 때 보완적으로 참여해 보세요. 학부연구생을 한다면 중간 결과도 짧게 발표하거나 글로 남기는 걸 추천해요.",
+      "proposal": null,
+      "proposal_rejected": null,
+      "usage": {
+        "input_tokens": 11968,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 11965
+        },
+        "output_tokens": 144,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 12112
+      },
+      "model": "gpt-6.1-terra"
+    }
+  ]
+}

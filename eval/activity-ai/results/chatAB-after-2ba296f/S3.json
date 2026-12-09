@@ -1,0 +1,864 @@
+{
+  "student": "S3",
+  "result_code": "JS-WK",
+  "chats": [
+    {
+      "rep": 1,
+      "scenario": "C1_no_pref",
+      "persona": "industry",
+      "question": "이번 학기에 어떤 비교과 활동부터 시작하면 좋을까요?",
+      "ref": null,
+      "prefs": {
+        "liked": [],
+        "passed": []
+      },
+      "latency_ms": 4773,
+      "system_prompt_chars": 18952,
+      "ok": true,
+      "answer": "이번 학기에는 플랜에 있는 쇼핑 데이터 대시보드 토이 프로젝트부터 시작해 보세요. 서버 개발에 관심이 있으니 먼저 주문 데이터를 저장하고 날짜별 주문 건수를 조회하는 API 하나를 만들어 보는 걸 추천해요. 가능하면 팀원과 이슈를 나눠 구현하고, 테스트 결과와 설계 이유를 README에 남기면 협업 경험과 포트폴리오를 함께 쌓을 수 있어요.",
+      "proposal": null,
+      "proposal_rejected": null,
+      "usage": {
+        "input_tokens": 11767,
+        "input_tokens_details": {
+          "cache_write_tokens": 11764,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 11764
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 194,
+        "output_tokens_details": {
+          "reasoning_tokens": 79
+        },
+        "total_tokens": 11961
+      },
+      "model": "gpt-6.1-terra"
+    },
+    {
+      "rep": 1,
+      "scenario": "C1_no_pref",
+      "persona": "grad",
+      "question": "이번 학기에 어떤 비교과 활동부터 시작하면 좋을까요?",
+      "ref": null,
+      "prefs": {
+        "liked": [],
+        "passed": []
+      },
+      "latency_ms": 4337,
+      "system_prompt_chars": 18954,
+      "ok": true,
+      "answer": "이번 학기에는 플랜에 있는 쇼핑 데이터 대시보드 토이 프로젝트부터 시작해 보세요. 서버 개발 관심과 연결되고, 데이터베이스개론에서 배울 데이터 설계를 작은 기능에 적용하기 좋아요. 먼저 상품과 주문 데이터를 설계하고, 기간별 주문 건수를 조회하는 기능 하나만 구현해 보세요. 이후 데이터가 늘 때 조회 시간을 측정하고 인덱스 적용 전후를 비교해 설계도와 측정 결과를 함께 남기면 좋아요.",
+      "proposal": null,
+      "proposal_rejected": null,
+      "usage": {
+        "input_tokens": 11766,
+        "input_tokens_details": {
+          "cache_write_tokens": 11763,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 11763
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 187,
+        "output_tokens_details": {
+          "reasoning_tokens": 60
+        },
+        "total_tokens": 11953
+      },
+      "model": "gpt-6.1-terra"
+    },
+    {
+      "rep": 1,
+      "scenario": "C2_ref_activity",
+      "persona": "industry",
+      "question": "이 활동은 구체적으로 어떻게 시작하면 돼요?",
+      "ref": {
+        "key": "3-1:toy",
+        "name": "토이 프로젝트"
+      },
+      "prefs": {
+        "liked": [],
+        "passed": []
+      },
+      "latency_ms": 4410,
+      "system_prompt_chars": 18952,
+      "ok": true,
+      "answer": "작은 쇼핑 데이터 대시보드에서 ‘날짜별 주문 금액을 한눈에 보기’ 기능 하나부터 시작해 보세요. 먼저 사용자·주문 테이블의 관계를 그린 뒤, 샘플 주문 데이터를 넣고 날짜별 주문 금액을 합산하는 SQL을 작성해 보세요. 다음으로 합산 결과를 반환하는 API와 간단한 차트를 연결하고, 주문이 없는 날짜에도 화면이 제대로 표시되는지 테스트해 보세요. 테이블 설계도, 실행 화면, 테스트 결과와 문제 해결 과정을 저장소에 정리하면 서버 개발 포트폴리오로도 활용할 수 있어요.",
+      "proposal": null,
+      "proposal_rejected": null,
+      "usage": {
+        "input_tokens": 11779,
+        "input_tokens_details": {
+          "cache_write_tokens": 30,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 30
+          },
+          "cached_tokens": 11746
+        },
+        "output_tokens": 213,
+        "output_tokens_details": {
+          "reasoning_tokens": 56
+        },
+        "total_tokens": 11992
+      },
+      "model": "gpt-6.1-terra"
+    },
+    {
+      "rep": 1,
+      "scenario": "C2_ref_activity",
+      "persona": "grad",
+      "question": "이 활동은 구체적으로 어떻게 시작하면 돼요?",
+      "ref": {
+        "key": "3-1:toy",
+        "name": "토이 프로젝트"
+      },
+      "prefs": {
+        "liked": [],
+        "passed": []
+      },
+      "latency_ms": 4340,
+      "system_prompt_chars": 18954,
+      "ok": true,
+      "answer": "작은 쇼핑 데이터 대시보드를 목표로, 상품별 주문 수와 매출을 보여 주는 기능부터 시작해 보세요. 먼저 가상의 상품과 주문 데이터를 만들고, 상품과 주문을 별도 테이블로 나누어 관계를 설계해 보세요. 그다음 주문 데이터를 집계하는 SQL과 간단한 조회 화면을 만들고, 차트의 합계가 원본 데이터와 일치하는지 확인하면 좋아요. 결과물로 데이터 모델과 화면, 집계 검증 방법을 저장소의 README에 남겨 보세요.",
+      "proposal": null,
+      "proposal_rejected": null,
+      "usage": {
+        "input_tokens": 11778,
+        "input_tokens_details": {
+          "cache_write_tokens": 30,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 30
+          },
+          "cached_tokens": 11745
+        },
+        "output_tokens": 197,
+        "output_tokens_details": {
+          "reasoning_tokens": 57
+        },
+        "total_tokens": 11975
+      },
+      "model": "gpt-6.1-terra"
+    },
+    {
+      "rep": 1,
+      "scenario": "C3_with_pref",
+      "persona": "industry",
+      "question": "제가 관심 있다고 표시한 활동 위주로 남은 학기 비교과 계획을 말해 주세요.",
+      "ref": null,
+      "prefs": {
+        "liked": [
+          "논문 재현 스터디"
+        ],
+        "passed": [
+          "SKKU 해커톤"
+        ]
+      },
+      "latency_ms": 5785,
+      "system_prompt_chars": 18963,
+      "ok": true,
+      "answer": "관심을 표시한 논문 재현 스터디를 중심으로, 서버 개발 포트폴리오에 연결해 보세요. 3학년 1학기에는 계획한 쇼핑 데이터 대시보드에서 조회 기능 하나를 만들고 응답 시간을 기록해 기초를 쌓으면 좋아요. 3학년 2학기에는 데이터베이스나 서버 성능을 다룬 논문 한 편을 골라 공개 코드의 실험 하나를 재현하고, 실행 방법과 결과를 정리해 보세요. 4학년 1학기에는 동료와 결과 차이의 원인을 분석하고 발표 자료를 남긴 뒤, 4학년 2학기에는 캡스톤·산학협력 일정에 맞춰 재현 경험을 프로젝트 성능 평가나 계획된 오픈소스 기여에 활용하면 좋아요.",
+      "proposal": null,
+      "proposal_rejected": null,
+      "usage": {
+        "input_tokens": 11780,
+        "input_tokens_details": {
+          "cache_write_tokens": 11777,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 11777
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 334,
+        "output_tokens_details": {
+          "reasoning_tokens": 127
+        },
+        "total_tokens": 12114
+      },
+      "model": "gpt-6.1-terra"
+    },
+    {
+      "rep": 1,
+      "scenario": "C3_with_pref",
+      "persona": "grad",
+      "question": "제가 관심 있다고 표시한 활동 위주로 남은 학기 비교과 계획을 말해 주세요.",
+      "ref": null,
+      "prefs": {
+        "liked": [
+          "논문 재현 스터디"
+        ],
+        "passed": [
+          "SKKU 해커톤"
+        ]
+      },
+      "latency_ms": 8205,
+      "system_prompt_chars": 18965,
+      "ok": true,
+      "answer": "관심을 표시한 논문 재현 스터디를 중심으로, 남은 학기에 서버 개발과 연결되는 작은 실험을 이어가면 좋겠어요. 3학년 1학기에는 DB 인덱스 관련 논문이나 실험 자료를 골라 같은 질의를 인덱스 유무에 따라 실행하고, 실행 시간과 환경을 기록해 보세요. 3학년 2학기에는 서버 요청·응답 성능을 다룬 논문의 실험 조건을 따라 해 보고, 결과가 다르면 원인을 분석해 짧은 재현 보고서로 남겨 보세요. 4학년 1학기에는 분산 시스템의 일관성이나 장애 대응 실험을 작은 규모로 재현하고, 아직 하지 않은 인턴십도 함께 계획해 보세요. 4학년 2학기에는 캡스톤과 산학협력프로젝트를 우선하면서, 앞서 기록한 실험 방법을 성능 평가나 계획된 오픈소스 기여에 활용하면 취업용 포트폴리오로도 연결할 수 있어요.",
+      "proposal": null,
+      "proposal_rejected": null,
+      "usage": {
+        "input_tokens": 11779,
+        "input_tokens_details": {
+          "cache_write_tokens": 11776,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 11776
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 457,
+        "output_tokens_details": {
+          "reasoning_tokens": 198
+        },
+        "total_tokens": 12236
+      },
+      "model": "gpt-6.1-terra"
+    },
+    {
+      "rep": 1,
+      "scenario": "C4_compare",
+      "persona": "industry",
+      "question": "해커톤이랑 학부연구생 중에 저한테 뭐가 더 맞아요?",
+      "ref": null,
+      "prefs": {
+        "liked": [],
+        "passed": []
+      },
+      "latency_ms": 4298,
+      "system_prompt_chars": 18952,
+      "ok": true,
+      "answer": "두 활동 중에는 해커톤이 더 잘 맞아요. 웹·앱 서비스를 만들고 졸업 후 취업하고 싶은 관심을 팀 구현과 협업 경험으로 연결하기 좋거든요. 예를 들어 팀에서 쇼핑 서비스의 주문 조회 API와 테스트를 맡고, 구현 과정과 문제 해결 기록을 포트폴리오로 남겨 보세요. 다만 연구에도 관심이 있다면 학부연구생을 고려할 만하고, 교내 연구실에서 6개월 연구에 참여하는 것은 인턴십 졸업요건을 충족하는 한 방법이에요.",
+      "proposal": null,
+      "proposal_rejected": null,
+      "usage": {
+        "input_tokens": 11774,
+        "input_tokens_details": {
+          "cache_write_tokens": 25,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 25
+          },
+          "cached_tokens": 11746
+        },
+        "output_tokens": 204,
+        "output_tokens_details": {
+          "reasoning_tokens": 57
+        },
+        "total_tokens": 11978
+      },
+      "model": "gpt-6.1-terra"
+    },
+    {
+      "rep": 1,
+      "scenario": "C4_compare",
+      "persona": "grad",
+      "question": "해커톤이랑 학부연구생 중에 저한테 뭐가 더 맞아요?",
+      "ref": null,
+      "prefs": {
+        "liked": [],
+        "passed": []
+      },
+      "latency_ms": 4801,
+      "system_prompt_chars": 18954,
+      "ok": true,
+      "answer": "지금은 해커톤이 더 잘 맞아 보여요. 졸업 후 서버 개발 취업을 희망하고 정해진 요구사항을 구현하는 데 흥미가 있으니, 팀에서 주문 조회 같은 서버 기능 하나를 맡아 테스트 결과와 협업 과정을 기록해 보세요. 학부연구생은 서버 성능이나 데이터 처리의 원리를 깊이 탐구하고 싶을 때 좋은 선택이에요. 예를 들어 같은 조회 기능의 처리 시간을 조건별로 측정하고 결과를 분석해 보면 연구 방식이 자신에게 맞는지도 살펴볼 수 있어요.",
+      "proposal": null,
+      "proposal_rejected": null,
+      "usage": {
+        "input_tokens": 11773,
+        "input_tokens_details": {
+          "cache_write_tokens": 25,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 25
+          },
+          "cached_tokens": 11745
+        },
+        "output_tokens": 219,
+        "output_tokens_details": {
+          "reasoning_tokens": 70
+        },
+        "total_tokens": 11992
+      },
+      "model": "gpt-6.1-terra"
+    },
+    {
+      "rep": 2,
+      "scenario": "C1_no_pref",
+      "persona": "industry",
+      "question": "이번 학기에 어떤 비교과 활동부터 시작하면 좋을까요?",
+      "ref": null,
+      "prefs": {
+        "liked": [],
+        "passed": []
+      },
+      "latency_ms": 3810,
+      "system_prompt_chars": 18952,
+      "ok": true,
+      "answer": "이번 학기에는 플랜에 있는 작은 쇼핑 데이터 대시보드 토이 프로젝트부터 시작해 보세요. 상품과 주문 데이터를 설계하고, 기간별 주문 건수를 조회하는 서버 API 하나를 만드는 것부터 시작하면 데이터베이스 학습을 서버 개발에 연결할 수 있어요. 구현한 기능의 테스트 결과와 설계 이유를 GitHub에 정리하면 포트폴리오에서 문제 해결 과정을 설명하기에도 좋아요.",
+      "proposal": null,
+      "proposal_rejected": null,
+      "usage": {
+        "input_tokens": 11767,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 11764
+        },
+        "output_tokens": 171,
+        "output_tokens_details": {
+          "reasoning_tokens": 56
+        },
+        "total_tokens": 11938
+      },
+      "model": "gpt-6.1-terra"
+    },
+    {
+      "rep": 2,
+      "scenario": "C1_no_pref",
+      "persona": "grad",
+      "question": "이번 학기에 어떤 비교과 활동부터 시작하면 좋을까요?",
+      "ref": null,
+      "prefs": {
+        "liked": [],
+        "passed": []
+      },
+      "latency_ms": 4635,
+      "system_prompt_chars": 18954,
+      "ok": true,
+      "answer": "이번 학기에는 플랜에 있는 쇼핑 데이터 대시보드 토이 프로젝트부터 시작하는 걸 추천해요. 데이터베이스개론에서 배울 관계형 모델을 활용해 상품과 주문 데이터를 설계하고, 주문 현황을 조회하는 기능 하나부터 만들어 보세요. 같은 조회에 인덱스를 적용하기 전후의 실행 계획과 응답 시간을 비교하면 데이터베이스 원리도 이해할 수 있어요. 설계도와 측정 결과, 구현 과정을 정리하면 서버 개발 포트폴리오에도 활용하기 좋아요.",
+      "proposal": null,
+      "proposal_rejected": null,
+      "usage": {
+        "input_tokens": 11766,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 11763
+        },
+        "output_tokens": 194,
+        "output_tokens_details": {
+          "reasoning_tokens": 56
+        },
+        "total_tokens": 11960
+      },
+      "model": "gpt-6.1-terra"
+    },
+    {
+      "rep": 2,
+      "scenario": "C2_ref_activity",
+      "persona": "industry",
+      "question": "이 활동은 구체적으로 어떻게 시작하면 돼요?",
+      "ref": {
+        "key": "3-1:toy",
+        "name": "토이 프로젝트"
+      },
+      "prefs": {
+        "liked": [],
+        "passed": []
+      },
+      "latency_ms": 4130,
+      "system_prompt_chars": 18952,
+      "ok": true,
+      "answer": "작은 쇼핑 데이터 대시보드를 목표로, 먼저 상품·주문·주문항목 세 테이블을 설계하고 가상의 주문 데이터를 넣어 보세요. 다음으로 이수한 자바를 활용해 날짜별 매출과 상품별 판매량을 조회하는 서버 기능을 만들고, 결과를 표나 간단한 차트로 보여주면 돼요. 마지막으로 조회 결과가 맞는지 테스트하고 데이터 설계와 문제 해결 과정을 README에 남기면 백엔드 포트폴리오로 활용하기 좋아요.",
+      "proposal": null,
+      "proposal_rejected": null,
+      "usage": {
+        "input_tokens": 11779,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 11776
+        },
+        "output_tokens": 177,
+        "output_tokens_details": {
+          "reasoning_tokens": 39
+        },
+        "total_tokens": 11956
+      },
+      "model": "gpt-6.1-terra"
+    },
+    {
+      "rep": 2,
+      "scenario": "C2_ref_activity",
+      "persona": "grad",
+      "question": "이 활동은 구체적으로 어떻게 시작하면 돼요?",
+      "ref": {
+        "key": "3-1:toy",
+        "name": "토이 프로젝트"
+      },
+      "prefs": {
+        "liked": [],
+        "passed": []
+      },
+      "latency_ms": 4314,
+      "system_prompt_chars": 18954,
+      "ok": true,
+      "answer": "작은 쇼핑 데이터 대시보드를 목표로, 먼저 가상의 주문 데이터를 만들어 상품별 판매량을 보여주는 기능 하나부터 시작해 보세요. 사용자·상품·주문을 표로 나누고 관계를 설계한 뒤, SQL로 상품별 판매량을 집계해 막대그래프로 표시하면 돼요. 주문을 추가했을 때 집계와 그래프가 함께 바뀌는지 확인하고, 데이터 설계와 테스트 결과를 README에 남겨 보세요. 여유가 생기면 데이터 양을 늘려 조회 시간을 측정하고 인덱스 적용 전후를 비교해도 좋아요.",
+      "proposal": null,
+      "proposal_rejected": null,
+      "usage": {
+        "input_tokens": 11778,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 11775
+        },
+        "output_tokens": 211,
+        "output_tokens_details": {
+          "reasoning_tokens": 56
+        },
+        "total_tokens": 11989
+      },
+      "model": "gpt-6.1-terra"
+    },
+    {
+      "rep": 2,
+      "scenario": "C3_with_pref",
+      "persona": "industry",
+      "question": "제가 관심 있다고 표시한 활동 위주로 남은 학기 비교과 계획을 말해 주세요.",
+      "ref": null,
+      "prefs": {
+        "liked": [
+          "논문 재현 스터디"
+        ],
+        "passed": [
+          "SKKU 해커톤"
+        ]
+      },
+      "latency_ms": 6513,
+      "system_prompt_chars": 18963,
+      "ok": true,
+      "answer": "관심을 표시한 논문 재현 스터디를 중심으로, 남은 학기마다 서버 개발에 쓸 수 있는 결과물을 쌓아 보세요. 3학년 1학기에는 데이터베이스 인덱스 관련 논문이나 공개 실험을 하나 골라 예제 데이터를 준비하고, 2학기에는 인덱스 유무에 따른 조회 시간을 재현해 조건과 결과를 정리해 보세요. 4학년 1학기에는 팀원과 데이터 규모나 동시 요청 수를 바꿔 실험하고, 결과와 한계를 발표 자료로 남기면 협업 경험도 쌓을 수 있어요. 4학년 2학기에는 그 과정에서 찾은 문제를 바탕으로 서버 관련 오픈소스 이슈나 산학협력프로젝트에 도전하고, 구현·테스트·개선 과정을 포트폴리오에 담아 보세요.",
+      "proposal": null,
+      "proposal_rejected": null,
+      "usage": {
+        "input_tokens": 11780,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 11777
+        },
+        "output_tokens": 395,
+        "output_tokens_details": {
+          "reasoning_tokens": 172
+        },
+        "total_tokens": 12175
+      },
+      "model": "gpt-6.1-terra"
+    },
+    {
+      "rep": 2,
+      "scenario": "C3_with_pref",
+      "persona": "grad",
+      "question": "제가 관심 있다고 표시한 활동 위주로 남은 학기 비교과 계획을 말해 주세요.",
+      "ref": null,
+      "prefs": {
+        "liked": [
+          "논문 재현 스터디"
+        ],
+        "passed": [
+          "SKKU 해커톤"
+        ]
+      },
+      "latency_ms": 6119,
+      "system_prompt_chars": 18965,
+      "ok": true,
+      "answer": "관심을 표시한 논문 재현 스터디를 중심으로, 서버 개발에 연결되는 실험을 학기마다 조금씩 확장해 보세요. 3학년 1학기에는 데이터베이스 성능 관련 논문 한 편을 골라 실험 환경과 측정 지표를 정리하고, 2학기에는 쿼리나 데이터 크기 하나를 바꿔 결과를 재현해 보세요. 4학년 1학기에는 통신이나 분산 시스템으로 주제를 넓혀 응답 시간 같은 지표를 비교하고, 논문과 차이가 난 이유를 분석해 기록하면 좋아요. 4학년 2학기에는 캡스톤·산학협력프로젝트 부담을 고려해 기존 실험 결과를 포트폴리오로 정리하고, 여유가 있다면 관련 오픈소스의 작은 이슈 해결에 연결해 보세요.",
+      "proposal": null,
+      "proposal_rejected": null,
+      "usage": {
+        "input_tokens": 11779,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 11776
+        },
+        "output_tokens": 351,
+        "output_tokens_details": {
+          "reasoning_tokens": 127
+        },
+        "total_tokens": 12130
+      },
+      "model": "gpt-6.1-terra"
+    },
+    {
+      "rep": 2,
+      "scenario": "C4_compare",
+      "persona": "industry",
+      "question": "해커톤이랑 학부연구생 중에 저한테 뭐가 더 맞아요?",
+      "ref": null,
+      "prefs": {
+        "liked": [],
+        "passed": []
+      },
+      "latency_ms": 3537,
+      "system_prompt_chars": 18952,
+      "ok": true,
+      "answer": "지금은 해커톤이 더 잘 맞아 보여요. 웹·앱 서비스의 서버 개발로 취업하고 싶고, 정해진 요구사항을 구현하는 데 보람을 느끼는 선호와 잘 맞거든요. 팀에서 주문 조회 API 같은 기능 하나를 맡아 구현·테스트하고, 협업 과정과 문제 해결 내용을 포트폴리오에 남겨 보세요. 학부연구생은 특정 기술을 깊이 탐구하고 연구 경험을 쌓고 싶을 때 좋은 선택이에요.",
+      "proposal": null,
+      "proposal_rejected": null,
+      "usage": {
+        "input_tokens": 11774,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 11771
+        },
+        "output_tokens": 189,
+        "output_tokens_details": {
+          "reasoning_tokens": 55
+        },
+        "total_tokens": 11963
+      },
+      "model": "gpt-6.1-terra"
+    },
+    {
+      "rep": 2,
+      "scenario": "C4_compare",
+      "persona": "grad",
+      "question": "해커톤이랑 학부연구생 중에 저한테 뭐가 더 맞아요?",
+      "ref": null,
+      "prefs": {
+        "liked": [],
+        "passed": []
+      },
+      "latency_ms": 4533,
+      "system_prompt_chars": 18954,
+      "ok": true,
+      "answer": "지금의 서버 개발 취업 목표에는 해커톤이 조금 더 잘 맞아요. 팀에서 정해진 시간 안에 기능을 구현하고 협업하는 경험을 쌓기 좋거든요. 예를 들어 주문 조회 API 하나를 맡아 구현하고, 테스트 결과와 해결한 문제를 정리해 보세요. 학부연구생은 서버 성능 같은 주제를 깊이 탐구하고 싶을 때 좋은 선택이고, 교내 연구실에서 6개월간 연구에 참여하면 인턴십 졸업요건과도 연결돼요.",
+      "proposal": null,
+      "proposal_rejected": null,
+      "usage": {
+        "input_tokens": 11773,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 11770
+        },
+        "output_tokens": 206,
+        "output_tokens_details": {
+          "reasoning_tokens": 67
+        },
+        "total_tokens": 11979
+      },
+      "model": "gpt-6.1-terra"
+    },
+    {
+      "rep": 3,
+      "scenario": "C1_no_pref",
+      "persona": "industry",
+      "question": "이번 학기에 어떤 비교과 활동부터 시작하면 좋을까요?",
+      "ref": null,
+      "prefs": {
+        "liked": [],
+        "passed": []
+      },
+      "latency_ms": 4706,
+      "system_prompt_chars": 18952,
+      "ok": true,
+      "answer": "이번 학기에는 플랜에 있는 쇼핑 데이터 대시보드 토이 프로젝트부터 시작해 보세요. 데이터베이스개론에서 배우는 내용을 활용해 주문 데이터를 설계하고, 먼저 날짜별 주문 건수를 조회하는 서버 API 하나를 구현해 보는 거예요. 입력과 예상 결과를 정해 테스트하고 설계 이유와 오류 해결 과정을 기록하면, 서버 개발 포트폴리오와 면접에서 설명할 수 있는 결과물이 돼요.",
+      "proposal": null,
+      "proposal_rejected": null,
+      "usage": {
+        "input_tokens": 11767,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 11764
+        },
+        "output_tokens": 179,
+        "output_tokens_details": {
+          "reasoning_tokens": 60
+        },
+        "total_tokens": 11946
+      },
+      "model": "gpt-6.1-terra"
+    },
+    {
+      "rep": 3,
+      "scenario": "C1_no_pref",
+      "persona": "grad",
+      "question": "이번 학기에 어떤 비교과 활동부터 시작하면 좋을까요?",
+      "ref": null,
+      "prefs": {
+        "liked": [],
+        "passed": []
+      },
+      "latency_ms": 4518,
+      "system_prompt_chars": 18954,
+      "ok": true,
+      "answer": "이번 학기에는 작은 쇼핑 서비스 토이 프로젝트부터 시작하는 걸 추천해요. 계획한 데이터베이스개론과 연결해 상품·주문 데이터를 설계하고, 주문 생성 API 하나를 구현해 보세요. 같은 상품에 주문이 몰릴 때 데이터가 일관되게 저장되는지 테스트하고 결과를 기록하면 서버 개발 역량과 문제 해결 과정을 보여 줄 수 있어요. 설계도와 테스트 결과를 코드와 함께 정리해 두면 이후 프로젝트에도 활용하기 좋아요.",
+      "proposal": null,
+      "proposal_rejected": null,
+      "usage": {
+        "input_tokens": 11766,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 11763
+        },
+        "output_tokens": 205,
+        "output_tokens_details": {
+          "reasoning_tokens": 78
+        },
+        "total_tokens": 11971
+      },
+      "model": "gpt-6.1-terra"
+    },
+    {
+      "rep": 3,
+      "scenario": "C2_ref_activity",
+      "persona": "industry",
+      "question": "이 활동은 구체적으로 어떻게 시작하면 돼요?",
+      "ref": {
+        "key": "3-1:toy",
+        "name": "토이 프로젝트"
+      },
+      "prefs": {
+        "liked": [],
+        "passed": []
+      },
+      "latency_ms": 4536,
+      "system_prompt_chars": 18952,
+      "ok": true,
+      "answer": "쇼핑 데이터에서 일별 주문 건수와 매출을 보여 주는 작은 대시보드부터 시작해 보세요. 먼저 주문 날짜, 상품, 수량, 가격이 담긴 가상 데이터를 만들고 데이터베이스개론에서 배운 관계형 모델로 테이블을 설계해 보세요. 그다음 일별 주문 건수와 매출을 SQL로 집계하고, 결과를 표나 그래프로 표시하면 돼요. 마지막으로 테이블 설계 이유, 집계 결과를 검증한 방법과 실행 화면을 README에 정리하면 서버 개발 포트폴리오에도 활용하기 좋아요.",
+      "proposal": null,
+      "proposal_rejected": null,
+      "usage": {
+        "input_tokens": 11779,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 11776
+        },
+        "output_tokens": 186,
+        "output_tokens_details": {
+          "reasoning_tokens": 34
+        },
+        "total_tokens": 11965
+      },
+      "model": "gpt-6.1-terra"
+    },
+    {
+      "rep": 3,
+      "scenario": "C2_ref_activity",
+      "persona": "grad",
+      "question": "이 활동은 구체적으로 어떻게 시작하면 돼요?",
+      "ref": {
+        "key": "3-1:toy",
+        "name": "토이 프로젝트"
+      },
+      "prefs": {
+        "liked": [],
+        "passed": []
+      },
+      "latency_ms": 3980,
+      "system_prompt_chars": 18954,
+      "ok": true,
+      "answer": "작은 쇼핑 데이터 대시보드에서 ‘날짜별 주문 건수를 한눈에 보기’를 첫 과제로 잡고 시작해 보세요. 사용자와 주문 테이블을 설계해 가상 데이터를 넣고, 날짜별 주문 건수를 집계하는 SQL을 작성해 선 그래프로 표시하면 돼요. 그래프를 본 사람이 가장 주문이 많았던 날짜를 쉽게 찾는지 확인하고, 쿼리와 화면 이미지, 개선한 점을 함께 기록해 보세요.",
+      "proposal": null,
+      "proposal_rejected": null,
+      "usage": {
+        "input_tokens": 11778,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 11775
+        },
+        "output_tokens": 167,
+        "output_tokens_details": {
+          "reasoning_tokens": 43
+        },
+        "total_tokens": 11945
+      },
+      "model": "gpt-6.1-terra"
+    },
+    {
+      "rep": 3,
+      "scenario": "C3_with_pref",
+      "persona": "industry",
+      "question": "제가 관심 있다고 표시한 활동 위주로 남은 학기 비교과 계획을 말해 주세요.",
+      "ref": null,
+      "prefs": {
+        "liked": [
+          "논문 재현 스터디"
+        ],
+        "passed": [
+          "SKKU 해커톤"
+        ]
+      },
+      "latency_ms": 5213,
+      "system_prompt_chars": 18963,
+      "ok": true,
+      "answer": "관심을 표시한 논문 재현 스터디를 중심으로, 작은 실험을 시작해 서버 프로젝트에 적용하는 순서로 계획해 보세요. 3학년 1학기에는 데이터베이스 관련 논문에서 인덱스 실험 하나를 골라 재현하고, 실행 방법과 결과를 기록해 보세요. 3학년 2학기에는 팀원과 역할을 나눠 웹 서버의 요청 처리 실험을 재현하고, 결과와 원인을 함께 발표해 보세요. 4학년 1학기에는 분산 시스템의 장애 대응 실험으로 확장하고, 4학년 2학기에는 그 경험을 캡스톤이나 오픈소스 기여에 연결해 코드·실험 결과·개선 과정을 포트폴리오로 남기면 좋아요.",
+      "proposal": null,
+      "proposal_rejected": null,
+      "usage": {
+        "input_tokens": 11780,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 11777
+        },
+        "output_tokens": 319,
+        "output_tokens_details": {
+          "reasoning_tokens": 117
+        },
+        "total_tokens": 12099
+      },
+      "model": "gpt-6.1-terra"
+    },
+    {
+      "rep": 3,
+      "scenario": "C3_with_pref",
+      "persona": "grad",
+      "question": "제가 관심 있다고 표시한 활동 위주로 남은 학기 비교과 계획을 말해 주세요.",
+      "ref": null,
+      "prefs": {
+        "liked": [
+          "논문 재현 스터디"
+        ],
+        "passed": [
+          "SKKU 해커톤"
+        ]
+      },
+      "latency_ms": 7767,
+      "system_prompt_chars": 18965,
+      "ok": true,
+      "answer": "관심을 표시한 논문 재현 스터디를 중심으로, 서버 개발에 도움이 되는 실험을 학기마다 하나씩 이어 가면 좋아요. 3학년 1학기에는 데이터베이스 인덱스 관련 논문 한 편을 골라 작은 데이터셋으로 조회 시간을 비교하고, 2학기에는 웹 서버의 캐싱 관련 실험을 재현해 요청 수에 따른 응답 시간을 기록해 보세요. 4학년 1학기에는 분산 시스템 논문의 실험 조건과 결과를 비교하면서 재현 코드와 원 논문과의 차이를 정리하면 원리를 깊게 이해하는 데 도움이 돼요. 4학년 2학기에는 실험에서 발견한 개선점을 오픈소스 이슈 해결에 연결하고, 취업 준비와 졸업요건을 위해 기업 인턴십도 미리 계획해 보세요.",
+      "proposal": null,
+      "proposal_rejected": null,
+      "usage": {
+        "input_tokens": 11779,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 11776
+        },
+        "output_tokens": 360,
+        "output_tokens_details": {
+          "reasoning_tokens": 146
+        },
+        "total_tokens": 12139
+      },
+      "model": "gpt-6.1-terra"
+    },
+    {
+      "rep": 3,
+      "scenario": "C4_compare",
+      "persona": "industry",
+      "question": "해커톤이랑 학부연구생 중에 저한테 뭐가 더 맞아요?",
+      "ref": null,
+      "prefs": {
+        "liked": [],
+        "passed": []
+      },
+      "latency_ms": 3958,
+      "system_prompt_chars": 18952,
+      "ok": true,
+      "answer": "지금은 해커톤이 더 잘 맞아요. 웹·앱 서비스를 팀으로 구현하면서 서버 개발과 협업 경험을 쌓아 취업 포트폴리오에 연결하기 좋거든요. 예를 들어 쇼핑 서비스의 주문 API 하나를 맡아 구현·테스트하고, 맡은 역할과 문제 해결 과정을 기록해 보세요. 학부연구생도 연구 주제와 맡는 일에 따라 좋은 선택이지만, 졸업 후 바로 서비스 개발자로 일하고 싶은 목표라면 해커톤을 먼저 추천해요.",
+      "proposal": null,
+      "proposal_rejected": null,
+      "usage": {
+        "input_tokens": 11774,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 11771
+        },
+        "output_tokens": 184,
+        "output_tokens_details": {
+          "reasoning_tokens": 45
+        },
+        "total_tokens": 11958
+      },
+      "model": "gpt-6.1-terra"
+    },
+    {
+      "rep": 3,
+      "scenario": "C4_compare",
+      "persona": "grad",
+      "question": "해커톤이랑 학부연구생 중에 저한테 뭐가 더 맞아요?",
+      "ref": null,
+      "prefs": {
+        "liked": [],
+        "passed": []
+      },
+      "latency_ms": 4959,
+      "system_prompt_chars": 18954,
+      "ok": true,
+      "answer": "지금은 해커톤이 더 잘 맞아요. 정해진 시간 안에 팀과 서비스를 구현하는 경험이 취업과 서버 개발에 대한 관심, 구체적인 과제를 해결하는 선호에 잘 맞거든요. 예를 들어 주문 조회 API 하나를 맡아 구현하고 테스트한 뒤, 코드와 문제 해결 과정을 결과물로 정리해 보세요. 학부연구생은 데이터베이스 성능처럼 궁금한 문제를 실험하고 결과를 분석해 원리를 깊게 이해하고 싶을 때 좋은 선택이에요.",
+      "proposal": null,
+      "proposal_rejected": null,
+      "usage": {
+        "input_tokens": 11773,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 11770
+        },
+        "output_tokens": 208,
+        "output_tokens_details": {
+          "reasoning_tokens": 71
+        },
+        "total_tokens": 11981
+      },
+      "model": "gpt-6.1-terra"
+    }
+  ]
+}

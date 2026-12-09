@@ -1,0 +1,64 @@
+2026-12-06T05:34:29.538Z S2 {"kind":"select"} try1 ok 26004ms
+2026-12-06T05:34:34.934Z S1 {"kind":"select"} try1 ok 31432ms
+2026-12-06T05:34:52.293Z S3 {"kind":"select"} try1 ok 48753ms
+2026-12-06T05:35:05.824Z S4 {"kind":"select"} try1 ok 62281ms
+2026-12-06T05:35:07.027Z S2 {"kind":"plan","persona":"industry"} try1 ok 37486ms
+2026-12-06T05:35:17.862Z S1 {"kind":"plan","persona":"industry"} try1 ok 42927ms
+2026-12-06T05:35:22.719Z S3 {"kind":"plan","persona":"industry"} try1 ok 30426ms
+2026-12-06T05:35:30.908Z S4 {"kind":"plan","persona":"industry"} try1 ok 25081ms
+2026-12-06T05:35:37.851Z S2 {"kind":"plan","persona":"grad"} try1 ok 30823ms
+2026-12-06T05:35:41.462Z S1 {"kind":"plan","persona":"grad"} try1 ok 23599ms
+2026-12-06T05:35:51.177Z S3 {"kind":"plan","persona":"grad"} try1 ok 28456ms
+2026-12-06T05:35:57.757Z S4 {"kind":"plan","persona":"grad"} try1 ok 26848ms
+2026-12-06T05:36:20.728Z S1 {"kind":"explain","term":"3-1"} try1 ok 39263ms
+2026-12-06T05:36:26.278Z S2 {"kind":"explain","term":"3-1"} try1 ok 48426ms
+2026-12-06T05:36:47.701Z S3 {"kind":"explain","term":"3-1"} try1 ok 56523ms
+2026-12-06T05:36:57.974Z S4 {"kind":"explain","term":"3-1"} try1 ok 60215ms
+2026-12-06T05:37:13.084Z S1 {"kind":"explain","term":"3-2"} try1 ok 52356ms
+2026-12-06T05:37:26.419Z S2 {"kind":"explain","term":"3-2"} try1 ok 60140ms
+2026-12-06T05:37:46.532Z S3 {"kind":"explain","term":"3-2"} try1 ok 58830ms
+2026-12-06T05:37:53.050Z S4 {"kind":"explain","term":"3-2"} try1 ok 55075ms
+2026-12-06T05:38:15.681Z S1 {"kind":"explain","term":"4-1"} try1 ok 62596ms
+2026-12-06T05:38:22.732Z S2 {"kind":"explain","term":"4-1"} try1 ok 56312ms
+2026-12-06T05:38:44.036Z S3 {"kind":"explain","term":"4-1"} try1 ok 57504ms
+2026-12-06T05:38:47.419Z S4 {"kind":"explain","term":"4-1"} try1 ok 54369ms
+2026-12-06T05:39:10.704Z S1 {"kind":"explain","term":"4-2"} try1 ok 55022ms
+2026-12-06T05:39:14.549Z S2 {"kind":"explain","term":"4-2"} try1 ok 51816ms
+2026-12-06T05:39:15.161Z S1 chat C1_no_pref industry ok 4442ms
+2026-12-06T05:39:18.560Z S1 chat C1_no_pref grad ok 3398ms
+2026-12-06T05:39:19.023Z S2 chat C1_no_pref industry ok 4472ms
+2026-12-06T05:39:21.879Z S2 chat C1_no_pref grad ok 2855ms
+2026-12-06T05:39:21.943Z S1 chat C2_ref_activity industry ok 3382ms
+2026-12-06T05:39:25.266Z S2 chat C2_ref_activity industry ok 3386ms
+2026-12-06T05:39:25.615Z S1 chat C2_ref_activity grad ok 3671ms
+2026-12-06T05:39:28.362Z S2 chat C2_ref_activity grad ok 3095ms
+2026-12-06T05:39:29.943Z S1 chat C3_with_pref industry ok 4327ms
+2026-12-06T05:39:33.230Z S2 chat C3_with_pref industry ok 4866ms
+2026-12-06T05:39:33.626Z S3 {"kind":"explain","term":"4-2"} try1 ok 49588ms
+2026-12-06T05:39:33.950Z S1 chat C3_with_pref grad ok 4006ms
+2026-12-06T05:39:37.187Z S3 chat C1_no_pref industry ok 3560ms
+2026-12-06T05:39:37.233Z S1 chat C4_compare industry ok 3282ms
+2026-12-06T05:39:37.436Z S2 chat C3_with_pref grad ok 4205ms
+2026-12-06T05:39:40.592Z S1 chat C4_compare grad ok 3358ms
+2026-12-06T05:39:40.595Z S1 done
+2026-12-06T05:39:40.672Z S2 chat C4_compare industry ok 3236ms
+2026-12-06T05:39:40.881Z S3 chat C1_no_pref grad ok 3693ms
+2026-12-06T05:39:43.764Z S2 chat C4_compare grad ok 3091ms
+2026-12-06T05:39:43.765Z S2 done
+2026-12-06T05:39:44.486Z S3 chat C2_ref_activity industry ok 3603ms
+2026-12-06T05:39:46.802Z S3 chat C2_ref_activity grad ok 2315ms
+2026-12-06T05:39:50.051Z S4 {"kind":"explain","term":"4-2"} try1 ok 62631ms
+2026-12-06T05:39:51.252Z S3 chat C3_with_pref industry ok 4449ms
+2026-12-06T05:39:53.368Z S4 chat C1_no_pref industry ok 3314ms
+2026-12-06T05:39:56.636Z S3 chat C3_with_pref grad ok 5383ms
+2026-12-06T05:39:57.130Z S4 chat C1_no_pref grad ok 3761ms
+2026-12-06T05:39:59.409Z S3 chat C4_compare industry ok 2773ms
+2026-12-06T05:40:01.254Z S4 chat C2_ref_activity industry ok 4123ms
+2026-12-06T05:40:04.800Z S3 chat C4_compare grad ok 5390ms
+2026-12-06T05:40:04.801Z S3 done
+2026-12-06T05:40:05.673Z S4 chat C2_ref_activity grad ok 4418ms
+2026-12-06T05:40:09.894Z S4 chat C3_with_pref industry ok 4219ms
+2026-12-06T05:40:14.292Z S4 chat C3_with_pref grad ok 4397ms
+2026-12-06T05:40:17.740Z S4 chat C4_compare industry ok 3448ms
+2026-12-06T05:40:21.306Z S4 chat C4_compare grad ok 3566ms
+2026-12-06T05:40:21.307Z S4 done

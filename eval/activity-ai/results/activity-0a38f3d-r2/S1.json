@@ -1,0 +1,929 @@
+{
+  "student": {
+    "id": "S1",
+    "note": "인공지능·취업(J)·실무형",
+    "ms": [
+      4,
+      0,
+      4,
+      0,
+      4
+    ],
+    "jg": [
+      4,
+      0,
+      4,
+      0,
+      0
+    ],
+    "scenes": [
+      "SC01",
+      "SC06"
+    ],
+    "roles": [
+      0,
+      0
+    ]
+  },
+  "result_code": "JM-AP",
+  "result": {
+    "appSum": 10,
+    "carSum": 10,
+    "app": "M",
+    "car": "J",
+    "appLevel": 3,
+    "carLevel": 3,
+    "type": "JM",
+    "field": "A",
+    "tags": [
+      "비전",
+      "언어·생성"
+    ],
+    "role1": "P",
+    "role2": null,
+    "code": "JM-AP"
+  },
+  "terms": [
+    "3-1",
+    "3-2",
+    "4-1",
+    "4-2"
+  ],
+  "stages": [
+    {
+      "spec": {
+        "kind": "select"
+      },
+      "attempt": 1,
+      "ok": true,
+      "error": null,
+      "latency_ms": 33231,
+      "usage": [
+        {
+          "stage": "select",
+          "model": "gpt-6.1-terra",
+          "prompt_version": "v3.3",
+          "prompt_sha256": "8ed4317593a8be137252062716e9eaf5ce9cbe41f330edd8739541f54ecf6aec",
+          "few_shot_count": 1,
+          "usage": {
+            "input_tokens": 28485,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 28482
+            },
+            "output_tokens": 2848,
+            "output_tokens_details": {
+              "reasoning_tokens": 1452
+            },
+            "total_tokens": 31333
+          },
+          "response_id": "resp_094503db04109c97016b14f26b5a3487d09a523dfc16be0353",
+          "elapsed_ms": 33227,
+          "queue_wait_ms": 1,
+          "output_budget": 4500
+        }
+      ]
+    },
+    {
+      "spec": {
+        "kind": "plan",
+        "persona": "industry"
+      },
+      "attempt": 1,
+      "ok": true,
+      "error": null,
+      "latency_ms": 34906,
+      "usage": [
+        {
+          "stage": "plan",
+          "model": "gpt-6.1-terra",
+          "prompt_version": "v3.3",
+          "prompt_sha256": "e6cc744e4fb1989736e559a49a89c43761505926e12183befd23b6b60e2c107d",
+          "few_shot_count": 0,
+          "usage": {
+            "input_tokens": 6755,
+            "input_tokens_details": {
+              "cache_write_tokens": 6752,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 6752
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 617,
+            "output_tokens_details": {
+              "reasoning_tokens": 300
+            },
+            "total_tokens": 7372
+          },
+          "response_id": "resp_0c9befc54933617a016b14f2a786c487d0bc2a201b982c88ee",
+          "elapsed_ms": 8021,
+          "queue_wait_ms": 26885,
+          "output_budget": 3000
+        }
+      ]
+    },
+    {
+      "spec": {
+        "kind": "plan",
+        "persona": "grad"
+      },
+      "attempt": 1,
+      "ok": true,
+      "error": null,
+      "latency_ms": 22139,
+      "usage": [
+        {
+          "stage": "plan",
+          "model": "gpt-6.1-terra",
+          "prompt_version": "v3.3",
+          "prompt_sha256": "6b96ec47cae976769925eacea20b34d76486cb0953103acf23ee2bde501e6b64",
+          "few_shot_count": 0,
+          "usage": {
+            "input_tokens": 6759,
+            "input_tokens_details": {
+              "cache_write_tokens": 6756,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 6756
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 860,
+            "output_tokens_details": {
+              "reasoning_tokens": 446
+            },
+            "total_tokens": 7619
+          },
+          "response_id": "resp_07d079679f1ee393016b14f2badbb487d0aac131618cd697ae",
+          "elapsed_ms": 10595,
+          "queue_wait_ms": 11543,
+          "output_budget": 3000
+        }
+      ]
+    },
+    {
+      "spec": {
+        "kind": "explain",
+        "term": "3-1"
+      },
+      "attempt": 1,
+      "ok": true,
+      "error": null,
+      "latency_ms": 35862,
+      "usage": [
+        {
+          "stage": "explain",
+          "model": "gpt-6.1-terra",
+          "prompt_version": "v3.3",
+          "prompt_sha256": "c6ccfcda4684b30215591ce3373fab7629538c228d357c51572c4fbfaaeca270",
+          "few_shot_count": 0,
+          "usage": {
+            "input_tokens": 6308,
+            "input_tokens_details": {
+              "cache_write_tokens": 4419,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 4419
+              },
+              "cached_tokens": 1886
+            },
+            "output_tokens": 1833,
+            "output_tokens_details": {
+              "reasoning_tokens": 548
+            },
+            "total_tokens": 8141
+          },
+          "response_id": "resp_004156fefdb6cd02016b14f2d3f40487d0b88cb18ad932100e",
+          "elapsed_ms": 21314,
+          "queue_wait_ms": 14548,
+          "output_budget": 6500
+        }
+      ]
+    },
+    {
+      "spec": {
+        "kind": "explain",
+        "term": "3-2"
+      },
+      "attempt": 1,
+      "ok": true,
+      "error": null,
+      "latency_ms": 52516,
+      "usage": [
+        {
+          "stage": "explain",
+          "model": "gpt-6.1-terra",
+          "prompt_version": "v3.3",
+          "prompt_sha256": "c6ccfcda4684b30215591ce3373fab7629538c228d357c51572c4fbfaaeca270",
+          "few_shot_count": 0,
+          "usage": {
+            "input_tokens": 5993,
+            "input_tokens_details": {
+              "cache_write_tokens": 4109,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 4109
+              },
+              "cached_tokens": 1881
+            },
+            "output_tokens": 2077,
+            "output_tokens_details": {
+              "reasoning_tokens": 892
+            },
+            "total_tokens": 8070
+          },
+          "response_id": "resp_020a7f035ca90f22016b14f305b4c087d0ba7ae86af52da3db",
+          "elapsed_ms": 24133,
+          "queue_wait_ms": 28383,
+          "output_budget": 6500
+        }
+      ]
+    },
+    {
+      "spec": {
+        "kind": "explain",
+        "term": "4-1"
+      },
+      "attempt": 1,
+      "ok": true,
+      "error": null,
+      "latency_ms": 55331,
+      "usage": [
+        {
+          "stage": "explain",
+          "model": "gpt-6.1-terra",
+          "prompt_version": "v3.3",
+          "prompt_sha256": "c6ccfcda4684b30215591ce3373fab7629538c228d357c51572c4fbfaaeca270",
+          "few_shot_count": 0,
+          "usage": {
+            "input_tokens": 6489,
+            "input_tokens_details": {
+              "cache_write_tokens": 4600,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 4600
+              },
+              "cached_tokens": 1886
+            },
+            "output_tokens": 2170,
+            "output_tokens_details": {
+              "reasoning_tokens": 729
+            },
+            "total_tokens": 8659
+          },
+          "response_id": "resp_0d5b25bcc073aa2c016b14f33bf19887d0958d1f651107b62e",
+          "elapsed_ms": 25201,
+          "queue_wait_ms": 30130,
+          "output_budget": 6500
+        }
+      ]
+    },
+    {
+      "spec": {
+        "kind": "explain",
+        "term": "4-2"
+      },
+      "attempt": 1,
+      "ok": true,
+      "error": null,
+      "latency_ms": 54963,
+      "usage": [
+        {
+          "stage": "explain",
+          "model": "gpt-6.1-terra",
+          "prompt_version": "v3.3",
+          "prompt_sha256": "c6ccfcda4684b30215591ce3373fab7629538c228d357c51572c4fbfaaeca270",
+          "few_shot_count": 0,
+          "usage": {
+            "input_tokens": 6738,
+            "input_tokens_details": {
+              "cache_write_tokens": 6735,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 6735
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 2561,
+            "output_tokens_details": {
+              "reasoning_tokens": 1362
+            },
+            "total_tokens": 9299
+          },
+          "response_id": "resp_0ff0c21beb0bec2a016b14f36ee6ac87d0be1769c7bdb2f52b",
+          "elapsed_ms": 29239,
+          "queue_wait_ms": 25723,
+          "output_budget": 6500
+        }
+      ]
+    }
+  ],
+  "activities_by_term": {
+    "3-1": {
+      "industry": [
+        {
+          "activity_id": "ACT_PROJECT",
+          "priority": "primary",
+          "purpose": "영상 요약 서비스의 작은 사용 시나리오를 정하고, 데이터베이스개론의 ER 디자인을 적용해 영상과 요약 결과를 어떻게 관리할지 그려 봅니다. 다음 학기에 요구사항을 구체화할 출발점이 됩니다.",
+          "evidence_refs": [
+            "scene.SC06",
+            "role.P",
+            "goal.industry",
+            "completed.SWE2015"
+          ]
+        }
+      ],
+      "grad": [
+        {
+          "activity_id": "ACT_PAPER",
+          "priority": "primary",
+          "purpose": "보행자 인식 논문 한 편을 읽으며 밝기 등 평가 데이터 조건과 인식률을 기록합니다. 확률과랜덤프로세스의 분포 관점과 정보시각화의 비교 표현을 활용해, 고정된 모델에서 조건별 결과를 어떻게 비교할지 정리해 봅니다.",
+          "evidence_refs": [
+            "scene.SC01",
+            "goal.grad",
+            "profile.semester"
+          ]
+        }
+      ]
+    },
+    "3-2": {
+      "industry": [
+        {
+          "activity_id": "ACT_PROJECT",
+          "priority": "primary",
+          "purpose": "소프트웨어공학개론의 요구 정의·검증과 연결해 영상 요약의 사용 상황 하나를 정하고, 핵심 내용이 보존되는지 확인할 기준과 작은 시제품을 만들어 봅니다.",
+          "evidence_refs": [
+            "scene.SC06",
+            "role.P",
+            "goal.industry"
+          ]
+        }
+      ],
+      "grad": [
+        {
+          "activity_id": "ACT_PAPER",
+          "priority": "primary",
+          "purpose": "인공지능개론의 영상표현·윤곽선 검출과 연결해 관련 논문을 읽고, 조명 조건에 따른 검출 성능을 비교한 실험 조건과 평가 지표를 정리합니다.",
+          "evidence_refs": [
+            "scene.SC01",
+            "goal.grad",
+            "field.primary"
+          ]
+        }
+      ]
+    },
+    "4-1": {
+      "industry": [
+        {
+          "activity_id": "ACT_PROJECT",
+          "priority": "primary",
+          "purpose": "생성형인공지능특론의 프롬프트 개념을 활용해 짧은 텍스트 요약 기능을 기획하고, 요약이 원문에 충실하면서도 사용자에게 필요한 내용을 담는지 살펴봅니다.",
+          "evidence_refs": [
+            "scene.SC06",
+            "role.P",
+            "goal.industry"
+          ]
+        }
+      ],
+      "grad": [
+        {
+          "activity_id": "ACT_PAPER",
+          "priority": "primary",
+          "purpose": "심층신경망개론의 CNN 개념을 바탕으로 보행자 인식 논문을 읽고, 조명 조건이 달라질 때 인식 성능이 어떻게 변하는지 비교한 평가 조건과 결과를 정리합니다.",
+          "evidence_refs": [
+            "scene.SC01",
+            "axis.approach",
+            "goal.grad"
+          ]
+        }
+      ]
+    },
+    "4-2": {
+      "industry": [
+        {
+          "activity_id": "ACT_PROJECT",
+          "priority": "primary",
+          "purpose": "컴퓨터비전개론의 물체 인식과 AI캡스톤디자인의 현실 문제 적용을 연결해 작은 보행자 인식 예시를 구현하고, 사용 상황과 오인식 평가 기준을 정리해 봅니다.",
+          "evidence_refs": [
+            "scene.SC01",
+            "role.P",
+            "goal.industry"
+          ]
+        }
+      ],
+      "grad": [
+        {
+          "activity_id": "ACT_PAPER",
+          "priority": "primary",
+          "purpose": "컴퓨터비전개론의 물체 인식과 연결되는 논문을 골라, 데이터 조건이 달라지면 인식 성능도 달라지는지 같은 지표로 작은 범위에서 비교·기록해 봅니다.",
+          "evidence_refs": [
+            "scene.SC01",
+            "goal.grad"
+          ]
+        }
+      ]
+    }
+  },
+  "plan": {
+    "source": "ai",
+    "main": "industry",
+    "semesters": [
+      {
+        "term": "3-1",
+        "label": "3학년 1학기",
+        "title": "AI·빅데이터 기초를 다지는 학기",
+        "items": [
+          {
+            "kind": "course",
+            "id": "prob",
+            "name": "확률과랜덤프로세스",
+            "why": "확률분포와 기대값을 통해 데이터의 변동과 결과를 해석할 기초를 쌓습니다. 보행자 인식에 관심이 있으므로, 영상 조건에 따라 기능의 결과가 달라질 가능성을 생각하는 데 연결할 수 있습니다. 이수한 알고리즘 기초에 데이터 조건을 해석하는 관점을 더해, 다음 학기의 AI 문제 표현과 탐색을 준비합니다.",
+            "key": "3-1:prob",
+            "tag": "교과",
+            "shared": true,
+            "whyNow": "이수한 알고리즘 기초에 데이터 조건을 해석하는 관점을 더해, 다음 학기의 AI 문제 표현과 탐색을 준비합니다."
+          },
+          {
+            "kind": "course",
+            "id": "db",
+            "name": "데이터베이스개론",
+            "why": "ER 디자인과 관계형 모델을 통해 서비스 데이터를 구조화하는 방법을 익힙니다. 영상 요약 기능을 서비스에 연결하려는 관심과 기획 직무 선호를 바탕으로, 영상과 요약 결과를 어떤 관계로 관리할지 생각해 볼 수 있습니다. 이수한 자료구조에서 데이터 관리 설계로 범위를 넓히고, 다음 학기에 요구사항을 정의할 때 필요한 데이터 관점을 준비합니다.",
+            "key": "3-1:db",
+            "tag": "교과",
+            "shared": true,
+            "whyNow": "이수한 자료구조에서 데이터 관리 설계로 범위를 넓히고, 다음 학기에 요구사항을 정의할 때 필요한 데이터 관점을 준비합니다."
+          },
+          {
+            "kind": "activity",
+            "id": "toy",
+            "name": "토이 프로젝트",
+            "why": "영상 요약 서비스의 작은 사용 시나리오를 정하고, 데이터베이스개론의 ER 디자인을 적용해 영상과 요약 결과를 어떻게 관리할지 그려 봅니다. 다음 학기에 요구사항을 구체화할 출발점이 됩니다.",
+            "key": "3-1:toy",
+            "tag": "비교과",
+            "shared": false,
+            "alt": {
+              "kind": "activity",
+              "id": "paper_repro",
+              "name": "논문 재현 스터디",
+              "why": "보행자 인식 논문 한 편을 읽으며 밝기 등 평가 데이터 조건과 인식률을 기록합니다. 확률과랜덤프로세스의 분포 관점과 정보시각화의 비교 표현을 활용해, 고정된 모델에서 조건별 결과를 어떻게 비교할지 정리해 봅니다."
+            }
+          }
+        ],
+        "summary": "3-1은 이수한 자료구조와 알고리즘을 바탕으로, 이후 AI 문제를 다룰 데이터 관리와 확률의 기초를 마련하는 학기입니다. 취업 관점에서는 작은 서비스 프로젝트로 데이터 설계를 적용하고, 대학원 관점에서는 정보시각화와 논문 읽기를 더해 데이터 조건과 결과를 비교할 준비를 합니다.",
+        "difference": "두 관점 모두 확률과랜덤프로세스와 데이터베이스개론으로 공통 기반을 쌓습니다. 대학원 관점에는 정보시각화를 더해 모델 결과와 불확실성을 비교·표현하는 관점까지 살펴봅니다.",
+        "otherOnly": [
+          {
+            "kind": "course",
+            "id": "vis",
+            "name": "정보시각화",
+            "why": "시각화의 설계·평가와 불확실성 표현을 익혀 모델 결과를 살펴보는 관점을 넓힙니다. 기획에 대한 관심과 영상 인식 관심을 연결해, 밝기 조건별 인식률 차이를 어떤 시각적 표현으로 비교할지 생각해 볼 수 있습니다. 이수한 자료구조·알고리즘을 바탕으로 이번 학기의 확률과 데이터 관리에 결과 표현을 더하고, 이후 모델 평가를 준비합니다."
+          }
+        ]
+      },
+      {
+        "term": "3-2",
+        "label": "3학년 2학기",
+        "title": "배운 걸 작은 프로젝트로 묶어 보는 학기",
+        "items": [
+          {
+            "kind": "course",
+            "id": "ai_intro",
+            "name": "인공지능개론",
+            "why": "상태공간에서 문제를 표현하고 탐색하는 방법과 영상표현의 기초를 익힙니다. 이수한 자료구조개론을 바탕으로, 선택한 보행자 인식 문제를 어떤 정보와 판단 과정으로 표현할지 생각해 볼 수 있습니다. 3-1에 계획한 데이터 관리·확률 기초에 이어 문제 표현을 살펴보고, 4-1의 학습 모델과 신경망을 기능에 적용할 준비를 합니다.",
+            "key": "3-2:ai_intro",
+            "tag": "교과",
+            "shared": true,
+            "whyNow": "3-1에 계획한 데이터 관리·확률 기초에 이어 문제 표현을 살펴보고, 4-1의 학습 모델과 신경망을 기능에 적용할 준비를 합니다."
+          },
+          {
+            "kind": "course",
+            "id": "se",
+            "name": "소프트웨어공학개론",
+            "why": "요구를 획득·정의하고 결과를 검증하는 소프트웨어 개발 과정을 익힙니다. 무엇을 왜 만들지 정하는 기획 관심을 바탕으로, 영상 요약 기능의 사용 상황과 핵심 내용 보존 같은 요구를 구체화할 수 있습니다. 3-1의 데이터 관리 학습을 서비스 요구로 연결하고, 4-1에서 모델을 살펴볼 때 어떤 기능을 어떤 기준으로 평가할지 준비합니다.",
+            "key": "3-2:se",
+            "tag": "교과",
+            "shared": true,
+            "whyNow": "3-1의 데이터 관리 학습을 서비스 요구로 연결하고, 4-1에서 모델을 살펴볼 때 어떤 기능을 어떤 기준으로 평가할지 준비합니다."
+          },
+          {
+            "kind": "activity",
+            "id": "toy",
+            "name": "토이 프로젝트",
+            "why": "소프트웨어공학개론의 요구 정의·검증과 연결해 영상 요약의 사용 상황 하나를 정하고, 핵심 내용이 보존되는지 확인할 기준과 작은 시제품을 만들어 봅니다.",
+            "key": "3-2:toy",
+            "tag": "비교과",
+            "shared": false,
+            "alt": {
+              "kind": "activity",
+              "id": "paper_repro",
+              "name": "논문 재현 스터디",
+              "why": "인공지능개론의 영상표현·윤곽선 검출과 연결해 관련 논문을 읽고, 조명 조건에 따른 검출 성능을 비교한 실험 조건과 평가 지표를 정리합니다."
+            }
+          }
+        ],
+        "summary": "3-2는 3-1에 계획한 데이터·확률 기초를 4-1의 학습 모델과 생성형 AI로 잇는 학기입니다. 두 관점 모두 AI 문제 표현과 소프트웨어 요구·검증을 함께 익힙니다. 취업 관점에서는 요약 기능을 작은 프로젝트로 구체화하고, 대학원 관점에서는 영상 인식 논문을 통해 비교 조건과 평가 기준을 살펴봅니다.",
+        "difference": "두 관점의 3-2 교과와 앞뒤 학기의 핵심 흐름은 같습니다. 취업 관점은 사용자가 필요로 하는 기능과 검증 기준을 정하는 데 무게를 두고, 대학원 관점은 영상 표현과 데이터 조건이 결과에 미치는 영향을 비교할 질문을 세우는 데 초점을 둡니다. 앞선 3-1 계획에는 대학원 관점의 시각화 학습이 추가되어 있습니다."
+      },
+      {
+        "term": "4-1",
+        "label": "4학년 1학기",
+        "title": "배운 걸 현업에 붙여 보는 학기",
+        "items": [
+          {
+            "kind": "course",
+            "id": "ml",
+            "name": "기계학습원론",
+            "why": "회귀와 k-최근접 이웃 등 학습 모델의 기초와 구현 관점을 익힙니다. 이수한 자료구조개론·알고리즘개론을 바탕으로 관심 있는 영상 인식과 요약 기능에 쓰일 모델을 이해하는 데 연결됩니다. 앞 학기의 문제 표현과 탐색을 학습 모델로 확장하고, 다음 학기의 AI 응용과 서비스 운영 관점을 준비합니다.",
+            "key": "4-1:ml",
+            "tag": "교과",
+            "shared": true,
+            "whyNow": "앞 학기의 문제 표현과 탐색을 학습 모델로 확장하고, 다음 학기의 AI 응용과 서비스 운영 관점을 준비합니다."
+          },
+          {
+            "kind": "course",
+            "id": "dnn",
+            "name": "심층신경망개론",
+            "why": "CNN과 RNN의 구조·학습 원리와 정규화 개념을 살펴봅니다. 보행자 인식과 영상 요약을 각각 영상과 언어를 다루는 신경망 기능으로 구체화하는 데 도움이 됩니다. 앞 학기의 AI 기초에 신경망 구조를 더해, 다음 학기 영상 인식 심화와 프로젝트 적용을 준비합니다.",
+            "key": "4-1:dnn",
+            "tag": "교과",
+            "shared": true,
+            "whyNow": "앞 학기의 AI 기초에 신경망 구조를 더해, 다음 학기 영상 인식 심화와 프로젝트 적용을 준비합니다."
+          },
+          {
+            "kind": "course",
+            "id": "genai",
+            "name": "생성형인공지능특론",
+            "why": "언어모델의 생성 원리와 프롬프트·RAG 같은 서비스 구축 기술을 익힙니다. 유튜브 영상 요약을 선택한 관심과 기획 직무 선호를 연결해, 어떤 요약이 사용자에게 필요한지 기능 관점에서 살펴볼 수 있습니다. 앞 학기의 요구사항 정의·검증 관점을 생성 기능에 적용하고, 다음 학기의 AI 프로젝트와 모델 서빙 관점으로 이어갑니다.",
+            "key": "4-1:genai",
+            "tag": "교과",
+            "shared": true,
+            "whyNow": "앞 학기의 요구사항 정의·검증 관점을 생성 기능에 적용하고, 다음 학기의 AI 프로젝트와 모델 서빙 관점으로 이어갑니다."
+          },
+          {
+            "kind": "activity",
+            "id": "toy",
+            "name": "토이 프로젝트",
+            "why": "생성형인공지능특론의 프롬프트 개념을 활용해 짧은 텍스트 요약 기능을 기획하고, 요약이 원문에 충실하면서도 사용자에게 필요한 내용을 담는지 살펴봅니다.",
+            "key": "4-1:toy",
+            "tag": "비교과",
+            "shared": false,
+            "alt": {
+              "kind": "activity",
+              "id": "paper_repro",
+              "name": "논문 재현 스터디",
+              "why": "심층신경망개론의 CNN 개념을 바탕으로 보행자 인식 논문을 읽고, 조명 조건이 달라질 때 인식 성능이 어떻게 변하는지 비교한 평가 조건과 결과를 정리합니다."
+            }
+          }
+        ],
+        "summary": "4-1은 앞 학기의 AI 문제 표현·탐색을 학습 모델로 확장해 다음 학기의 영상 인식과 AI 응용으로 잇는 학기입니다. 취업 관점에서는 교과에서 익힌 생성 기술을 작은 요약 프로젝트에 적용하고, 대학원 관점에서는 신경망 개념을 바탕으로 영상 인식의 데이터 조건을 논문에서 비교합니다.",
+        "difference": "두 관점 모두 같은 세 과목으로 기계학습, 신경망, 생성형 AI의 공통 기반을 쌓습니다. 취업 관점은 요약 기능이 사용자에게 유용한지 살피고, 대학원 관점은 데이터 조건이 인식 결과에 미치는 영향을 비교하는 데 초점을 둡니다."
+      },
+      {
+        "term": "4-2",
+        "label": "4학년 2학기",
+        "title": "서비스를 끝까지 출시해 보는 학기",
+        "items": [
+          {
+            "kind": "course",
+            "id": "cv",
+            "name": "컴퓨터비전개론",
+            "why": "영상의 특징과 물체 인식·추적 개념을 익혀 인식 기능의 평가 기준을 세웁니다. 보행자를 알아보는 자율주행 장면에 대한 관심을 실제 기능의 인식과 평가로 연결할 수 있습니다. 4-1에 계획한 신경망과 모델 학습을 영상 문제에 적용하고, 이번 학기 캡스톤의 문제 설정에 활용할 수 있습니다.",
+            "key": "4-2:cv",
+            "tag": "교과",
+            "shared": true,
+            "whyNow": "4-1에 계획한 신경망과 모델 학습을 영상 문제에 적용하고, 이번 학기 캡스톤의 문제 설정에 활용할 수 있습니다."
+          },
+          {
+            "kind": "course",
+            "id": "ai_capstone",
+            "name": "AI캡스톤디자인",
+            "why": "AI 기법을 현실 문제에 적용하고 응용 프로그램으로 구현하는 관점을 익힙니다. 무엇을 왜 만들지 정하는 기획 관심을 영상 인식이나 문서 처리 기능의 사용 상황과 연결하기 좋습니다. 4-1에 계획한 모델 학습을 바탕으로 마지막 학기에 해결할 문제와 결과물의 범위를 구체화합니다.",
+            "key": "4-2:ai_capstone",
+            "tag": "교과",
+            "shared": false,
+            "whyNow": "4-1에 계획한 모델 학습을 바탕으로 마지막 학기에 해결할 문제와 결과물의 범위를 구체화합니다.",
+            "alt": {
+              "kind": "course",
+              "id": "ai_proj",
+              "name": "인공지능프로젝트",
+              "why": "확률 기반 기법과 신경망 등을 이미지 인식이나 문서 처리 응용에 적용하는 방법을 익힙니다. 영상과 언어 요약에 대한 관심을 구현으로 연결하면서, 같은 모델에서 입력 조건을 바꿀 때 결과가 달라지는지 비교해 볼 수 있습니다. 로드맵보다 한 학기 뒤에 배치해 4-1에 계획한 모델 학습을 응용으로 이어갑니다."
+            }
+          },
+          {
+            "kind": "course",
+            "id": "mlsys",
+            "name": "머신러닝을위한시스템",
+            "why": "데이터 파이프라인과 모델 서빙을 통해 학습·추론을 지원하는 시스템 설계 관점을 익힙니다. 이수한 시스템프로그램을 바탕으로, 관심 있는 영상·요약 모델을 서비스에 연결하는 방향을 살펴볼 수 있습니다. 4-1에 계획한 모델 학습에서 더 나아가 이번 학기에는 모델이 서비스에서 사용되는 과정까지 시야를 넓힙니다.",
+            "key": "4-2:mlsys",
+            "tag": "교과",
+            "shared": false,
+            "whyNow": "4-1에 계획한 모델 학습에서 더 나아가 이번 학기에는 모델이 서비스에서 사용되는 과정까지 시야를 넓힙니다."
+          },
+          {
+            "kind": "activity",
+            "id": "toy",
+            "name": "토이 프로젝트",
+            "why": "컴퓨터비전개론의 물체 인식과 AI캡스톤디자인의 현실 문제 적용을 연결해 작은 보행자 인식 예시를 구현하고, 사용 상황과 오인식 평가 기준을 정리해 봅니다.",
+            "key": "4-2:toy",
+            "tag": "비교과",
+            "shared": false,
+            "alt": {
+              "kind": "activity",
+              "id": "paper_repro",
+              "name": "논문 재현 스터디",
+              "why": "컴퓨터비전개론의 물체 인식과 연결되는 논문을 골라, 데이터 조건이 달라지면 인식 성능도 달라지는지 같은 지표로 작은 범위에서 비교·기록해 봅니다."
+            }
+          }
+        ],
+        "offerNotice": true,
+        "summary": "4-2는 4-1에 계획한 모델 학습을 관심 문제에 적용하며 결과물과 검증 질문을 구체화하는 마무리 단계입니다. 취업 관점은 비전·캡스톤·시스템 학습에 작은 개인 프로젝트를 연결하고, 대학원 관점은 비전과 AI 응용 구현에 논문 비교를 더합니다.",
+        "difference": "두 관점 모두 컴퓨터비전개론으로 물체 인식의 기반을 다집니다. 취업 관점은 AI캡스톤디자인과 머신러닝을위한시스템을 통해 사용자 문제와 서비스 운영을 연결하고, 대학원 관점은 인공지능프로젝트에서 응용을 구현하며 데이터 조건에 따른 결과 차이를 살펴봅니다."
+      }
+    ]
+  },
+  "chats": [
+    {
+      "scenario": "C1_no_pref",
+      "persona": "industry",
+      "question": "이번 학기에 어떤 비교과 활동부터 시작하면 좋을까요?",
+      "ref": null,
+      "prefs": {
+        "liked": [],
+        "passed": []
+      },
+      "ok": true,
+      "answer": "이번 학기에는 영상 요약 서비스를 주제로 토이 프로젝트부터 시작해 보세요. 사용 상황 하나를 정하고 영상과 요약 결과를 저장하는 작은 기능을 완성하면, 데이터베이스개론에서 배우는 설계도 적용할 수 있어요. 문제를 고른 이유와 구현·검증 결과를 기록해 두면 취업 포트폴리오에도 활용하기 좋아요.",
+      "proposal": null,
+      "proposal_rejected": null,
+      "usage": {
+        "input_tokens": 11036,
+        "input_tokens_details": {
+          "cache_write_tokens": 11033,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 11033
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 102,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 11138
+      },
+      "model": "gpt-6.1-terra",
+      "latency_ms": 2820,
+      "system_prompt_chars": 17768
+    },
+    {
+      "scenario": "C1_no_pref",
+      "persona": "grad",
+      "question": "이번 학기에 어떤 비교과 활동부터 시작하면 좋을까요?",
+      "ref": null,
+      "prefs": {
+        "liked": [],
+        "passed": []
+      },
+      "ok": true,
+      "answer": "이번 학기에는 플랜에 있는 토이 프로젝트부터 시작하는 걸 추천해요. 관심 있는 영상 요약을 주제로 영상 한 편의 자막을 요약하고 결과를 저장하는 작은 기능을 만들어 보세요. 데이터베이스개론에서 배우는 ER 디자인으로 영상과 요약 결과의 관계를 설계하고, 요약이 핵심 내용을 담았는지 직접 확인해 보면 기획과 구현을 함께 경험할 수 있어요.",
+      "proposal": null,
+      "proposal_rejected": null,
+      "usage": {
+        "input_tokens": 11035,
+        "input_tokens_details": {
+          "cache_write_tokens": 11032,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 11032
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 163,
+        "output_tokens_details": {
+          "reasoning_tokens": 48
+        },
+        "total_tokens": 11198
+      },
+      "model": "gpt-6.1-terra",
+      "latency_ms": 3417,
+      "system_prompt_chars": 17770
+    },
+    {
+      "scenario": "C2_ref_activity",
+      "persona": "industry",
+      "question": "이 활동은 구체적으로 어떻게 시작하면 돼요?",
+      "ref": {
+        "key": "3-1:toy",
+        "name": "토이 프로젝트"
+      },
+      "prefs": {
+        "liked": [],
+        "passed": []
+      },
+      "ok": true,
+      "answer": "영상 요약 서비스에서 사용자와 상황 하나를 정하고, 짧은 영상의 자막을 입력하면 핵심 내용을 요약해 보여 주는 작은 버전부터 시작해 보세요. 먼저 예시 자막 몇 개로 요약 결과를 확인한 뒤, 데이터베이스개론에서 배울 ER 디자인을 활용해 영상과 요약 결과를 어떻게 저장할지 그려 보세요. 마지막으로 원문에 없는 내용이 생기지 않았는지 살펴보고, 사용 상황과 개선점을 기록하면 포트폴리오에도 도움이 돼요.",
+      "proposal": null,
+      "proposal_rejected": null,
+      "usage": {
+        "input_tokens": 11048,
+        "input_tokens_details": {
+          "cache_write_tokens": 30,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 30
+          },
+          "cached_tokens": 11015
+        },
+        "output_tokens": 137,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 11185
+      },
+      "model": "gpt-6.1-terra",
+      "latency_ms": 4237,
+      "system_prompt_chars": 17768
+    },
+    {
+      "scenario": "C2_ref_activity",
+      "persona": "grad",
+      "question": "이 활동은 구체적으로 어떻게 시작하면 돼요?",
+      "ref": {
+        "key": "3-1:toy",
+        "name": "토이 프로젝트"
+      },
+      "prefs": {
+        "liked": [],
+        "passed": []
+      },
+      "ok": true,
+      "answer": "영상 요약 서비스에서 사용 상황 하나를 정하고, 영상 한 편의 자막을 요약해 저장하는 작은 버전부터 시작해 보세요. 먼저 누가 어떤 요약을 필요로 하는지 한 문장으로 쓰고, 데이터베이스개론에서 배울 ER 디자인을 활용해 영상과 요약 결과의 관계를 그려 보세요. 그다음 자막 입력부터 요약 결과 저장까지 연결하고, 원문의 핵심 내용이 빠지지 않았는지 직접 확인해 보면 좋아요.",
+      "proposal": null,
+      "proposal_rejected": null,
+      "usage": {
+        "input_tokens": 11047,
+        "input_tokens_details": {
+          "cache_write_tokens": 30,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 30
+          },
+          "cached_tokens": 11014
+        },
+        "output_tokens": 127,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 11174
+      },
+      "model": "gpt-6.1-terra",
+      "latency_ms": 2666,
+      "system_prompt_chars": 17770
+    },
+    {
+      "scenario": "C3_with_pref",
+      "persona": "industry",
+      "question": "제가 관심 있다고 표시한 활동 위주로 남은 학기 비교과 계획을 말해 주세요.",
+      "ref": null,
+      "prefs": {
+        "liked": [
+          "논문 재현 스터디"
+        ],
+        "passed": [
+          "SKKU 해커톤"
+        ]
+      },
+      "ok": true,
+      "answer": "관심을 표시한 논문 재현 스터디를 중심으로, 토이 프로젝트와 연결해 학기마다 결과물을 쌓아 보세요. 3학년 1학기에는 영상 요약이나 비전 분야의 논문 한 편을 골라 공개 코드를 실행하고, 2학기에는 데이터나 조건을 조금 바꿔 결과를 비교해 보세요. 4학년 1학기에는 기계학습·신경망 학습과 연결해 재현 과정과 실패 원인을 기록하고, 2학기에는 그중 하나를 작은 서비스 기능으로 발전시켜 포트폴리오로 정리하면 좋아요. 해커톤은 넘긴 활동이니 우선순위에서 빼고, 아직 하지 않은 졸업요건인 인턴십을 병행할 시기도 함께 살펴보세요.",
+      "proposal": null,
+      "proposal_rejected": null,
+      "usage": {
+        "input_tokens": 11053,
+        "input_tokens_details": {
+          "cache_write_tokens": 11050,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 11050
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 327,
+        "output_tokens_details": {
+          "reasoning_tokens": 123
+        },
+        "total_tokens": 11380
+      },
+      "model": "gpt-6.1-terra",
+      "latency_ms": 5340,
+      "system_prompt_chars": 17781
+    },
+    {
+      "scenario": "C3_with_pref",
+      "persona": "grad",
+      "question": "제가 관심 있다고 표시한 활동 위주로 남은 학기 비교과 계획을 말해 주세요.",
+      "ref": null,
+      "prefs": {
+        "liked": [
+          "논문 재현 스터디"
+        ],
+        "passed": [
+          "SKKU 해커톤"
+        ]
+      },
+      "ok": true,
+      "answer": "관심을 표시한 논문 재현 스터디를 중심으로, 매 학기 작은 결과물을 남기는 계획을 추천해요. 3학년 1학기에는 관심 있는 영상 요약 논문 한 편을 골라 문제와 평가 방법을 정리하고, 2학기에는 공개 코드로 핵심 결과 하나를 재현해 보세요. 4학년 1학기에는 기계학습·신경망 학습을 바탕으로 실험 조건 하나를 바꿔 결과를 비교하고, 2학기에는 그 경험을 영상 인식이나 요약 서비스의 작은 기능으로 연결해 보세요. 각 단계에서 재현 과정과 한계를 기록하면 취업용 포트폴리오에도 활용하기 좋아요.",
+      "proposal": null,
+      "proposal_rejected": null,
+      "usage": {
+        "input_tokens": 11052,
+        "input_tokens_details": {
+          "cache_write_tokens": 11049,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 11049
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 281,
+        "output_tokens_details": {
+          "reasoning_tokens": 98
+        },
+        "total_tokens": 11333
+      },
+      "model": "gpt-6.1-terra",
+      "latency_ms": 4815,
+      "system_prompt_chars": 17783
+    },
+    {
+      "scenario": "C4_compare",
+      "persona": "industry",
+      "question": "해커톤이랑 학부연구생 중에 저한테 뭐가 더 맞아요?",
+      "ref": null,
+      "prefs": {
+        "liked": [],
+        "passed": []
+      },
+      "ok": true,
+      "answer": "지금은 해커톤이 더 잘 맞아요. 직접 문제를 정하고 짧은 기간에 작은 서비스를 완성해 볼 수 있어서, 제품을 만들고 바로 취업하고 싶은 관심과 잘 맞거든요. 반면 학부연구생은 연구 주제를 깊게 탐구하고 연구 경험을 쌓고 싶을 때 더 좋은 선택이에요. 해커톤에서 영상 요약 기능을 작게 만들어 보고, 문제를 고른 이유와 결과를 포트폴리오에 남겨 보세요.",
+      "proposal": null,
+      "proposal_rejected": null,
+      "usage": {
+        "input_tokens": 11043,
+        "input_tokens_details": {
+          "cache_write_tokens": 25,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 25
+          },
+          "cached_tokens": 11015
+        },
+        "output_tokens": 128,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 11171
+      },
+      "model": "gpt-6.1-terra",
+      "latency_ms": 2850,
+      "system_prompt_chars": 17768
+    },
+    {
+      "scenario": "C4_compare",
+      "persona": "grad",
+      "question": "해커톤이랑 학부연구생 중에 저한테 뭐가 더 맞아요?",
+      "ref": null,
+      "prefs": {
+        "liked": [],
+        "passed": []
+      },
+      "ok": true,
+      "answer": "후배에게는 학부연구생보다 해커톤이 더 잘 맞아 보여요. 직접 문제를 정하고 짧은 기간에 AI 서비스의 작은 버전을 완성해 볼 수 있어, 제품 기획과 취업에 관심 있는 방향과 잘 맞거든요. 반면 학부연구생은 연구 질문을 깊이 탐구하고 논문이나 실험 방법을 익혀 보고 싶을 때 좋은 선택이에요. 해커톤에서 영상 요약 기능 하나를 만들어 본 뒤, 기술 원리가 더 궁금해지면 학부연구생을 탐색해 봐도 좋아요.",
+      "proposal": null,
+      "proposal_rejected": null,
+      "usage": {
+        "input_tokens": 11042,
+        "input_tokens_details": {
+          "cache_write_tokens": 25,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 25
+          },
+          "cached_tokens": 11014
+        },
+        "output_tokens": 149,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 11191
+      },
+      "model": "gpt-6.1-terra",
+      "latency_ms": 3480,
+      "system_prompt_chars": 17770
+    }
+  ]
+}

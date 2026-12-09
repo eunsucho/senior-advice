@@ -1,0 +1,1027 @@
+{
+  "student": {
+    "id": "S2",
+    "note": "보안·대학원(G)·탐구형",
+    "ms": [
+      0,
+      4,
+      0,
+      4,
+      0
+    ],
+    "jg": [
+      0,
+      4,
+      0,
+      4,
+      4
+    ],
+    "scenes": [
+      "SC04",
+      "SC09"
+    ],
+    "roles": [
+      1,
+      1
+    ]
+  },
+  "result_code": "GS-XU",
+  "result": {
+    "appSum": -10,
+    "carSum": -10,
+    "app": "S",
+    "car": "G",
+    "appLevel": 3,
+    "carLevel": 3,
+    "type": "GS",
+    "field": "X",
+    "tags": [
+      "SW보안",
+      "시스템·네트워크보안"
+    ],
+    "role1": "U",
+    "role2": null,
+    "code": "GS-XU"
+  },
+  "terms": [
+    "3-1",
+    "3-2",
+    "4-1",
+    "4-2"
+  ],
+  "stages": [
+    {
+      "spec": {
+        "kind": "select"
+      },
+      "attempt": 1,
+      "ok": true,
+      "error": null,
+      "latency_ms": 26004,
+      "usage": [
+        {
+          "stage": "select",
+          "model": "gpt-6.1-terra",
+          "prompt_version": "v3.3",
+          "prompt_sha256": "8ed4317593a8be137252062716e9eaf5ce9cbe41f330edd8739541f54ecf6aec",
+          "few_shot_count": 1,
+          "usage": {
+            "input_tokens": 28503,
+            "input_tokens_details": {
+              "cache_write_tokens": 0,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 0
+              },
+              "cached_tokens": 28500
+            },
+            "output_tokens": 2208,
+            "output_tokens_details": {
+              "reasoning_tokens": 788
+            },
+            "total_tokens": 30711
+          },
+          "response_id": "resp_02ff7239a427fa5d016b14f3cc3f1c87d0abe7ef559df801a5",
+          "elapsed_ms": 26003,
+          "queue_wait_ms": 0,
+          "output_budget": 4500
+        }
+      ]
+    },
+    {
+      "spec": {
+        "kind": "plan",
+        "persona": "industry"
+      },
+      "attempt": 1,
+      "ok": true,
+      "error": null,
+      "latency_ms": 37486,
+      "usage": [
+        {
+          "stage": "plan",
+          "model": "gpt-6.1-terra",
+          "prompt_version": "v3.3",
+          "prompt_sha256": "e6cc744e4fb1989736e559a49a89c43761505926e12183befd23b6b60e2c107d",
+          "few_shot_count": 0,
+          "usage": {
+            "input_tokens": 7278,
+            "input_tokens_details": {
+              "cache_write_tokens": 7275,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 7275
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 1121,
+            "output_tokens_details": {
+              "reasoning_tokens": 711
+            },
+            "total_tokens": 8399
+          },
+          "response_id": "resp_0fd3d24cd8f6043b016b14f3fcb3cc87d09917895aa2493e3e",
+          "elapsed_ms": 14734,
+          "queue_wait_ms": 22750,
+          "output_budget": 3000
+        }
+      ]
+    },
+    {
+      "spec": {
+        "kind": "plan",
+        "persona": "grad"
+      },
+      "attempt": 1,
+      "ok": true,
+      "error": null,
+      "latency_ms": 30823,
+      "usage": [
+        {
+          "stage": "plan",
+          "model": "gpt-6.1-terra",
+          "prompt_version": "v3.3",
+          "prompt_sha256": "6b96ec47cae976769925eacea20b34d76486cb0953103acf23ee2bde501e6b64",
+          "few_shot_count": 0,
+          "usage": {
+            "input_tokens": 7286,
+            "input_tokens_details": {
+              "cache_write_tokens": 7283,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 7283
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 1124,
+            "output_tokens_details": {
+              "reasoning_tokens": 628
+            },
+            "total_tokens": 8410
+          },
+          "response_id": "resp_0f71daff12dd2f5b016b14f41ae74487d0a4e12ef85ff18553",
+          "elapsed_ms": 15135,
+          "queue_wait_ms": 15687,
+          "output_budget": 3000
+        }
+      ]
+    },
+    {
+      "spec": {
+        "kind": "explain",
+        "term": "3-1"
+      },
+      "attempt": 1,
+      "ok": true,
+      "error": null,
+      "latency_ms": 48426,
+      "usage": [
+        {
+          "stage": "explain",
+          "model": "gpt-6.1-terra",
+          "prompt_version": "v3.3",
+          "prompt_sha256": "c6ccfcda4684b30215591ce3373fab7629538c228d357c51572c4fbfaaeca270",
+          "few_shot_count": 0,
+          "usage": {
+            "input_tokens": 6326,
+            "input_tokens_details": {
+              "cache_write_tokens": 4437,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 4437
+              },
+              "cached_tokens": 1886
+            },
+            "output_tokens": 2839,
+            "output_tokens_details": {
+              "reasoning_tokens": 1069
+            },
+            "total_tokens": 9165
+          },
+          "response_id": "resp_09f039974d0a5fc9016b14f43758a487d09c5de31fc93fda3c",
+          "elapsed_ms": 35103,
+          "queue_wait_ms": 13322,
+          "output_budget": 6500
+        }
+      ]
+    },
+    {
+      "spec": {
+        "kind": "explain",
+        "term": "3-2"
+      },
+      "attempt": 1,
+      "ok": true,
+      "error": null,
+      "latency_ms": 60140,
+      "usage": [
+        {
+          "stage": "explain",
+          "model": "gpt-6.1-terra",
+          "prompt_version": "v3.3",
+          "prompt_sha256": "c6ccfcda4684b30215591ce3373fab7629538c228d357c51572c4fbfaaeca270",
+          "few_shot_count": 0,
+          "usage": {
+            "input_tokens": 7462,
+            "input_tokens_details": {
+              "cache_write_tokens": 7459,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 7459
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 2408,
+            "output_tokens_details": {
+              "reasoning_tokens": 957
+            },
+            "total_tokens": 9870
+          },
+          "response_id": "resp_02f2a924e9878a4e016b14f47a929c87d093a1b2e35780484e",
+          "elapsed_ms": 28446,
+          "queue_wait_ms": 31694,
+          "output_budget": 6500
+        }
+      ]
+    },
+    {
+      "spec": {
+        "kind": "explain",
+        "term": "4-1"
+      },
+      "attempt": 1,
+      "ok": true,
+      "error": null,
+      "latency_ms": 56312,
+      "usage": [
+        {
+          "stage": "explain",
+          "model": "gpt-6.1-terra",
+          "prompt_version": "v3.3",
+          "prompt_sha256": "c6ccfcda4684b30215591ce3373fab7629538c228d357c51572c4fbfaaeca270",
+          "few_shot_count": 0,
+          "usage": {
+            "input_tokens": 7460,
+            "input_tokens_details": {
+              "cache_write_tokens": 7457,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 7457
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 2561,
+            "output_tokens_details": {
+              "reasoning_tokens": 778
+            },
+            "total_tokens": 10021
+          },
+          "response_id": "resp_015402ae305e65f1016b14f4b1649c87d08f45602e62aa9a70",
+          "elapsed_ms": 29683,
+          "queue_wait_ms": 26629,
+          "output_budget": 6500
+        }
+      ]
+    },
+    {
+      "spec": {
+        "kind": "explain",
+        "term": "4-2"
+      },
+      "attempt": 1,
+      "ok": true,
+      "error": null,
+      "latency_ms": 51816,
+      "usage": [
+        {
+          "stage": "explain",
+          "model": "gpt-6.1-terra",
+          "prompt_version": "v3.3",
+          "prompt_sha256": "c6ccfcda4684b30215591ce3373fab7629538c228d357c51572c4fbfaaeca270",
+          "few_shot_count": 0,
+          "usage": {
+            "input_tokens": 6852,
+            "input_tokens_details": {
+              "cache_write_tokens": 6849,
+              "cache_write_tokens_details": {
+                "ttl_12h_tokens": 0,
+                "ttl_30m_tokens": 6849
+              },
+              "cached_tokens": 0
+            },
+            "output_tokens": 2357,
+            "output_tokens_details": {
+              "reasoning_tokens": 1069
+            },
+            "total_tokens": 9209
+          },
+          "response_id": "resp_03e937e339c0b5e4016b14f4e7903887d083214fe5c5fbb070",
+          "elapsed_ms": 27131,
+          "queue_wait_ms": 24685,
+          "output_budget": 6500
+        }
+      ]
+    }
+  ],
+  "activities_by_term": {
+    "3-1": {
+      "industry": [
+        {
+          "activity_id": "ACT_CTF",
+          "priority": "primary",
+          "purpose": "허가된 CTF 문제를 풀며 프로그래밍언어에서 익힌 자료형·제어 흐름을 이용해 입력에 따른 코드 동작과 취약 조건을 정리합니다.",
+          "evidence_refs": [
+            "scene.SC04",
+            "axis.approach",
+            "goal.industry"
+          ]
+        },
+        {
+          "activity_id": "ACT_PROJECT",
+          "priority": "optional",
+          "purpose": "파일 접근의 성공과 실패를 작은 화면에 표시하는 프로젝트에서 시스템프로그래밍실습의 파일 입출력과 운영체제의 보안 관리 개념을 연결해, 권한에 따른 오류 조건을 확인합니다.",
+          "evidence_refs": [
+            "role.U",
+            "scene.SC09",
+            "goal.industry"
+          ]
+        }
+      ],
+      "grad": [
+        {
+          "activity_id": "ACT_STUDY",
+          "priority": "primary",
+          "purpose": "프로그래밍언어의 자료형·제어 흐름을 바탕으로 같은 코드에 대한 가정을 달리하면 동작 분석의 결론이 어떻게 바뀌는지 스터디에서 비교합니다.",
+          "evidence_refs": [
+            "scene.SC04",
+            "axis.career",
+            "goal.grad"
+          ]
+        },
+        {
+          "activity_id": "ACT_PAPER",
+          "priority": "optional",
+          "purpose": "프로그램 분석 관련 논문을 읽으며 운영체제의 프로세스·메모리와 프로그래밍언어의 자료형 개념을 바탕으로, 분석이 전제한 실행 환경과 적용 범위를 정리하고 비교할 조건을 찾아봅니다.",
+          "evidence_refs": [
+            "scene.SC04",
+            "scene.SC09",
+            "goal.grad"
+          ]
+        }
+      ]
+    },
+    "3-2": {
+      "industry": [
+        {
+          "activity_id": "ACT_CTF",
+          "priority": "primary",
+          "purpose": "허가된 CTF 문제를 풀며 공격관점보안에서 익히는 취약 조건을 찾고, 정보보호개론의 보안 원리로 해당 조건을 어떻게 막을 수 있을지 정리합니다.",
+          "evidence_refs": [
+            "scene.SC04",
+            "axis.approach",
+            "goal.industry"
+          ]
+        }
+      ],
+      "grad": [
+        {
+          "activity_id": "ACT_PAPER",
+          "priority": "primary",
+          "purpose": "보안을위한소프트웨어분석의 정적·동적 분석과 관련된 논문을 읽고, 기법의 가정과 평가 조건을 정리합니다. 가능하다면 작은 범위에서 조건을 바꿔 발견 결과가 달라지는지도 비교합니다.",
+          "evidence_refs": [
+            "scene.SC04",
+            "axis.career",
+            "goal.grad"
+          ]
+        }
+      ]
+    },
+    "4-1": {
+      "industry": [
+        {
+          "activity_id": "ACT_CTF",
+          "priority": "primary",
+          "purpose": "소프트웨어해킹실습의 리버싱·취약점 분석과 보안을위한소프트웨어분석의 분석 관점을 허가된 CTF 문제에 적용해, 발견한 취약 조건과 가능한 방어 방법을 함께 정리합니다.",
+          "evidence_refs": [
+            "scene.SC04",
+            "axis.approach",
+            "goal.industry"
+          ]
+        },
+        {
+          "activity_id": "ACT_PROJECT",
+          "priority": "optional",
+          "purpose": "모바일앱프로그래밍실습의 Java 앱 구현과 UX 개념을 활용해 작은 화면을 만들고, 사용자 입력과 앱의 정상 동작을 기록해 봅니다.",
+          "evidence_refs": [
+            "role.U",
+            "completed.SWE2023",
+            "scene.SC09"
+          ]
+        }
+      ],
+      "grad": [
+        {
+          "activity_id": "ACT_PAPER",
+          "priority": "primary",
+          "purpose": "컴파일러와언어원론의 데이터·제어 흐름 분석과 관련된 논문을 읽고, 분석이 전제하는 조건과 관찰 가능한 범위를 비교해 소프트웨어해킹실습에서 다룬 취약점 분석과 연결합니다.",
+          "evidence_refs": [
+            "goal.grad",
+            "scene.SC04",
+            "axis.career"
+          ]
+        },
+        {
+          "activity_id": "ACT_CTF",
+          "priority": "optional",
+          "purpose": "시스템보안특론의 인증·접근 통제 개념을 허가된 CTF 문제에 적용하고, 방어 조건을 달리했을 때 어떤 공격 경로가 남는지 비교 질문과 검증 기준을 정리합니다.",
+          "evidence_refs": [
+            "scene.SC04",
+            "scene.SC09",
+            "goal.grad"
+          ]
+        }
+      ]
+    },
+    "4-2": {
+      "industry": [
+        {
+          "activity_id": "ACT_CTF",
+          "priority": "primary",
+          "purpose": "시스템보안특론의 인증·접근 통제와 공격·방어 개념을 허가된 CTF 문제에 대입해, 취약 조건과 대응 방법을 짧게 기록합니다.",
+          "evidence_refs": [
+            "scene.SC04",
+            "axis.approach",
+            "goal.industry"
+          ]
+        }
+      ],
+      "grad": [
+        {
+          "activity_id": "ACT_PAPER",
+          "priority": "primary",
+          "purpose": "소프트웨어보안을위한프로그램분석및컴파일러기술의 제어 흐름 무결성과 연결되는 논문을 읽고, 보호 대상과 공격자 가정에 따라 어떤 공격을 막는지 비교 기준을 정리합니다.",
+          "evidence_refs": [
+            "scene.SC04",
+            "goal.grad",
+            "axis.career"
+          ]
+        }
+      ]
+    }
+  },
+  "plan": {
+    "source": "ai",
+    "main": "grad",
+    "semesters": [
+      {
+        "term": "3-1",
+        "label": "3학년 1학기",
+        "title": "보안 기초를 다지는 학기",
+        "items": [
+          {
+            "kind": "course",
+            "id": "os",
+            "name": "운영체제",
+            "why": "프로세스·메모리와 보안 관리 개념을 통해 시스템 보호 기법의 작동 배경을 이해합니다. 악성 앱과 격리에 대한 관심을 바탕으로, 권한이나 격리 조건이 달라질 때 보호 결과가 어떻게 달라지는지 질문할 수 있습니다. 시스템프로그램과 컴퓨터구조 이수 내용 위에 운영체제 관점을 더해, 다음 학기에 보안 분석 기법의 가정과 적용 범위를 비교할 기반을 다집니다.",
+            "key": "3-1:os",
+            "tag": "교과",
+            "shared": true,
+            "whyNow": "시스템프로그램과 컴퓨터구조 이수 내용 위에 운영체제 관점을 더해, 다음 학기에 보안 분석 기법의 가정과 적용 범위를 비교할 기반을 다집니다."
+          },
+          {
+            "kind": "course",
+            "id": "sysprog_lab",
+            "name": "시스템프로그래밍실습",
+            "why": "파일 입출력과 프로세스 통신의 구현을 살피며 프로그램이 시스템과 상호작용하는 경로를 익힙니다. 시스템프로그램 이수와 코드 동작 분석에 대한 관심을 연결해, 분석 시 어떤 입출력이나 통신 조건을 고려해야 하는지 생각할 수 있습니다. 로드맵상 2-2 과목을 현재 3-1에 배치해 운영체제 개념을 구현과 연결하고, 다음 학기의 분석 기법 비교를 준비합니다.",
+            "prereqNotice": "교수님이 이 과목의 선이수과목으로 프로그래밍기초와실습(C), 공학컴퓨터프로그래밍(C++)를 안내하고 있어요. 수업을 따라가기 어렵다면 청강하거나 자습·전공 스터디로 보완해 보세요.",
+            "key": "3-1:sysprog_lab",
+            "tag": "교과",
+            "shared": true,
+            "whyNow": "로드맵상 2-2 과목을 현재 3-1에 배치해 운영체제 개념을 구현과 연결하고, 다음 학기의 분석 기법 비교를 준비합니다."
+          },
+          {
+            "kind": "course",
+            "id": "pl",
+            "name": "프로그래밍언어",
+            "why": "자료형과 제어 구조를 통해 프로그램 동작을 설명할 때 필요한 언어 개념을 익힙니다. Java 이수 경험과 프로그램 분석 관심을 연결해, 자료형이나 제어 흐름에 관한 가정이 분석 결과와 적용 범위에 어떤 차이를 만드는지 질문할 수 있습니다. 익숙한 언어 경험을 여러 언어의 개념으로 확장해, 다음 학기에 분석 기법의 가정과 적용 범위를 비교할 준비를 합니다.",
+            "prereqNotice": "교수님이 이 과목의 선이수과목으로 오토마타를 안내하고 있어요. 수업을 따라가기 어렵다면 청강하거나 자습·전공 스터디로 보완해 보세요.",
+            "key": "3-1:pl",
+            "tag": "교과",
+            "shared": true,
+            "whyNow": "익숙한 언어 경험을 여러 언어의 개념으로 확장해, 다음 학기에 분석 기법의 가정과 적용 범위를 비교할 준비를 합니다."
+          },
+          {
+            "kind": "activity",
+            "id": "ACT_STUDY",
+            "name": "전공 스터디",
+            "why": "프로그래밍언어의 자료형·제어 흐름을 바탕으로 같은 코드에 대한 가정을 달리하면 동작 분석의 결론이 어떻게 바뀌는지 스터디에서 비교합니다.",
+            "key": "3-1:ACT_STUDY",
+            "tag": "비교과",
+            "shared": false,
+            "alt": {
+              "kind": "activity",
+              "id": "ctf",
+              "name": "CTF · 버그바운티",
+              "why": "허가된 CTF 문제를 풀며 프로그래밍언어에서 익힌 자료형·제어 흐름을 이용해 입력에 따른 코드 동작과 취약 조건을 정리합니다."
+            }
+          },
+          {
+            "kind": "activity",
+            "id": "paper_repro",
+            "name": "논문 재현 스터디",
+            "why": "프로그램 분석 관련 논문을 읽으며 운영체제의 프로세스·메모리와 프로그래밍언어의 자료형 개념을 바탕으로, 분석이 전제한 실행 환경과 적용 범위를 정리하고 비교할 조건을 찾아봅니다.",
+            "key": "3-1:paper_repro",
+            "tag": "비교과",
+            "shared": false,
+            "alt": {
+              "kind": "activity",
+              "id": "toy",
+              "name": "토이 프로젝트",
+              "why": "파일 접근의 성공과 실패를 작은 화면에 표시하는 프로젝트에서 시스템프로그래밍실습의 파일 입출력과 운영체제의 보안 관리 개념을 연결해, 권한에 따른 오류 조건을 확인합니다."
+            }
+          }
+        ],
+        "summary": "이번 학기는 이수한 시스템 기초를 운영체제와 프로그램 동작의 이해로 연결해, 다음 학기의 보안 분석을 준비하는 단계입니다. 취업 관점에서는 허가된 CTF와 작은 화면 프로젝트로 보호 경계와 오류 조건을 살펴보고, 대학원 관점에서는 스터디와 논문 탐색을 통해 분석의 가정과 적용 범위를 비교합니다.",
+        "difference": "이번 학기의 세 교과는 두 관점에서 모두 같습니다. 공통으로 프로세스·메모리와 프로그램 동작의 기반을 다지되, 취업 관점은 실제 동작의 오류와 보호 경계 점검에, 대학원 관점은 분석 결과가 어떤 가정과 조건에서 달라지는지에 초점을 둡니다. 다음 학기에는 두 관점 모두 보안 원리와 공격 관점을 이어 가면서, 취업 관점은 통신 구조를, 대학원 관점은 분석 기법의 비교를 더합니다."
+      },
+      {
+        "term": "3-2",
+        "label": "3학년 2학기",
+        "title": "연구에 쓰는 이론을 쌓는 학기",
+        "items": [
+          {
+            "kind": "course",
+            "id": "infosec",
+            "name": "정보보호개론",
+            "why": "암호, 프로토콜과 소프트웨어 취약점을 보안의 공통 원리로 이해합니다. 악성 앱과 시스템 보안 관심에서 출발해, 보호 방식의 가정에 따라 어떤 경계가 지켜지는지 질문할 기반이 됩니다. 3-1에 계획한 운영체제 학습 위에 보안 원리를 더해, 4-1에서 공격·방어 기법을 비교할 때 기준으로 삼습니다.",
+            "key": "3-2:infosec",
+            "tag": "교과",
+            "shared": true,
+            "whyNow": "3-1에 계획한 운영체제 학습 위에 보안 원리를 더해, 4-1에서 공격·방어 기법을 비교할 때 기준으로 삼습니다."
+          },
+          {
+            "kind": "course",
+            "id": "offsec",
+            "name": "공격관점보안",
+            "why": "공격 조건과 실행 파일의 정적·동적 분석 관점을 익힙니다. 해킹 문제에서 관심을 가진 취약 조건을 바탕으로, 분석 방식과 입력 범위에 따라 발견되는 메모리 손상 조건이 어떻게 달라지는지 비교할 수 있습니다. 이수한 시스템프로그램과 3-1에 계획한 프로그램 동작 학습을 공격 관점으로 확장해, 4-1의 취약점 분석을 준비합니다.",
+            "key": "3-2:offsec",
+            "tag": "교과",
+            "shared": true,
+            "whyNow": "이수한 시스템프로그램과 3-1에 계획한 프로그램 동작 학습을 공격 관점으로 확장해, 4-1의 취약점 분석을 준비합니다."
+          },
+          {
+            "kind": "course",
+            "id": "swanal",
+            "name": "보안을위한소프트웨어분석",
+            "why": "정적·동적 프로그램 분석 기법의 원리와 장단점, 적용 범위를 비교합니다. 프로그램 분석에 대한 관심을 같은 코드에서 분석 기법의 가정에 따라 발견하거나 놓치는 취약 조건이 어떻게 달라지는지라는 질문으로 발전시킬 수 있습니다. 3-1의 프로그램 동작 기반을 바탕으로 분석 기법을 먼저 익혀 4-1의 데이터·제어 흐름 분석으로 연결합니다. 과목 코드는 확인 대기이며, 2026-2 GLS 목록에는 없어 계획상 배치와 실제 개설을 구분해 확인해야 합니다.",
+            "key": "3-2:swanal",
+            "tag": "교과",
+            "shared": false,
+            "whyNow": "3-1의 프로그램 동작 기반을 바탕으로 분석 기법을 먼저 익혀 4-1의 데이터·제어 흐름 분석으로 연결합니다. 과목 코드는 확인 대기이며, 2026-2 GLS 목록에는 없어 계획상 배치와 실제 개설을 구분해 확인해야 합니다.",
+            "alt": {
+              "kind": "course",
+              "id": "net",
+              "name": "컴퓨터네트워크개론",
+              "why": "컴퓨터 간 데이터 통신과 상위 계층 프로토콜의 구조를 익힙니다. 화면 개발 관심을 살리면서 앱이 데이터를 주고받는 상황의 통신 경계도 살펴볼 기반이 됩니다. 3-1의 시스템 기반을 통신으로 넓혀, 이번 학기의 보안 원리와 공격 조건을 이해하고 4-1의 모바일 앱 학습으로 이어갑니다."
+            }
+          },
+          {
+            "kind": "activity",
+            "id": "paper_repro",
+            "name": "논문 재현 스터디",
+            "why": "보안을위한소프트웨어분석의 정적·동적 분석과 관련된 논문을 읽고, 기법의 가정과 평가 조건을 정리합니다. 가능하다면 작은 범위에서 조건을 바꿔 발견 결과가 달라지는지도 비교합니다.",
+            "key": "3-2:paper_repro",
+            "tag": "비교과",
+            "shared": false,
+            "alt": {
+              "kind": "activity",
+              "id": "ctf",
+              "name": "CTF · 버그바운티",
+              "why": "허가된 CTF 문제를 풀며 공격관점보안에서 익히는 취약 조건을 찾고, 정보보호개론의 보안 원리로 해당 조건을 어떻게 막을 수 있을지 정리합니다."
+            }
+          }
+        ],
+        "offerNotice": true,
+        "summary": "3-2는 3-1에 계획한 운영체제·프로그램 동작 기반을 보안 분석으로 확장하고, 4-1의 취약점 분석을 준비하는 학기입니다. 산업 관점에서는 통신과 공격 조건을 익히며 CTF로 점검하고, 대학원 관점에서는 분석 기법의 가정과 적용 범위를 배우며 논문 읽기로 비교합니다.",
+        "difference": "두 관점 모두 정보보호개론과 공격관점보안을 선택했습니다. 산업 관점은 컴퓨터네트워크개론으로 통신 구조를 보완하고 보안을위한소프트웨어분석을 4-1에 배치한 반면, 대학원 관점은 분석 기법을 일찍 비교하기 위해 보안을위한소프트웨어분석을 3-2에 배치했습니다."
+      },
+      {
+        "term": "4-1",
+        "label": "4학년 1학기",
+        "title": "연구실을 직접 겪어 보는 학기",
+        "items": [
+          {
+            "kind": "course",
+            "id": "hacking",
+            "name": "소프트웨어해킹실습",
+            "why": "리버싱을 통한 바이너리 관찰과 취약점 분석·패치의 연결을 익힙니다. 해킹 대회 문제에 대한 관심을 분석 방법에 따라 어떤 취약 조건을 관찰할 수 있는지 비교하는 질문으로 발전시킬 수 있습니다. 3-2에 살펴본 프로그램 분석 기법을 바이너리와 취약점에 적용해 보고, 4-2의 코드 보호와 신뢰 실행 환경에서 보호 가정을 비교할 기반을 만듭니다.",
+            "key": "4-1:hacking",
+            "tag": "교과",
+            "shared": true,
+            "whyNow": "3-2에 살펴본 프로그램 분석 기법을 바이너리와 취약점에 적용해 보고, 4-2의 코드 보호와 신뢰 실행 환경에서 보호 가정을 비교할 기반을 만듭니다."
+          },
+          {
+            "kind": "course",
+            "id": "syssec",
+            "name": "시스템보안특론",
+            "why": "인증·접근 통제와 보안 설계 원리를 공격·방어 관점에서 익힙니다. 악성 앱과 시스템 보안에 대한 관심을 권한 제한 방식에 따라 어떤 공격 조건이 차단되거나 남는지 비교하는 질문으로 연결합니다. 3-2의 보안 원리와 분석 기법을 바탕으로 이번에는 방어 조건을 검토하고, 4-2에 신뢰 실행 환경의 보호 가정을 비교할 준비를 합니다.",
+            "key": "4-1:syssec",
+            "tag": "교과",
+            "shared": false,
+            "whyNow": "3-2의 보안 원리와 분석 기법을 바탕으로 이번에는 방어 조건을 검토하고, 4-2에 신뢰 실행 환경의 보호 가정을 비교할 준비를 합니다.",
+            "alt": {
+              "kind": "course",
+              "id": "swanal",
+              "name": "보안을위한소프트웨어분석",
+              "why": "정적·동적 프로그램 분석 기법과 각각의 장단점을 익혀 취약 조건을 살펴보는 기반을 마련합니다. 해킹 대회 문제에서 코드 동작과 취약 조건을 살펴보고 싶어 한 관심을 보안 개발의 오류 조건 점검으로 연결합니다. 3-2의 운영체제·보안 원리와 공격 관점에 분석 기법을 더해, 4-2에 계획한 공격·방어와 프로그램 보호 학습을 준비합니다."
+            }
+          },
+          {
+            "kind": "course",
+            "id": "compiler",
+            "name": "컴파일러와언어원론",
+            "why": "데이터 흐름·제어 흐름을 바탕으로 소스코드의 정적·동적 분석을 이해합니다. 프로그램 분석에 대한 관심을 분석 방식의 가정에 따라 어떤 코드 경로와 데이터 흐름을 관찰할 수 있는지 비교하는 데 활용할 수 있습니다. 3-2의 프로그램 분석 기법에 흐름 분석을 더해, 4-2의 코드 보호 기법을 살펴볼 기반을 넓힙니다. 안내된 선수과목은 프로그래밍언어(SWE3006)입니다.",
+            "key": "4-1:compiler",
+            "tag": "교과",
+            "shared": false,
+            "whyNow": "3-2의 프로그램 분석 기법에 흐름 분석을 더해, 4-2의 코드 보호 기법을 살펴볼 기반을 넓힙니다. 안내된 선수과목은 프로그래밍언어(SWE3006)입니다.",
+            "alt": {
+              "kind": "course",
+              "id": "mobile",
+              "name": "모바일앱프로그래밍실습",
+              "why": "Java 기반 모바일 앱 구현과 앱의 UX·통신 개념을 익힙니다. 이수한 JAVA프로그래밍실습을 화면 개발 관심에 연결하면서, 악성 앱에 관심을 둔 학생이 앱의 정상 동작을 이해할 기반을 쌓습니다. 3-2에서 살펴본 통신·보안 관점을 앱 구현에 대입하고, 4-2의 공격·방어 학습에서 생각해 볼 사용자 환경을 마련합니다."
+            }
+          },
+          {
+            "kind": "activity",
+            "id": "paper_repro",
+            "name": "논문 재현 스터디",
+            "why": "컴파일러와언어원론의 데이터·제어 흐름 분석과 관련된 논문을 읽고, 분석이 전제하는 조건과 관찰 가능한 범위를 비교해 소프트웨어해킹실습에서 다룬 취약점 분석과 연결합니다.",
+            "key": "4-1:paper_repro",
+            "tag": "비교과",
+            "shared": false,
+            "alt": {
+              "kind": "activity",
+              "id": "toy",
+              "name": "토이 프로젝트",
+              "why": "모바일앱프로그래밍실습의 Java 앱 구현과 UX 개념을 활용해 작은 화면을 만들고, 사용자 입력과 앱의 정상 동작을 기록해 봅니다."
+            }
+          },
+          {
+            "kind": "activity",
+            "id": "ctf",
+            "name": "CTF · 버그바운티",
+            "why": "시스템보안특론의 인증·접근 통제 개념을 허가된 CTF 문제에 적용하고, 방어 조건을 달리했을 때 어떤 공격 경로가 남는지 비교 질문과 검증 기준을 정리합니다.",
+            "key": "4-1:ctf",
+            "tag": "비교과",
+            "shared": true
+          }
+        ],
+        "offerNotice": true,
+        "summary": "4-1은 앞서 익힌 보안 원리와 분석 관점을 취약점의 관찰·검증으로 연결하고, 다음 학기의 보호 기법 탐구를 준비하는 시기입니다. 취업 관점에서는 분석과 패치에 모바일 앱 구현을 더하고 CTF와 작은 앱 프로젝트로 적용합니다. 대학원 관점에서는 취약점과 공격·방어를 분석 흐름과 연결하고 논문 비교로 검증 질문을 다듬습니다.",
+        "difference": "두 관점은 소프트웨어해킹실습에서 리버싱과 취약점 분석을 함께 다루지만, 취업 관점은 보호 경계를 점검하고 패치하는 데, 대학원 관점은 분석 방법과 방어 조건을 비교하는 데 초점을 둡니다. 보안을위한소프트웨어분석은 취업 관점에서 이번 학기, 대학원 관점에서 앞 학기에 배치했습니다. 시스템보안특론과 모바일앱프로그래밍실습은 각각 한 관점에서는 이번 학기, 다른 관점에서는 다음 학기에 배치했습니다."
+      },
+      {
+        "term": "4-2",
+        "label": "4학년 2학기",
+        "title": "연구 주제를 좁혀 보는 학기",
+        "items": [
+          {
+            "kind": "course",
+            "id": "proganal",
+            "name": "소프트웨어보안을위한프로그램분석및컴파일러기술",
+            "why": "프로그램 분석과 안전한 코드 변환, 제어 흐름 무결성의 보호 원리를 살펴봅니다. 해킹 문제에서 고른 프로그램 분석 관심을 바탕으로, 분석 가정에 따라 어떤 취약 조건을 찾거나 놓치는지 비교할 수 있습니다. 4-1의 데이터·제어 흐름 분석을 이어받아 마지막 학기에는 분석 결과를 이용한 코드 보호와 적용 범위를 검토합니다.",
+            "key": "4-2:proganal",
+            "tag": "교과",
+            "shared": true,
+            "whyNow": "4-1의 데이터·제어 흐름 분석을 이어받아 마지막 학기에는 분석 결과를 이용한 코드 보호와 적용 범위를 검토합니다."
+          },
+          {
+            "kind": "course",
+            "id": "privcomp",
+            "name": "AI및데이터기밀연산특론",
+            "why": "신뢰 실행 환경의 격리 메커니즘과 위협 모델, 관련 공격 기법을 살펴봅니다. 악성 앱과 시스템 권한에 대한 관심을 ‘어떤 공격자 권한을 가정할 때 격리가 유지되거나 우회되는가’라는 비교 질문으로 확장합니다. 앞 학기에 배치된 취약점 분석과 공격·방어를 바탕으로, 이번에는 민감한 데이터와 연산을 보호하는 가정까지 검토합니다.",
+            "key": "4-2:privcomp",
+            "tag": "교과",
+            "shared": false,
+            "whyNow": "앞 학기에 배치된 취약점 분석과 공격·방어를 바탕으로, 이번에는 민감한 데이터와 연산을 보호하는 가정까지 검토합니다.",
+            "alt": {
+              "kind": "course",
+              "id": "syssec",
+              "name": "시스템보안특론",
+              "why": "인증·접근 통제와 공격·방어의 기본 원리를 익혀 시스템의 보호 경계를 살펴봅니다. 해킹 대회 문제와 악성 앱 분석에 대한 관심을 취약 조건과 방어 방법을 점검하는 방향으로 연결합니다. 4-1에 배치된 프로그램 분석과 리버싱·패치를 바탕으로 마지막 학기에 공격·방어 관점을 넓힙니다."
+            }
+          },
+          {
+            "kind": "course",
+            "id": "mobile",
+            "name": "모바일앱프로그래밍실습",
+            "why": "안드로이드 앱의 구현, 화면 설계와 통신을 살펴봅니다. 이수한 JAVA프로그래밍실습과 화면 개발 관심을 살리면서, 악성 앱을 살펴볼 때 정상 앱의 어떤 동작과 비교할지 질문을 구체화할 수 있습니다. 앞 학기의 취약점·흐름 분석에 앱 구현 관점을 더하는 배치입니다. 산업 관점에서는 앞 학기에 둔 과목을 연구 관점에서는 마지막 학기에 살펴봅니다.",
+            "key": "4-2:mobile",
+            "tag": "교과",
+            "shared": false,
+            "whyNow": "앞 학기의 취약점·흐름 분석에 앱 구현 관점을 더하는 배치입니다. 산업 관점에서는 앞 학기에 둔 과목을 연구 관점에서는 마지막 학기에 살펴봅니다."
+          },
+          {
+            "kind": "activity",
+            "id": "paper_repro",
+            "name": "논문 재현 스터디",
+            "why": "소프트웨어보안을위한프로그램분석및컴파일러기술의 제어 흐름 무결성과 연결되는 논문을 읽고, 보호 대상과 공격자 가정에 따라 어떤 공격을 막는지 비교 기준을 정리합니다.",
+            "key": "4-2:paper_repro",
+            "tag": "비교과",
+            "shared": false,
+            "alt": {
+              "kind": "activity",
+              "id": "ctf",
+              "name": "CTF · 버그바운티",
+              "why": "시스템보안특론의 인증·접근 통제와 공격·방어 개념을 허가된 CTF 문제에 대입해, 취약 조건과 대응 방법을 짧게 기록합니다."
+            }
+          }
+        ],
+        "offerNotice": true,
+        "summary": "4-2는 앞 학기의 취약점·프로그램 분석을 보호 기법과 그 검증으로 확장하며 학습 흐름을 마무리하는 학기입니다. 산업 관점에서는 공격·방어와 프로그램 보호를 CTF 연습으로 연결하고, 연구 관점에서는 코드 보호와 격리의 가정을 살펴보며 논문 읽기로 비교 기준을 구체화합니다.",
+        "difference": "두 관점 모두 프로그램 분석과 컴파일러 기반 보안을 이번 학기에 배치했습니다. 산업 관점은 시스템보안특론을 함께 두어 공격·방어에 집중하고, 연구 관점은 기밀연산과 모바일 앱 구현을 더해 보호 가정과 관찰 대상을 넓힙니다. 시스템보안특론은 연구 관점에서, 모바일앱프로그래밍실습은 산업 관점에서 앞 학기에 배치되어 시점도 다릅니다."
+      }
+    ]
+  },
+  "chats": [
+    {
+      "scenario": "C1_no_pref",
+      "persona": "industry",
+      "question": "이번 학기에 어떤 비교과 활동부터 시작하면 좋을까요?",
+      "ref": null,
+      "prefs": {
+        "liked": [],
+        "passed": []
+      },
+      "ok": true,
+      "answer": "이번 학기에는 논문 재현 스터디부터 시작해 보세요. 운영체제와 프로그래밍언어를 배우면서 프로그램 분석 논문 한 편의 실행 환경과 분석 조건을 정리하면, 관심 있는 보안 연구를 구체적으로 경험할 수 있어요. 처음부터 전체를 재현하기보다 작은 실험 하나를 목표로 잡고, 중간 결과와 막힌 점을 짧게 발표하거나 글로 남겨 보세요.",
+      "proposal": null,
+      "proposal_rejected": null,
+      "usage": {
+        "input_tokens": 12558,
+        "input_tokens_details": {
+          "cache_write_tokens": 12555,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 12555
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 144,
+        "output_tokens_details": {
+          "reasoning_tokens": 27
+        },
+        "total_tokens": 12702
+      },
+      "model": "gpt-6.1-terra",
+      "latency_ms": 4472,
+      "system_prompt_chars": 20155
+    },
+    {
+      "scenario": "C1_no_pref",
+      "persona": "grad",
+      "question": "이번 학기에 어떤 비교과 활동부터 시작하면 좋을까요?",
+      "ref": null,
+      "prefs": {
+        "liked": [],
+        "passed": []
+      },
+      "ok": true,
+      "answer": "이번 학기에는 논문 재현 스터디부터 시작해 보세요. 운영체제와 프로그래밍언어에서 배우는 개념을 바탕으로 프로그램 분석 논문의 실행 환경과 분석 조건을 정리하면, 보안 연구에 필요한 기초를 쌓을 수 있어요. 처음부터 논문 전체를 재현하기보다 작은 실험 하나를 따라 해 보고, 중간 결과를 짧게 기록하거나 발표해 보세요.",
+      "proposal": null,
+      "proposal_rejected": null,
+      "usage": {
+        "input_tokens": 12557,
+        "input_tokens_details": {
+          "cache_write_tokens": 12554,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 12554
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 113,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 12670
+      },
+      "model": "gpt-6.1-terra",
+      "latency_ms": 2855,
+      "system_prompt_chars": 20157
+    },
+    {
+      "scenario": "C2_ref_activity",
+      "persona": "industry",
+      "question": "이 활동은 구체적으로 어떻게 시작하면 돼요?",
+      "ref": {
+        "key": "3-1:ACT_STUDY",
+        "name": "전공 스터디"
+      },
+      "prefs": {
+        "liked": [],
+        "passed": []
+      },
+      "ok": true,
+      "answer": "전공 스터디는 프로그래밍언어에서 배우는 자료형이나 제어 흐름을 주제로, 같은 코드를 함께 분석하는 것부터 시작하면 좋아요. 예를 들어 정수 자료형이 다른 두 코드의 계산 결과를 비교하고, 각자 예상한 결과와 실제 결과가 다른 이유를 정리해 보세요. 매주 작은 코드 하나씩 다루고 분석 과정을 짧은 글이나 발표 자료로 남기면 나중에 프로그램 분석 연구를 준비할 때도 도움이 돼요.",
+      "proposal": null,
+      "proposal_rejected": null,
+      "usage": {
+        "input_tokens": 12575,
+        "input_tokens_details": {
+          "cache_write_tokens": 35,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 35
+          },
+          "cached_tokens": 12537
+        },
+        "output_tokens": 129,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 12704
+      },
+      "model": "gpt-6.1-terra",
+      "latency_ms": 3386,
+      "system_prompt_chars": 20155
+    },
+    {
+      "scenario": "C2_ref_activity",
+      "persona": "grad",
+      "question": "이 활동은 구체적으로 어떻게 시작하면 돼요?",
+      "ref": {
+        "key": "3-1:ACT_STUDY",
+        "name": "전공 스터디"
+      },
+      "prefs": {
+        "liked": [],
+        "passed": []
+      },
+      "ok": true,
+      "answer": "전공 스터디는 이번 학기 프로그래밍언어에서 배우는 자료형이나 제어 흐름을 주제로, 작은 코드 하나를 함께 분석하는 것부터 시작해 보세요. 예를 들어 같은 코드에서 변수의 자료형을 바꾸면 실행 결과가 어떻게 달라지는지 각자 예상하고 직접 확인한 뒤, 차이가 생긴 이유를 정리하면 돼요. 매주 한 사람이 코드와 질문을 준비하고, 논의한 내용과 남은 의문을 짧게 기록해 공유하면 나중에 프로그램 분석 논문을 읽을 때도 도움이 돼요.",
+      "proposal": null,
+      "proposal_rejected": null,
+      "usage": {
+        "input_tokens": 12574,
+        "input_tokens_details": {
+          "cache_write_tokens": 35,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 35
+          },
+          "cached_tokens": 12536
+        },
+        "output_tokens": 147,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 12721
+      },
+      "model": "gpt-6.1-terra",
+      "latency_ms": 3095,
+      "system_prompt_chars": 20157
+    },
+    {
+      "scenario": "C3_with_pref",
+      "persona": "industry",
+      "question": "제가 관심 있다고 표시한 활동 위주로 남은 학기 비교과 계획을 말해 주세요.",
+      "ref": null,
+      "prefs": {
+        "liked": [
+          "논문 재현 스터디"
+        ],
+        "passed": [
+          "SKKU 해커톤"
+        ]
+      },
+      "ok": true,
+      "answer": "관심을 표시한 논문 재현 스터디를 중심으로 매 학기 연구 경험을 쌓는 계획을 추천해요. 3학년 1학기에는 프로그램 분석 논문의 실행 환경과 가정을 정리하고, 2학기에는 정적·동적 분석 논문의 평가 조건을 비교하며 작은 범위부터 재현해 보세요. 4학년 1학기에는 흐름 분석 논문을 취약점 분석과 연결하고 허가된 CTF 문제로 관찰을 보완하면서, 졸업요건인 교내 연구실 6개월 인턴십도 함께 알아보세요. 4학년 2학기에는 코드 보호 관련 논문으로 관심 주제를 좁히고, 매 학기 재현 과정과 중간 결과를 글이나 발표로 남기면 대학원 연구 준비에도 도움이 돼요.",
+      "proposal": null,
+      "proposal_rejected": null,
+      "usage": {
+        "input_tokens": 12575,
+        "input_tokens_details": {
+          "cache_write_tokens": 12572,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 12572
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 293,
+        "output_tokens_details": {
+          "reasoning_tokens": 86
+        },
+        "total_tokens": 12868
+      },
+      "model": "gpt-6.1-terra",
+      "latency_ms": 4866,
+      "system_prompt_chars": 20168
+    },
+    {
+      "scenario": "C3_with_pref",
+      "persona": "grad",
+      "question": "제가 관심 있다고 표시한 활동 위주로 남은 학기 비교과 계획을 말해 주세요.",
+      "ref": null,
+      "prefs": {
+        "liked": [
+          "논문 재현 스터디"
+        ],
+        "passed": [
+          "SKKU 해커톤"
+        ]
+      },
+      "ok": true,
+      "answer": "관심 있다고 표시한 논문 재현 스터디를 매 학기 중심에 두고, 보안 연구 주제를 조금씩 좁혀 가면 좋아요. 3학년 1학기에는 프로그램 분석 논문의 실행 환경과 가정을 정리하고, 2학기에는 정적·동적 분석 논문을 골라 작은 조건을 바꿔 결과를 비교해 보세요. 4학년 1학기에는 재현 결과를 발표나 글로 정리하면서 CTF 문제에도 분석 관점을 적용하고, 교내 연구실에서 6개월간 참여하는 인턴십도 알아보세요. 4학년 2학기에는 코드 보호 관련 논문으로 관심 주제를 좁히고, 아직 안 한 산학협력프로젝트도 졸업 계획에 함께 반영하면 좋아요.",
+      "proposal": null,
+      "proposal_rejected": null,
+      "usage": {
+        "input_tokens": 12574,
+        "input_tokens_details": {
+          "cache_write_tokens": 12571,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 12571
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 282,
+        "output_tokens_details": {
+          "reasoning_tokens": 82
+        },
+        "total_tokens": 12856
+      },
+      "model": "gpt-6.1-terra",
+      "latency_ms": 4205,
+      "system_prompt_chars": 20170
+    },
+    {
+      "scenario": "C4_compare",
+      "persona": "industry",
+      "question": "해커톤이랑 학부연구생 중에 저한테 뭐가 더 맞아요?",
+      "ref": null,
+      "prefs": {
+        "liked": [],
+        "passed": []
+      },
+      "ok": true,
+      "answer": "후배님에게는 해커톤보다 학부연구생이 더 잘 맞아요. 보안 대학원 진학을 목표로 하고 있고, 주어진 문제를 오래 붙잡으며 실험·검증하는 걸 선호하니까요. 연구실에서 과제를 맡아 논문을 읽고 결과를 재현해 보면서 중간 결과도 글이나 발표로 남기면 대학원 준비에 도움이 돼요. 해커톤은 짧은 기간에 팀으로 화면 개발을 경험해 보고 싶을 때 보완 활동으로 추천해요.",
+      "proposal": null,
+      "proposal_rejected": null,
+      "usage": {
+        "input_tokens": 12565,
+        "input_tokens_details": {
+          "cache_write_tokens": 25,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 25
+          },
+          "cached_tokens": 12537
+        },
+        "output_tokens": 178,
+        "output_tokens_details": {
+          "reasoning_tokens": 37
+        },
+        "total_tokens": 12743
+      },
+      "model": "gpt-6.1-terra",
+      "latency_ms": 3236,
+      "system_prompt_chars": 20155
+    },
+    {
+      "scenario": "C4_compare",
+      "persona": "grad",
+      "question": "해커톤이랑 학부연구생 중에 저한테 뭐가 더 맞아요?",
+      "ref": null,
+      "prefs": {
+        "liked": [],
+        "passed": []
+      },
+      "ok": true,
+      "answer": "지금 관심사와 대학원 진학 목표를 보면 학부연구생이 더 잘 맞아요. 보안 연구실에서 주어진 문제를 실험하고 분석하면 한 문제를 깊게 파는 성향을 살리면서 논문 연구 과정도 경험할 수 있어요. 해커톤은 짧은 기간에 팀과 결과물을 만드는 경험에 좋으니, 화면 개발과 협업을 경험하고 싶을 때 참여해 보세요. 학부연구생을 한다면 중간 실험 결과도 짧게 기록하고 발표해 보길 추천해요.",
+      "proposal": null,
+      "proposal_rejected": null,
+      "usage": {
+        "input_tokens": 12564,
+        "input_tokens_details": {
+          "cache_write_tokens": 25,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 25
+          },
+          "cached_tokens": 12536
+        },
+        "output_tokens": 140,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 12704
+      },
+      "model": "gpt-6.1-terra",
+      "latency_ms": 3091,
+      "system_prompt_chars": 20157
+    }
+  ]
+}
