@@ -1,3 +1,4 @@
+import { ACTIVITY_PROGRAMS } from '../data/activityCatalog';
 import { describe, expect, it } from 'vitest';
 import { OFFER_UNCERTAIN_NOTICE, buildSeniorPlan, getGraduationRequirement, graduationProgress, prereqNoticeText, recommendActivities, recommendCourses, planTerms, swapCandidates } from './plan';
 import { COURSES, COURSE_BY_ID } from '../data/catalog';
@@ -48,7 +49,17 @@ describe('buildSeniorPlan', () => {
     const r = result([0, 4, 0, 4, 0], [0, 4, 0, 4, 4], ['SC01', 'SC06'], [2, 2]);
     const plan = buildSeniorPlan(r, TAKEN, P, recommendCourses(r, TAKEN, P));
     expect(plan.main).toBe('grad');
-    expect(plan.semesters[2].items.some((i) => i.id === 'intern_lab')).toBe(true);
+    const activities = plan.semesters
+      .flatMap(s => s.items)
+      .filter(i => i.kind === 'activity');
+
+    expect(activities.length).toBeGreaterThan(0);
+
+    for (const item of activities) {
+      const program = ACTIVITY_PROGRAMS.find(p => p.program_id === item.id);
+      expect(program).toBeDefined();
+      expect(program?.grad_weight).toBe(3);
+    }
   });
   it('5학년 이상은 한 학기', () => {
     expect(planTerms({ entryYear: 21, grade: 5, semester: 1 })).toEqual(['4-2']);

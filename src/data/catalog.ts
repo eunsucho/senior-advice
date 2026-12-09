@@ -1,8 +1,9 @@
 // 과목·비교과 카탈로그.
 // 과목(COURSES)은 백엔드가 수집한 2026 로드맵 76과목이다 (catalog.generated.json).
-// 비교과(ACTIVITIES)는 아직 예시 데이터예요.
+// 비교과(ACTIVITIES)는 Supabase 기반 실제 프로그램 사례다.
 import type { Field } from './survey';
 import generated from './catalog.generated.json';
+import { ACTIVITY_PROGRAMS } from './activityCatalog';
 import { getGraduationRequirement } from './graduation';
 
 export type Category = '전공코어 기초필수' | '전공코어' | '전공심화' | '전공실험' | '학석공통' | '프로젝트' | '창업' | '교양';
@@ -84,14 +85,13 @@ export function gradReqFor(entryYear: number): GradReq {
 export const GRAD_REQ: GradReq = gradReqFor(24);
 
 /** 비교과 종류. 하나만 고른다 (필터 · 썸네일 기준) */
-export type ActCat = 'contest' | 'project' | 'intern' | 'industry' | 'club' | 'research';
+export type ActCat = 'project' | 'intern' | 'industry' | 'jobfair' | 'research';
 export const ACT_CATS: { id: ActCat; name: string }[] = [
-  { id: 'contest', name: '대회' },
-  { id: 'project', name: '프로젝트' },
-  { id: 'intern', name: '인턴십' },
-  { id: 'industry', name: '산학협력' },
-  { id: 'club', name: '동아리·스터디' },
-  { id: 'research', name: '논문·연구' },
+  { id: 'project', name: '학생 프로젝트·대회' },
+  { id: 'industry', name: '기업 연계 프로젝트·대회' },
+  { id: 'intern', name: '기업 인턴십' },
+  { id: 'jobfair', name: '잡페어·취업 행사' },
+  { id: 'research', name: '연구 활동' },
 ];
 /** 비교과 태그. 한 활동에 여러 개 달 수 있다. '모집 중'은 마감일로 계산하므로 손으로 달지 않는다 */
 export const ACT_TAGS = ['정기 행사', '상시', '방학', '팀', '혼자 가능', '온라인', '첫 도전', '졸업 요건'] as const;
@@ -118,25 +118,35 @@ export interface Activity {
   deadline?: string;
 }
 
-export const ACTIVITIES: Activity[] = [
-  { id: 'intern_co', name: '방학 현장실습', cat: 'intern', tags: ['방학', '졸업 요건'], kind: '인턴십 · 졸업 요건', jg: 'J', when: '방학 · 4주 이상', why: '현업을 겪고 졸업 요건인 인턴십도 채울 수 있어요.', vacation: true },
-  { id: 'intern_lab', name: '학부연구생', cat: 'intern', tags: ['졸업 요건'], kind: '인턴십 · 졸업 요건', jg: 'G', when: '학기 중 · 6개월', why: '논문이 만들어지는 과정을 옆에서 볼 수 있어요. 교내 연구실 6개월도 인턴십으로 인정돼요.' },
-  { id: 'sanhak_free', name: '산학협력프로젝트 (자유 주제)', cat: 'industry', tags: ['팀', '졸업 요건'], kind: '산학협력 · 졸업 요건', ms: 'M', when: '4학년 · 한 학기', why: '내가 찾은 문제를 기업과 함께 풀어 볼 수 있어요.' },
-  { id: 'sanhak_co', name: '산학협력프로젝트 (기업 과제)', cat: 'industry', tags: ['팀', '졸업 요건'], kind: '산학협력 · 졸업 요건', ms: 'S', when: '4학년 · 한 학기', why: '기업이 낸 요구사항을 실제로 구현해 볼 수 있어요.' },
-  { id: 'hackathon', name: 'SKKU 해커톤', cat: 'contest', tags: ['정기 행사', '팀', '첫 도전'], kind: '대회 · 주말 2일 · 팀', ms: 'M', jg: 'J', when: '학기 중', why: '짧게 끝까지 만들어 보는 경험을 할 수 있어요.' },
-  { id: 'sw_contest', name: '교내 SW 공모전', cat: 'contest', tags: ['정기 행사', '팀'], kind: '공모전 · 학기 중 · 팀', ms: 'M', jg: 'J', when: '학기 중', why: '주제를 내가 정해서 기간을 길게 두고 만들 수 있어요.' },
-  { id: 'startup', name: '창업 동아리 데모데이', cat: 'club', tags: ['정기 행사', '팀'], kind: '창업 · 학기 · 팀', ms: 'M', jg: 'J', when: '12월', why: '만든 걸 실제 사용자에게 보여 줄 수 있어요.' },
-  { id: 'toy', name: '토이 프로젝트', cat: 'project', tags: ['상시', '혼자 가능', '첫 도전'], kind: '프로젝트 · 혼자 가능', jg: 'J', when: '상시', why: '배운 걸 작은 서비스로 묶어 포트폴리오를 시작할 수 있어요.' },
-  { id: 'oss_contrib', name: '오픈소스 기여', cat: 'project', tags: ['상시', '혼자 가능', '온라인'], kind: '프로젝트 · 혼자 가능', ms: 'S', jg: 'J', when: '상시', why: '현업 코드에 내 기여를 남길 수 있어요. 협업 경험을 증명하는 확실한 기록이 돼요.', url: 'https://goodfirstissue.dev' },
-  { id: 'ai_comp', name: 'AI 경진대회 (데이콘·캐글)', cat: 'contest', tags: ['상시', '온라인', '혼자 가능'], kind: '대회 · 온라인', ms: 'S', field: 'A', when: '상시', why: '정해진 데이터로 모델 성능을 끝까지 올려 볼 수 있어요.', url: 'https://dacon.io' },
-  { id: 'ai_intro_comp', name: 'AI 입문 대회', cat: 'contest', tags: ['팀', '첫 도전'], kind: '대회 · 학기 중 · 팀', field: 'A', when: '학기 중', why: '부담 없는 규모로 첫 팀 작업을 해 볼 수 있어요.' },
-  { id: 'ctf', name: 'CTF · 버그바운티', cat: 'contest', tags: ['상시', '온라인'], kind: '대회 · 온라인', ms: 'S', field: 'X', when: '상시', why: '실제 취약점을 찾아 보며 실력을 증명할 수 있어요.', url: 'https://dreamhack.io' },
-  { id: 'icpc', name: '알고리즘 대회 (ICPC)', cat: 'contest', tags: ['정기 행사', '팀'], kind: '대회 · 팀', ms: 'S', when: '하반기', why: '어려운 문제를 버티는 집중력을 기를 수 있어요.', url: 'https://icpckorea.org' },
-  { id: 'research_club', name: '연구 동아리', cat: 'club', tags: ['팀', '첫 도전'], kind: '동아리 · 학기', ms: 'M', jg: 'G', when: '학기 중', why: '궁금한 질문을 연구 주제로 다듬어 볼 수 있어요.' },
-  { id: 'paper_repro', name: '논문 재현 스터디', cat: 'club', tags: ['팀'], kind: '스터디 · 학기', ms: 'S', jg: 'G', when: '학기 중', why: '논문 결과를 직접 재현하며 연구 방법을 익힐 수 있어요.' },
-  { id: 'paper_contest', name: '학부 논문 공모', cat: 'research', tags: ['정기 행사'], kind: '공모 · 학기', jg: 'G', when: '하반기', why: '내 연구를 글로 정리해 밖에 보여 줄 수 있어요.' },
-  { id: 'maker', name: '메이커톤 · IoT 작품', cat: 'contest', tags: ['팀', '첫 도전'], kind: '대회 · 팀', ms: 'M', field: 'S', when: '학기 중', why: '센서와 보드로 작품 하나를 완성해 볼 수 있어요.' },
-];
+const CATEGORY_MAP: Record<string, ActCat> = {
+  ACT_ACADEMIC_PROJECT: 'project',
+  ACT_INDUSTRY_PROJECT: 'industry',
+  ACT_INTERN: 'intern',
+  ACT_JOB_FAIR: 'jobfair',
+  ACT_RESEARCH: 'research',
+};
+
+export const ACTIVITIES: Activity[] = ACTIVITY_PROGRAMS.map(p => {
+  const tags: ActTag[] = [];
+
+  if (['team', 'both'].includes(p.participation_mode)) {
+    tags.push('팀');
+  }
+  if (['individual', 'both'].includes(p.participation_mode)) {
+    tags.push('혼자 가능');
+  }
+
+  return {
+    id: p.program_id,
+    name: p.name,
+    cat: CATEGORY_MAP[p.activity_type_id],
+    tags,
+    kind: p.description,
+    when: '과거 공고 사례',
+    why: p.description,
+    url: p.source_url ?? undefined,
+  };
+});
 
 /** 졸업 요건 비교과 — 이미 들은 과목 화면에서 함께 묻고, 비교과 화면에는 안 한 것만 보여 준다 */
 export const REQ_ACTS = [

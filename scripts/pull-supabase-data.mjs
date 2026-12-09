@@ -20,6 +20,8 @@ const TABLES = {
   courses: 'id',
   course_prerequisites: 'course_id,prereq_course_id',
   graduation_summary: 'entry_year_from',
+  activity_categories: 'activity_type_id',
+  activity_programs: 'program_id',
 };
 
 // numeric 열이 3.0 처럼 오면 3 으로 (백엔드 export_supabase.py 와 같은 규칙)

@@ -1,0 +1,42 @@
+{
+ "exported_from": "hpyjjdsvccxwgefklizj.supabase.co public.activity_categories",
+ "exported_at": "2026-12-09T08:55:46Z",
+ "row_count": 5,
+ "rows": [
+  {
+   "activity_type_id": "ACT_ACADEMIC_PROJECT",
+   "name": "학생 프로젝트·대회",
+   "description": "학생 중심 프로젝트 및 경진대회",
+   "industry_weight": 3,
+   "grad_weight": 3
+  },
+  {
+   "activity_type_id": "ACT_INDUSTRY_PROJECT",
+   "name": "기업 연계 프로젝트·대회",
+   "description": "기업 연계 과제 및 경진대회",
+   "industry_weight": 3,
+   "grad_weight": 2
+  },
+  {
+   "activity_type_id": "ACT_INTERN",
+   "name": "기업 인턴십",
+   "description": "기업 부서에서 수행하는 인턴십 및 현장실습",
+   "industry_weight": 3,
+   "grad_weight": 2
+  },
+  {
+   "activity_type_id": "ACT_JOB_FAIR",
+   "name": "잡페어·취업 행사",
+   "description": "채용설명회 및 취업 관련 행사",
+   "industry_weight": 3,
+   "grad_weight": 1
+  },
+  {
+   "activity_type_id": "ACT_RESEARCH",
+   "name": "연구 활동",
+   "description": "연구실 인턴십, 학부 연구 프로젝트 및 연구 세미나",
+   "industry_weight": 2,
+   "grad_weight": 3
+  }
+ ]
+}

@@ -14,8 +14,8 @@ describe('비교과 상담 제약 및 회귀 — ACT-R07~09', () => {
   const state: FactState = {
     profile: { entryYear: 24, grade: 3, semester: 2 },
     taken: ['ds', 'os'],
-    likedActs: ['toy'],
-    passedActs: ['sw_contest'],
+    likedActs: ['P09'],
+    passedActs: ['P08'],
     doneActs: [],
     courseReact: {},
     answers: emptyAnswers(),
@@ -84,7 +84,7 @@ describe('비교과 상담 제약 및 회귀 — ACT-R07~09', () => {
       expect(req.input[0].role).toBe('system');
       expect(system).toContain(prompt);
       expect(system).toContain(
-        '- 마음에 든 활동: 토이 프로젝트 / 넘긴 활동: 교내 SW 공모전 / 해 본 활동: 미입력'
+        '- 마음에 든 활동: 제26회 융합기초프로젝트 / 넘긴 활동: 서울 야간경제 활성화 해커톤 / 해 본 활동: 미입력'
       );
       expect(system).toContain(
         '좋아요는 추천 우선순위를 높이되 강제하지 않는다'

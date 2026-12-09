@@ -105,6 +105,35 @@ export function build() {
   const header = '// 자동 생성 파일 — 직접 고치지 않는다. node scripts/build-ai-data.mjs\n';
   const files = {};
 
+  const activityCatalog = json('src/data/activities.generated.json');
+  const categoryById = Object.fromEntries(
+    activityCatalog.categories.map(c => [c.activity_type_id, c])
+  );
+
+  const activities = activityCatalog.programs.map(p => ({
+    activity_id: p.program_id,
+    activity_type_id: p.activity_type_id,
+    name: p.name,
+    kind: categoryById[p.activity_type_id].name,
+    purpose: p.description,
+    eligibility: p.eligibility,
+    application_mode: p.application_mode,
+    participation_mode: p.participation_mode,
+    participation_detail: p.participation_detail,
+    industry_linked: p.industry_linked,
+    field_tags: p.field_tags,
+    deliverable: p.deliverable,
+    industry_weight: p.industry_weight,
+    grad_weight: p.grad_weight,
+    source_url: p.source_url,
+    posted_at: p.posted_at,
+  }));
+
+  files[`${SHARED}/ai/activities.mjs`] =
+    header +
+    `export const ACTIVITIES = ${JSON.stringify(activities, null, 2)};\n`;
+
+
   const prompts = {};
   for (const f of fs.readdirSync(R(SHARED, 'ai/prompts')).sort()) if (f.endsWith('.txt')) prompts[f.replace(/\.txt$/, '')] = fs.readFileSync(R(SHARED, 'ai/prompts', f), 'utf8');
   // 웹 채팅과 독립 AI 모듈이 같은 상담 범위 정책을 가장 먼저 읽는다.

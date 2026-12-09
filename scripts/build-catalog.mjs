@@ -17,6 +17,65 @@ const snap = (f) => {
 const coursesSnap = snap('supabase_courses.json');
 const prereqSnap = snap('supabase_course_prerequisites.json');
 const gradSnap = snap('supabase_graduation_summary.json');
+
+const activityCategories = snap('supabase_activity_categories.json').rows;
+const activityPrograms = snap('supabase_activity_programs.json').rows;
+
+const categoryIds = new Set(activityCategories.map(c => c.activity_type_id));
+const expectedCategories = [
+  'ACT_ACADEMIC_PROJECT',
+  'ACT_INDUSTRY_PROJECT',
+  'ACT_INTERN',
+  'ACT_JOB_FAIR',
+  'ACT_RESEARCH',
+];
+
+if (
+  activityCategories.length !== expectedCategories.length ||
+  !expectedCategories.every(id => categoryIds.has(id))
+) {
+  throw new Error('Invalid activity categories');
+}
+
+if (!activityPrograms.length) {
+  throw new Error('Empty activity catalog');
+}
+
+const programIds = new Set();
+const sourceUrls = new Set();
+
+for (const p of activityPrograms) {
+  if (!p.program_id || programIds.has(p.program_id)) {
+    throw new Error('Invalid or duplicate program ID');
+  }
+  if (!categoryIds.has(p.activity_type_id)) {
+    throw new Error('Invalid activity category: ' + p.program_id);
+  }
+  if (!p.source_url?.startsWith('https://') || sourceUrls.has(p.source_url)) {
+    throw new Error('Invalid or duplicate source URL: ' + p.program_id);
+  }
+  if (![1, 2, 3].includes(p.industry_weight) ||
+      ![1, 2, 3].includes(p.grad_weight)) {
+    throw new Error('Invalid activity weight: ' + p.program_id);
+  }
+
+  programIds.add(p.program_id);
+  sourceUrls.add(p.source_url);
+}
+
+fs.writeFileSync(
+  path.join(root, 'src/data/activities.generated.json'),
+  JSON.stringify({
+    categories: activityCategories,
+    programs: activityPrograms,
+  }, null, 2) + '\n'
+);
+
+console.log(
+  'Activity catalog: ' + activityCategories.length +
+  ' categories, ' + activityPrograms.length + ' programs'
+);
+
 // DB 의 빈 값(null)은 예전 입력 파일처럼 '' 로 다룬다
 const roadmap = coursesSnap.rows
   .filter((r) => r.roadmap_version === '2026')
