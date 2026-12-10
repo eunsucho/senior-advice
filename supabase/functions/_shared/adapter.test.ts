@@ -19,10 +19,10 @@ describe('toAiRecord (웹 v6 -> AI record)', () => {
     expect([...new Set(record.survey.scenes.map((x) => x.field))].sort()).toEqual([...new Set([st, ...record.survey.secondary_fields])].sort());
     expect(record.survey.scenes.map((x) => x.field)).toContain('E'); // SC07 (웹 S -> AI E)
   });
-  it('웹 장면 12개 모두 AI 태그에 대응된다 (장면 id 기준)', () => {
+  it('웹 키워드 모두 AI 태그에 대응된다 (AI 에 보내는 id 기준)', () => {
     for (const s of SCENES) {
-      expect(SCENE_TO_AI[s.id], s.id).toBeTruthy();
-      expect(AI_INTERESTS.tags[SCENE_TO_AI[s.id].tag as 'CV'], s.id).toBeTruthy();
+      expect(SCENE_TO_AI[s.aiId ?? s.id], s.id).toBeTruthy();
+      expect(AI_INTERESTS.tags[SCENE_TO_AI[s.aiId ?? s.id].tag as 'CV'], s.id).toBeTruthy();
     }
   });
   it('축 점수·선명도·직무·학기를 옮긴다', () => {
