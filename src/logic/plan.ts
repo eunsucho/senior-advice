@@ -1,3 +1,4 @@
+import { rankActivityPrograms } from '../data/activityRanking';
 // 규칙 엔진: 과목·활동을 고르고 학기에 배치한다. LLM은 여기서 고른 것만 설명한다.
 import { ACTIVITY_BY_ID, COURSES, COURSE_BY_ID, gradReqFor, type Activity, type Course, type Term } from '../data/catalog';
 import { getGraduationRequirement } from '../data/graduation';
@@ -116,15 +117,11 @@ export function gradStatus(takenIds: string[], entryYear = 24) {
 // ───────────────────────── 13 비교과 ─────────────────────────
 
 export function recommendActivities(r: Result, skip: string[] = [], n = 4): Activity[] {
-  const score = (a: Activity) =>
-    (a.ms === r.app ? 3 : a.ms ? -2 : 0) + (a.jg === r.car ? 3 : a.jg ? -3 : 0) + (a.field ? (a.field === r.field ? 4 : -9) : 0);
-  return Object.values(ACTIVITY_BY_ID)
-    .filter((a) => !a.kind.includes('졸업 요건') && !skip.includes(a.id))
-    .map((a) => ({ a, s: score(a) }))
-    .filter((x) => x.s > 0)
-    .sort((x, y) => y.s - x.s)
-    .slice(0, n)
-    .map((x) => x.a);
+  return rankActivityPrograms(
+    r.car === 'J' ? 'industry' : 'grad',
+    skip,
+    n,
+  ).map(p => ACTIVITY_BY_ID[p.program_id]);
 }
 
 /**
@@ -230,24 +227,21 @@ const actRef = (id: string): Ref => {
   return { kind: 'activity', id: a.id, name: a.name, why: a.why };
 };
 
-function activitySeq(r: Result, persona: Persona): { main: string; alt?: string }[] {
-  const entry =
-    r.field === 'A' ? 'ai_intro_comp' : r.field === 'X' ? 'ctf' : r.field === 'S' && r.app === 'M' ? 'maker' : r.app === 'M' ? 'hackathon' : 'oss_contrib';
-  const sanhak = r.app === 'M' ? 'sanhak_free' : 'sanhak_co';
-  if (persona === 'industry') {
-    return [
-      { main: entry },
-      { main: 'toy' },
-      { main: 'intern_co', alt: 'intern_lab' },
-      { main: sanhak },
-    ];
-  }
-  return [
-    { main: entry },
-    { main: r.app === 'M' ? 'research_club' : 'paper_repro' },
-    { main: 'intern_lab', alt: 'intern_co' },
-    { main: 'paper_contest' },
-  ];
+function activitySeq(
+  _r: Result,
+  persona: Persona,
+): { main: string; alt?: string }[] {
+  const primary = rankActivityPrograms(persona, [], 4);
+  const other = rankActivityPrograms(
+    persona === 'industry' ? 'grad' : 'industry',
+    primary.map(p => p.program_id),
+    4,
+  );
+
+  return primary.map((p, i) => ({
+    main: p.program_id,
+    alt: other[i]?.program_id,
+  }));
 }
 
 const FIRST = ['대학 공부에 적응하는 학기', '프로그래밍 기초를 다지는 학기', '전공 기초를 시작하는 학기', '전공 기초를 마무리하는 학기'];

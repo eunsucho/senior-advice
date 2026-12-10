@@ -1,8 +1,7 @@
 // AI 추천(Edge 단계 결과) -> 웹 SeniorPlan 변환. 순수 함수.
 // Edge 는 웹 slug 로 된 view 만 돌려준다. 여기서 두 선배의 경로를 하나의 학기 카드(공통/선배별/상대 선배 대안)로 합치고,
 // AI 출력에 없는 값(제목·개설 안내·선수과목 안내)은 코드로 계산한다.
-import { ACTIVITY_BY_ID, COURSE_BY_ID, COURSES, finishedReqs, gradReqFor, type ActCat, type Course } from '../data/catalog';
-import { getGraduationRequirement } from '../data/graduation';
+import { ACTIVITY_BY_ID, COURSE_BY_ID, COURSES, gradReqFor, type Course } from '../data/catalog';
 import type { Persona } from '../data/profiles';
 import { gradStatus, prereqNoticeText, semesterTitle, termIndex, termLabel, type CourseRec, type PlanItem, type PreStatus, type Ref, type SemesterPlan, type SeniorPlan } from './plan';
 import type { Result } from './scoring';
@@ -35,15 +34,7 @@ export interface AiStageViews {
   details: Record<string, ExplainView | undefined>;
 }
 
-/** AI 비교과 id -> 웹 비교과 slug. 대응이 없는 것(STUDY, SEMINAR, INTERN, TEAM)은 AI 이름·설명을 그대로 쓴다. */
-export const ACT_TO_WEB: Record<string, string> = {
-  ACT_HACK: 'hackathon',
-  ACT_OSS: 'oss_contrib',
-  ACT_PROJECT: 'toy',
-  ACT_CTF: 'ctf',
-  ACT_URP: 'intern_lab',
-  ACT_PAPER: 'paper_repro',
-};
+
 
 const trimEnd = (s: string) => s.replace(/\s+$/, '');
 
@@ -190,7 +181,6 @@ export function fillPath(path: PlanView, opts: { entryYear: number; taken: strin
 /** 이미 끝냈거나 별로라고 한 활동은 빼고, 다른 선배의 활동이 있으면 그걸로 채운다. 인턴십을 끝냈으면 AI 의 '인턴십 탐색'도 뺀다 */
 export function dropActs(plan: SeniorPlan, finished: string[], passed: string[]): SeniorPlan {
   const skip = new Set([...finished, ...passed]);
-  if (finished.some((id) => ACTIVITY_BY_ID[id]?.cat === 'intern')) skip.add('ACT_INTERN');
   return {
     ...plan,
     semesters: plan.semesters.map((s) => ({
@@ -207,7 +197,7 @@ export function dropActs(plan: SeniorPlan, finished: string[], passed: string[])
 }
 
 /** 학기마다 되풀이된 활동은 처음 것만 남기고, 아직 안 한 졸업 요건(인턴십·산학협력)이 없으면 넣는다. 하트를 누른 활동은 건드리지 않는다 */
-export function finishActs(plan: SeniorPlan, r: Pick<Result, 'app'>, opts: { entryYear: number; taken: string[]; doneActs: string[] }): SeniorPlan {
+export function finishActs(plan: SeniorPlan, _r: Pick<Result, 'app'>, _opts: { entryYear: number; taken: string[]; doneActs: string[] }): SeniorPlan {
   const seen = new Set<string>();
   const semesters = plan.semesters.map((s) => ({
     ...s,
@@ -218,25 +208,6 @@ export function finishActs(plan: SeniorPlan, r: Pick<Result, 'app'>, opts: { ent
       return true;
     }),
   }));
-  const doneCats = finishedReqs(opts.taken, opts.doneActs).map((id) => ACTIVITY_BY_ID[id].cat);
-  // 설명이 학기마다 따로 도착해도 자리가 옮겨 다니지 않게, 넣을 학기는 학기 순서로만 정한다
-  const add = (cat: ActCat, id: string, s: SemesterPlan | undefined) => {
-    const same = (i: PlanItem) => ACTIVITY_BY_ID[i.id]?.cat === cat;
-    if (!s || doneCats.includes(cat) || semesters.some((x) => x.items.some((i) => same(i) && i.liked))) return;
-    // 같은 활동·학기라면 AI가 쓴 교과와의 연결 이유를 보존한다.
-    // 학기가 바뀌면 예전 교과를 전제로 한 설명을 옮기지 않는다.
-    const existing = plan.semesters.find((x) => x.term === s.term)?.items.find((i) => i.kind === 'activity' && i.id === id);
-    for (const x of semesters) x.items = x.items.filter((i) => !same(i));
-    const acts = (x: SemesterPlan) => x.items.filter((i) => i.kind === 'activity').length;
-    const a = ACTIVITY_BY_ID[id];
-    const item: PlanItem = existing ?? { kind: 'activity', id, name: a.name, why: a.why, key: `${s.term}:${id}`, tag: '비교과', shared: false };
-    const free = s.items.map((i) => i.kind === 'activity' && !i.liked && !ACTIVITY_BY_ID[i.id]?.tags.includes('졸업 요건')).lastIndexOf(true);
-    if (acts(s) >= 2 && free >= 0) s.items[free] = item;
-    else s.items.push(item);
-  };
-  const early = semesters.length > 1 ? semesters.slice(0, -1) : semesters;
-  add('industry', r.app === 'M' ? 'sanhak_free' : 'sanhak_co', semesters.find((s) => s.term.startsWith('4')));
-  if (getGraduationRequirement(opts.entryYear)?.internshipRequired) add('intern', plan.main === 'industry' ? 'intern_co' : 'intern_lab', early.filter((s) => !s.term.startsWith('4')).pop() ?? early[0]);
   return { ...plan, semesters };
 }
 
@@ -259,7 +230,7 @@ export function buildAiSeniorPlan(r: Result, taken: string[], views: AiStageView
     return { kind: 'course', id, name: c?.name ?? id, why: why(p, id, term), ...(miss.length ? { prereqNotice: prereqNoticeText(miss) } : {}) };
   };
   const actRef = (a: ActView): Ref => {
-    const webId = ACT_TO_WEB[a.id] ?? a.id;
+    const webId = a.id;
     return { kind: 'activity', id: webId, name: ACTIVITY_BY_ID[webId]?.name ?? a.name, why: a.purpose };
   };
 

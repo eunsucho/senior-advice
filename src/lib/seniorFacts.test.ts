@@ -27,19 +27,19 @@ describe('비교과 상담 입력 — ACT-R01/R02', () => {
     expect(prompt).toContain('마음에 든 과목: 데이터베이스개론');
   });
   it('R01: 선호·비선호·실제 경험을 서로 다른 항목으로 전달한다', () => {
-    expect(facts({ likedActs: ['toy'], passedActs: ['sw_contest'], doneActs: ['hackathon'] }))
-      .toBe('- 마음에 든 활동: 토이 프로젝트 / 넘긴 활동: 교내 SW 공모전 / 해 본 활동: SKKU 해커톤');
+    expect(facts({ likedActs: ['P09'], passedActs: ['P08'], doneActs: ['P01'] }))
+      .toBe('- 마음에 든 활동: 제26회 융합기초프로젝트 / 넘긴 활동: 서울 야간경제 활성화 해커톤 / 해 본 활동: 성균관대 × 한양대 CSE 교류전');
   });
   it('R02: 세 배열이 모두 비어 있으면 각 정보를 미입력으로 표현한다', () => {
     expect(facts()).toBe('- 마음에 든 활동: 미입력 / 넘긴 활동: 미입력 / 해 본 활동: 미입력');
   });
   it('R02: 좋아요·별로예요 기록이 있어도 경험 미입력을 경험 없음으로 표현하지 않는다', () => {
-    expect(facts({ likedActs: ['toy'], passedActs: ['sw_contest'] }))
-      .toBe('- 마음에 든 활동: 토이 프로젝트 / 넘긴 활동: 교내 SW 공모전 / 해 본 활동: 미입력');
+    expect(facts({ likedActs: ['P09'], passedActs: ['P08'] }))
+      .toBe('- 마음에 든 활동: 제26회 융합기초프로젝트 / 넘긴 활동: 서울 야간경제 활성화 해커톤 / 해 본 활동: 미입력');
   });
   it('R02: 경험 기록이 있어도 선호·비선호 미입력을 유지한다', () => {
-    expect(facts({ doneActs: ['hackathon'] }))
-      .toBe('- 마음에 든 활동: 미입력 / 넘긴 활동: 미입력 / 해 본 활동: SKKU 해커톤');
+    expect(facts({ doneActs: ['P01'] }))
+      .toBe('- 마음에 든 활동: 미입력 / 넘긴 활동: 미입력 / 해 본 활동: 성균관대 × 한양대 CSE 교류전');
   });
 });
 
@@ -47,8 +47,8 @@ describe('비교과 상담 정책 — ACT-R03~06', () => {
   const state: FactState = {
     profile: { entryYear: 24, grade: 3, semester: 2 },
     taken: ['ds', 'os'],
-    likedActs: ['toy'],
-    passedActs: ['sw_contest'],
+    likedActs: ['P09'],
+    passedActs: ['P08'],
     doneActs: [],
     courseReact: {},
     answers: emptyAnswers(),

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ACT_TO_WEB, buildAiSeniorPlan, dropActs, extendPath, fillPath, finishActs, finishPath, mergeAiPlan, type AiStageViews, type ExplainView, type PlanView } from './aiPlan';
+import { buildAiSeniorPlan, dropActs, extendPath, fillPath, finishActs, finishPath, mergeAiPlan, type AiStageViews, type ExplainView, type PlanView } from './aiPlan';
 import { ACTIVITY_BY_ID, COURSE_BY_ID } from '../data/catalog';
 import { computeResult, emptyAnswers } from './scoring';
 import { gradStatus, prereqNoticeText, recommendationTerms } from './plan';
@@ -43,7 +43,7 @@ describe('buildAiSeniorPlan', () => {
     select: sel,
     paths: { industry: pv('industry', ind), grad: pv('grad', grad) },
     details: {
-      '3-1': detail('3-1', [reason('industry', 'db'), reason('industry', 'web'), reason('grad', 'db'), reason('grad', 'ml')], ['ACT_HACK', 'ACT_STUDY'], ['ACT_HACK', 'ACT_PAPER']),
+      '3-1': detail('3-1', [reason('industry', 'db'), reason('industry', 'web'), reason('grad', 'db'), reason('grad', 'ml')], ['P01', 'P09'], ['P01', 'P17']),
     },
   };
   const plan = buildAiSeniorPlan(result('J'), ['ds'], views);
@@ -79,12 +79,11 @@ describe('buildAiSeniorPlan', () => {
     expect(s.otherOnly?.map((x) => x.id)).toEqual(['prob']);
     expect(plan.semesters[3].items.find((i) => i.id === 'capstone')).toBeTruthy();
   });
-  it('비교과: 같은 활동은 공통, AI 활동 id 는 웹 slug 로 바뀌고 대응 없는 것은 AI 이름을 쓴다', () => {
+  it('비교과: 실제 프로그램 ID를 유지하고 공통 활동과 대안을 구분한다', () => {
     const acts = plan.semesters[0].items.filter((i) => i.tag === '비교과');
-    expect(ACT_TO_WEB.ACT_HACK).toBe('hackathon');
-    expect(acts[0]).toMatchObject({ id: 'hackathon', shared: true, name: ACTIVITY_BY_ID.hackathon.name });
-    expect(acts[1]).toMatchObject({ id: 'ACT_STUDY', shared: false });
-    expect(acts[1].alt?.id).toBe('paper_repro');
+    expect(acts[0]).toMatchObject({ id: 'P01', shared: true, name: ACTIVITY_BY_ID.P01.name });
+    expect(acts[1]).toMatchObject({ id: 'P09', shared: false });
+    expect(acts[1].alt?.id).toBe('P17');
   });
   it('개설 안내는 다음 학기부터, 미개설 과목이 있을 때만 코드가 계산한다', () => {
     expect(plan.semesters[0].offerNotice).toBeUndefined();
@@ -171,61 +170,74 @@ describe('dropActs', () => {
   const v: AiStageViews = {
     select: sel,
     paths: { industry: pv('industry', [['db']]), grad: pv('grad', [['db']]) },
-    details: { '3-1': detail('3-1', [], ['ACT_INTERN', 'ACT_OSS'], ['ACT_STUDY', 'ACT_INTERN']), '3-2': detail('3-2', [], ['ACT_HACK'], ['ACT_INTERN']) },
+    details: { '3-1': detail('3-1', [], ['P03', 'P08'], ['P09', 'P03']), '3-2': detail('3-2', [], ['P01'], ['P03']) },
   };
   const shown = (finished: string[], passed: string[] = []) =>
     dropActs(buildAiSeniorPlan(result('J'), [], v), finished, passed).semesters.flatMap((s) => [...s.items.flatMap((i) => [i.id, i.alt?.id]), ...(s.otherOnly ?? []).map((x) => x.id)]);
-  it('인턴십을 끝냈으면 인턴십 탐색도 빼고, 안 했으면 남긴다', () => {
-    expect(shown(['intern_co'])).not.toContain('ACT_INTERN');
-    expect(shown(['sanhak_co'])).toContain('ACT_INTERN');
+  it('완료한 프로그램만 제외한다', () => {
+    expect(shown(['P03'])).not.toContain('P03');
+    expect(shown(['P02'])).toContain('P03');
   });
   it('별로라고 한 활동은 뺀다', () => {
-    expect(shown([], ['oss_contrib'])).not.toContain('oss_contrib');
-    expect(shown([], ['oss_contrib'])).toContain('hackathon');
+    expect(shown([], ['P08'])).not.toContain('P08');
+    expect(shown([], ['P08'])).toContain('P01');
   });
 });
 
 describe('finishActs', () => {
   const v: AiStageViews = {
     select: sel,
-    paths: { industry: pv('industry', [['db'], ['os'], ['net'], []]), grad: pv('grad', [['db'], ['os'], ['net'], []]) },
-    details: Object.fromEntries(['3-1', '3-2', '4-1', '4-2'].map((t) => [t, detail(t, [], ['ACT_PROJECT', 'ACT_OSS'], ['ACT_PROJECT', 'ACT_OSS'])])),
+    paths: {
+      industry: pv('industry', [['db'], ['os'], ['net'], []]),
+      grad: pv('grad', [['db'], ['os'], ['net'], []]),
+    },
+    details: Object.fromEntries(
+      ['3-1', '3-2', '4-1', '4-2'].map(t =>
+        [t, detail(t, [], ['P02', 'P08'], ['P02', 'P08'])]
+      )
+    ),
   };
-  const acts = (taken: string[]) => finishActs(buildAiSeniorPlan(result('J'), taken, v), { app: 'S' }, { entryYear: 24, taken, doneActs: [] }).semesters.map((s) => s.items.filter((i) => i.kind === 'activity').map((i) => i.id));
-  it('같은 학기에 둔 같은 졸업요건 활동의 AI 조합 이유를 보존한다', () => {
-    const d = detail('3-2', [], [], ['ACT_URP']);
-    d.activities.grad[0].purpose = '운영체제 수업에서 배운 동작을 연구실의 작은 실험과 연결해 보세요.';
-    const built = buildAiSeniorPlan(result('G'), [], { ...v, details: { '3-2': d } });
-    const out = finishActs(built, { app: 'S' }, { entryYear: 24, taken: [], doneActs: [] });
-    expect(out.semesters[1].items.find((i) => i.id === 'intern_lab')?.why).toBe(d.activities.grad[0].purpose);
+
+  const finish = (views: AiStageViews, taken: string[] = []) =>
+    finishActs(
+      buildAiSeniorPlan(result('J'), taken, views),
+      { app: 'S' },
+      { entryYear: 24, taken, doneActs: [] }
+    );
+
+  const activities = (plan: ReturnType<typeof finish>) =>
+    plan.semesters.flatMap(s =>
+      s.items.filter(i => i.kind === 'activity')
+    );
+
+  it('AI가 작성한 프로그램 추천 이유를 보존한다', () => {
+    const d = detail('3-2', [], ['P07'], []);
+    d.activities.industry[0].purpose = '교과와 연구 활동을 연결해요.';
+    const out = finish({ ...v, details: { '3-2': d } });
+    expect(activities(out)[0].why).toBe(d.activities.industry[0].purpose);
   });
-  it('다른 학기로 옮긴 졸업요건에는 이전 학기를 전제로 쓴 AI 이유를 재사용하지 않는다', () => {
-    const d = detail('3-1', [], [], ['ACT_URP']);
-    d.activities.grad[0].purpose = '이번 학기 데이터베이스 수업과 함께 연구실을 탐색해요.';
-    const built = buildAiSeniorPlan(result('G'), [], { ...v, details: { '3-1': d } });
-    const out = finishActs(built, { app: 'S' }, { entryYear: 24, taken: [], doneActs: [] });
-    expect(out.semesters[0].items.some((i) => i.id === 'intern_lab')).toBe(false);
-    expect(out.semesters[1].items.find((i) => i.id === 'intern_lab')?.why).toBe(ACTIVITY_BY_ID.intern_lab.why);
+
+  it('프로그램을 임의의 다른 학기로 옮기지 않는다', () => {
+    const out = finish({
+      ...v,
+      details: { '3-1': detail('3-1', [], ['P07'], []) },
+    });
+    expect(activities(out).map(i => i.key)).toEqual(['3-1:P07']);
   });
-  it('되풀이된 활동을 빼고 안 한 졸업 요건을 넣는다', () => {
-    const out = acts([]);
-    expect(new Set(out.flat()).size).toBe(out.flat().length);
-    expect(out.flat()).toEqual(expect.arrayContaining(['toy', 'oss_contrib', 'intern_co', 'sanhak_co']));
-    expect([...out[0], ...out[1]]).not.toContain('sanhak_co');
+
+  it('반복된 프로그램은 최초 추천만 남긴다', () => {
+    expect(activities(finish(v)).map(i => i.id)).toEqual(['P02', 'P08']);
   });
-  it('설명이 도착하기 전과 뒤에 졸업 요건의 학기가 같다', () => {
-    const at = (details: AiStageViews['details']) =>
-      finishActs(buildAiSeniorPlan(result('J'), [], { ...v, details }), { app: 'S' }, { entryYear: 24, taken: [], doneActs: [] })
-        .semesters.flatMap((s) => s.items.filter((i) => ['intern_co', 'sanhak_co'].includes(i.id)).map((i) => i.key));
-    const want = ['3-2:intern_co', '4-1:sanhak_co'];
-    expect(at({})).toEqual(want);
-    expect(at({ '3-2': v.details['3-2'] })).toEqual(want);
-    expect(at(v.details)).toEqual(want);
+
+  it('AI가 추천하지 않은 프로그램을 강제 삽입하지 않는다', () => {
+    expect(activities(finish({ ...v, details: {} }))).toEqual([]);
   });
-  it('끝낸 졸업 요건은 넣지 않는다', () => {
-    const out = acts(['req_intern', 'req_sanhak']).flat();
-    expect(out).not.toContain('intern_co');
-    expect(out).not.toContain('sanhak_co');
+
+  it('졸업 요건 완료 여부와 실제 프로그램 추천을 구분한다', () => {
+    expect(
+      activities(finish(v, ['req_intern', 'req_sanhak']))
+        .map(i => i.id)
+    ).toEqual(['P02', 'P08']);
   });
 });
 
