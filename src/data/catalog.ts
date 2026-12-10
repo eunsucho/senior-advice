@@ -152,17 +152,37 @@ export const ACTIVITIES: Activity[] = ACTIVITY_PROGRAMS.map(p => {
 export const REQ_ACTS = [
   { id: 'req_intern', name: '인턴십', desc: '기업에서 4주(160시간) 이상 일하거나 교내 연구실에서 6개월 동안 연구에 참여하는 졸업 요건이에요.' },
   { id: 'req_sanhak', name: '산학협력프로젝트', desc: '지원하면 학과가 기업 과제에 배정해 주고, 한 학기 동안 팀으로 기업과 함께 결과물을 만드는 졸업 요건이에요.' },
-];
+] as const;
 
+export type ActivityRequirementId = (typeof REQ_ACTS)[number]['id'];
 export const ACTIVITY_BY_ID: Record<string, Activity> = Object.fromEntries(ACTIVITIES.map((a) => [a.id, a]));
 
-/** 추천에서 뺄 활동: 이미 끝낸 졸업 요건만. 다른 활동은 해 봤어도 다시 추천한다 */
-export const finishedReqs = (taken: string[], doneActs: string[]): string[] =>
-  ACTIVITIES.filter(
-    (a) =>
-      a.tags.includes('졸업 요건') &&
-      (doneActs.includes(a.id) || (a.cat === 'intern' && taken.includes('req_intern')) || (a.cat === 'industry' && taken.includes('req_sanhak'))),
-  ).map((a) => a.id);
+// 기존 버전에서는 졸업 요건으로 표시한 활동 ID를 완료 기록으로 저장했다.
+const LEGACY_REQUIREMENT_ACTIVITIES: Record<ActivityRequirementId, readonly string[]> = {
+  req_intern: ['intern_co', 'intern_lab'],
+  req_sanhak: ['sanhak_free', 'sanhak_co'],
+};
+
+const requirementOf = (a?: Activity): ActivityRequirementId | undefined =>
+  a?.tags.includes('졸업 요건') ? (a.cat === 'intern' ? 'req_intern' : a.cat === 'industry' ? 'req_sanhak' : undefined) : undefined;
+
+/** 사용자가 직접 끝냈다고 표시한 졸업 요건을 현재·이전 입력에서 읽는다. */
+export function completedActivityRequirements(taken: string[], doneActs: string[]): ActivityRequirementId[] {
+  return REQ_ACTS.map((a) => a.id).filter((id) =>
+    taken.includes(id) || doneActs.some((act) =>
+      LEGACY_REQUIREMENT_ACTIVITIES[id].includes(act) || requirementOf(ACTIVITY_BY_ID[act]) === id,
+    ),
+  );
+}
+
+/** 완료된 졸업 요건에 연결된 카탈로그 활동만 추천에서 제외한다. */
+export function finishedReqs(taken: string[], doneActs: string[]): string[] {
+  const completed = completedActivityRequirements(taken, doneActs);
+  return ACTIVITIES.filter((a) => {
+    const requirement = requirementOf(a);
+    return requirement !== undefined && completed.includes(requirement);
+  }).map((a) => a.id);
+}
 
 /** 화면에 보일 태그. 마감일이 남은 공고는 '모집 중'이 맨 앞에 온다 */
 export const actTags = (a: Activity, now = new Date()): ActTag[] => (a.deadline && a.deadline >= now.toISOString().slice(0, 10) ? ['모집 중', ...a.tags] : a.tags);

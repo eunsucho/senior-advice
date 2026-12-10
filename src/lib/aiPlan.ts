@@ -2,7 +2,7 @@
 //  - Supabase 가 설정된 라이브 모드에서만 쓴다. 데모 모드(LIVE=false)는 기존 규칙 엔진(SeniorLoading)을 그대로 쓴다.
 //  - 모델 출력이 검증에 실패하면 해당 단계만 한 번 더 요청한다. 해결되지 않은 오류는 ai.error 에 남긴다.
 //  - 단계 결과는 서버 DB 에도 있으므로 재시도하면 끝난 단계는 다시 계산하지 않는다.
-import { ACTIVITY_BY_ID, COURSE_BY_ID, finishedReqs } from '../data/catalog';
+import { COURSE_BY_ID, completedActivityRequirements, finishedReqs } from '../data/catalog';
 import { SCENES } from '../data/survey';
 import { TYPES, type Persona } from '../data/profiles';
 import { buildAiSeniorPlan, dropActs, extendPath, fillPath, finishActs, finishPath, mergeAiPlan, type AiStageViews, type ExplainView, type PlanView, type SelectView } from '../logic/aiPlan';
@@ -30,7 +30,7 @@ export function buildAiInput(s: Pick<AppState, 'profile' | 'result' | 'answers' 
     taking: [...new Set(s.taking ?? [])].filter(id => !s.taken.includes(id)),
     takenPreference: Object.fromEntries(Object.entries(s.takenPreference ?? {}).filter(([id, value]) => s.taken.includes(id) && COURSE_BY_ID[id] && ['like', 'neutral', 'dislike'].includes(value))),
     // 비교과 추천과 같은 완료 판정. 일반 활동 경험은 제외 대상에 넣지 않는다.
-    completedRequirements: [...new Set(finishedReqs(s.taken, s.doneActs).map((id) => ACTIVITY_BY_ID[id].cat === 'intern' ? 'req_intern' as const : 'req_sanhak' as const))].sort(),
+    completedRequirements: completedActivityRequirements(s.taken, s.doneActs),
     typeInfo: { name: t.name, axis: t.axis, description: t.description, strength: t.strength, activities: t.activities, tip: t.tip },
     participant_code: s.participantCode || null,
   };
