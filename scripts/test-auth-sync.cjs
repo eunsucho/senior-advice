@@ -9,6 +9,7 @@ const root = path.resolve(__dirname, '..');
 function harness() {
   let session = null, cb, inside = false, failSave = false, failRead = false, sessionError = null, deny401 = 0, refreshed = 0, reads = 0, writes = 0, inFlight = 0, maxFlight = 0, staleTerms = false;
   let aiTerms = [];
+  const stageFailures = new Map();
   const db = new Map(), dbAt = new Map(), plans = [], requests = [], trace = [], timers = new Set(), storage = new Map();
   const clone = (v) => JSON.parse(JSON.stringify(v));
   const delay = (ms = 0) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -47,6 +48,12 @@ function harness() {
     if (deny401 > 0) { deny401--; return { ok: false, status: 401, json: async () => ({}) }; }
     trace.push('fetch'); const stage = url.split('/').pop(); requests.push({ stage, opts }); const body = JSON.parse(opts.body);
     assert.equal(opts.headers.Authorization, 'Bearer token-A');
+    const stageId = stage === 'ai-select' ? stage : `${stage}:${body.persona ?? body.term}`;
+    const fault = stageFailures.get(stageId);
+    if (fault?.remaining > 0) {
+      fault.remaining--;
+      return { ok: false, status: 502, json: async () => ({ error: { code: fault.code, message: fault.message, retryable: true } }) };
+    }
     if (stage === 'ai-select') {
       const all=['1-1','1-2','2-1','2-2','3-1','3-2','4-1','4-2'], p=body.input.profile;
       const start=all.indexOf(`${p.grade}-${p.semester}`)+(staleTerms ? 0 : 1);
@@ -83,7 +90,10 @@ function harness() {
   assert(scoring.isComplete(answers));
   const progress = { profile:{entryYear:24,grade:3,semester:1}, taken:['course1','course2'], answers, result:scoring.computeResult(answers) };
   const cleanup = () => { for (const id of timers) clearTimeout(id); };
-  return { store, api, ai, db, requests, trace, progress, sess, emit, delay, cleanup, setStaleTerms(v){staleTerms=v}, setFailSave(v){failSave=v}, setFailRead(v){failRead=v}, setSessionError(e){sessionError=e}, deny(n){deny401=n}, refreshes:()=>refreshed, plans, storage, dbAt, stats:()=>({reads,writes,maxFlight}) };
+  function failStage(stage, remaining, code = 'AI_CONTRACT_ERROR', message = '강의 개요 원문과 일치하지 않습니다.') {
+    stageFailures.set(stage, { remaining, code, message });
+  }
+  return { store, api, ai, db, requests, trace, progress, sess, emit, delay, cleanup, setStaleTerms(v){staleTerms=v}, setFailSave(v){failSave=v}, setFailRead(v){failRead=v}, setSessionError(e){sessionError=e}, deny(n){deny401=n}, refreshes:()=>refreshed, plans, storage, dbAt, stats:()=>({reads,writes,maxFlight}), failStage };
 }
 (async()=>{
   const h=harness(); const {store,api,ai,db,requests,trace,progress}=h;
@@ -297,4 +307,44 @@ function harness() {
     contract.setStaleTerms(false); await contract.ai.runAiPlan({fresh:true}); assert(contract.ai.hasAiPlan());
     console.log('PASS M: preferences reach AI, invalidate cache, prune removed courses; current-semester server output is rejected and retry recovers');
   } finally { contract.cleanup(); }
+
+  const recovery = harness();
+  try {
+    recovery.api.startSync(); recovery.emit(recovery.sess('A')); await recovery.delay(60);
+    recovery.store.setState(recovery.progress);
+    const sent = () => recovery.requests.map(({ stage, opts }) => ({ stage, ...JSON.parse(opts.body) }));
+    recovery.failStage('ai-select', 1);
+    recovery.failStage('ai-plan:grad', 1);
+    recovery.failStage('ai-explain:4-1', 1);
+    await recovery.ai.runAiPlan({ fresh: true });
+    assert.equal(recovery.store.getState().ai.error, null);
+    assert(recovery.ai.hasAiPlan());
+    const calls = sent();
+    assert.deepEqual(calls.filter(r => r.stage === 'ai-select').map(r => r.fresh), [true, false]);
+    assert.deepEqual(calls[0].input, calls[1].input);
+    assert.equal(calls.filter(r => r.persona === 'industry').length, 1);
+    assert.equal(calls.filter(r => r.persona === 'grad').length, 2);
+    assert.equal(calls.filter(r => r.term === '4-1').length, 2);
+    assert.equal(calls.filter(r => r.term === '3-2' || r.term === '4-2').length, 2);
+    assert(calls.filter(r => r.stage !== 'ai-select').every(r => r.run_id === 'run-1'));
+    console.log('PASS N: each invalid model output gets one retry in the same run and completed stages are kept');
+
+    recovery.requests.length = 0;
+    recovery.failStage('ai-plan:grad', 2);
+    await assert.rejects(recovery.ai.runAiPlan({ fresh: true }), e => e.stage === 'plan:grad' && e.retryable);
+    assert.equal(sent().filter(r => r.persona === 'grad').length, 2);
+    assert.equal(recovery.store.getState().ai.error.stage, 'plan:grad');
+    assert(recovery.store.getState().ai.paths.industry);
+    recovery.requests.length = 0;
+    await recovery.ai.runAiPlan();
+    assert.equal(recovery.store.getState().ai.error, null);
+    assert.deepEqual(sent().filter(r => r.stage !== 'ai-explain').map(r => r.persona), ['grad']);
+    console.log('PASS O: persistent rejection reaches the existing error state; manual retry resumes only the missing plan');
+
+    recovery.requests.length = 0;
+    recovery.failStage('ai-select', 1, 'AI_API_ERROR', '모델 API 오류');
+    await assert.rejects(recovery.ai.runAiPlan({ fresh: true }), e => e.stage === 'select' && /API 오류/.test(e.message));
+    assert.equal(recovery.requests.length, 1);
+    console.log('PASS P: a model API error is not retried by the output validation recovery');
+  } finally { recovery.cleanup(); }
 })().catch(e=>{console.error(e);process.exitCode=1;});
