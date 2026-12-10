@@ -1,6 +1,6 @@
 // AI 추천 실행기. 브라우저가 Edge Function 단계(ai-select → ai-plan×2 → ai-explain×학기)를 순서대로 부르고, 결과를 상태에 쌓는다.
 //  - Supabase 가 설정된 라이브 모드에서만 쓴다. 데모 모드(LIVE=false)는 기존 규칙 엔진(SeniorLoading)을 그대로 쓴다.
-//  - 실패해도 규칙 엔진 결과로 조용히 바꾸지 않는다. 오류를 상태(ai.error)에 남기고 사용자가 다시 시도한다.
+//  - 모델 출력이 검증에 실패하면 해당 단계만 한 번 더 요청한다. 해결되지 않은 오류는 ai.error 에 남긴다.
 //  - 단계 결과는 서버 DB 에도 있으므로 재시도하면 끝난 단계는 다시 계산하지 않는다.
 import { ACTIVITY_BY_ID, COURSE_BY_ID, finishedReqs } from '../data/catalog';
 import { SCENES } from '../data/survey';
@@ -49,28 +49,38 @@ function assertRun(owner: string, key: string, stage: string) {
   }
 }
 
-async function call(fn: 'ai-select' | 'ai-plan' | 'ai-explain', stage: string, body: unknown, owner: string, key: string) {
+async function call(fn: 'ai-select' | 'ai-plan' | 'ai-explain', stage: string, body: Record<string, unknown>, owner: string, key: string) {
   assertRun(owner, key, stage);
   await requireAccessToken().catch((e: Error) => { throw new AiStageError(stage, e.message, true); });
   assertRun(owner, key, stage);
   const t0 = performance.now();
   setStage(stage);
-  let res: Response;
-  try {
-    res = await callFunction(fn, {
-      body: JSON.stringify(body),
-      signal: AbortSignal.timeout(150000),
-    });
-  } catch (e) {
-    if ((e as Error)?.name === 'TimeoutError') throw new AiStageError(stage, `서버 응답이 2분 넘게 없어요 (${stage}). 다시 시도해 주세요.`, true);
-    throw new AiStageError(stage, '서버에 연결하지 못했어요. 네트워크를 확인하고 다시 시도해 주세요.', true);
+  let payload = body;
+  for (let attempt = 0; ; attempt++) {
+    assertRun(owner, key, stage);
+    let res: Response;
+    try {
+      res = await callFunction(fn, {
+        body: JSON.stringify(payload),
+        signal: AbortSignal.timeout(150000),
+      });
+    } catch (e) {
+      if ((e as Error)?.name === 'TimeoutError') throw new AiStageError(stage, `서버 응답이 2분 넘게 없어요 (${stage}). 다시 시도해 주세요.`, true);
+      throw new AiStageError(stage, '서버에 연결하지 못했어요. 네트워크를 확인하고 다시 시도해 주세요.', true);
+    }
+    const json = await res.json().catch(() => null);
+    const ms = Math.round(performance.now() - t0);
+    console.info(`[ai] ${stage} ${res.status} ${ms}ms (attempt ${attempt + 1})`);
+    assertRun(owner, key, stage);
+    const error = json?.error;
+    if (attempt === 0 && error?.code === 'AI_CONTRACT_ERROR' && error.retryable !== false) {
+      // 이미 만든 실행을 같은 입력으로 찾아 이어 간다. fresh 를 다시 보내면 새 실행이 생긴다.
+      if (fn === 'ai-select' && body.fresh === true) payload = { ...body, fresh: false };
+      continue;
+    }
+    if (!res.ok || !json || error) throw new AiStageError(stage, error?.message ?? `서버 오류 (${res.status})`, error?.retryable ?? res.status >= 500);
+    return { json, ms };
   }
-  const ms = Math.round(performance.now() - t0);
-  const json = await res.json().catch(() => null);
-  console.info(`[ai] ${stage} ${res.status} ${ms}ms`);
-  if (!res.ok || !json || json.error) throw new AiStageError(stage, json?.error?.message ?? `서버 오류 (${res.status})`, json?.error?.retryable ?? res.status >= 500);
-  assertRun(owner, key, stage);
-  return { json, ms };
 }
 
 const patchAi = (fn: (a: AiRunState) => Partial<AiRunState>) => setState((s) => ({ ai: s.ai ? { ...s.ai, ...fn(s.ai) } : s.ai }));
