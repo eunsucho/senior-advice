@@ -33,7 +33,7 @@ export function JobCards({ r }: { r: Result }) {
               <dt>먼저 들을 과목</dt>
               <dd>{job.courses.map((id) => COURSE_BY_ID[id]?.name).filter(Boolean).join(', ')}</dd>
               <dt>해 볼 활동</dt>
-              <dd>{acts[i % acts.length].name}</dd>
+              <dd>{acts[i % acts.length]?.name ?? "추천 활동은 비교과 화면에서 확인해 주세요."}</dd>
             </dl>
           </article>
         ))}
