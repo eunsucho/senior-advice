@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
 import { Cta, Icon, Steps, TopBar } from '../components/ui';
-import { ACTIVITIES, COURSES, REQ_ACTS, type Category } from '../data/catalog';
+import { COURSES, REQ_ACTS, type Category } from '../data/catalog';
 import { pickCourse, normalizeTaking, type CourseStatus } from '../logic/taking';
 import { getState, setState, useApp, type TakenReaction } from '../state/store';
 
@@ -134,19 +134,18 @@ export default function Taken() {
   );
 }
 
-/** 05 해 본 비교과 */
+/** 05 끝낸 졸업 요건. 그 밖의 비교과는 추천에 쓰지 않아 묻지 않는다 */
 export function TakenActivities() {
   const nav = useNavigate();
   const profile = useApp((s) => s.profile);
   const [req, setReq] = useState<string[]>(() => getState().taken.filter((id) => REQ_ACTS.some((a) => a.id === id)));
-  const [done, setDone] = useState<string[]>(getState().doneActs);
   if (!profile) return <Navigate to="/onboard/grade" replace />;
-  const n = req.length + done.length;
+  const n = req.length;
 
   const save = () => {
     const rest = getState().taken.filter((id) => !REQ_ACTS.some((a) => a.id === id) && id !== SANHAK_COURSE);
     const taken = [...rest, ...req, ...(req.includes('req_sanhak') ? [SANHAK_COURSE] : [])];
-    setState({ taken, takenPreference: Object.fromEntries(Object.entries(getState().takenPreference ?? {}).filter(([id]) => taken.includes(id))), doneActs: done });
+    setState({ taken, takenPreference: Object.fromEntries(Object.entries(getState().takenPreference ?? {}).filter(([id]) => taken.includes(id))) });
     nav('/survey/approach');
   };
 
@@ -155,8 +154,8 @@ export function TakenActivities() {
       <TopBar />
       <Steps step={0} value={0.9} />
       <div className="screen">
-        <h1 className="h1 tk-title">해 본 비교과 활동이 있나요?</h1>
-        <p className="tk-sub">이미 끝낸 졸업 요건만 추천에서 빼요. 다른 활동은 해 봤어도 그대로 추천해요.</p>
+        <h1 className="h1 tk-title">끝낸 졸업 요건이 있나요?</h1>
+        <p className="tk-sub">이미 끝낸 졸업 요건은 추천에서 빼요.</p>
         <h2 className="tk-h">졸업 요건</h2>
         <div className="tk-req">
           {REQ_ACTS.map((a) => (
@@ -169,8 +168,6 @@ export function TakenActivities() {
             </button>
           ))}
         </div>
-        <h2 className="tk-h">그 밖의 활동</h2>
-        <PickGrid items={ACTIVITIES.filter((a) => !a.kind.includes('졸업 요건'))} sel={done} onToggle={(id) => setDone((p) => toggleIn(p, id))} />
         <Cta flush>
           <button className="btn btn-primary" onClick={save}>
             {n ? `${n}개 선택했어요` : '아직 없어요'}
