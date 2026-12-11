@@ -1,7 +1,7 @@
 // 선배 채팅에 같이 보내는 학사 자료와 답하는 법.
 // 서버(senior-chat)는 받은 값을 프롬프트에 그대로 넣으므로, 여기서 만든 글이 곧 선배가 아는 전부다.
 // 사실은 모두 카탈로그와 졸업요건 표에서 계산한다. 모델이 세거나 짐작하게 두지 않는다.
-import { ACTIVITY_BY_ID, COURSE_BY_ID, COURSES, finishedReqs, gradReqFor, REQ_ACTS, type Course } from '../data/catalog';
+import { ACTIVITY_BY_ID, COURSE_BY_ID, COURSES, completedActivityRequirements, gradReqFor, REQ_ACTS, type Course } from '../data/catalog';
 import { getGraduationRequirement } from '../data/graduation';
 import { FIELDS } from '../data/profiles';
 import { SYLLABI } from '../data/syllabus';
@@ -66,10 +66,10 @@ export function seniorFacts(s: FactState, plan: SeniorPlan, text: string, refId?
   const row = (name: string, k: 'core' | 'adv' | 'tenK') =>
     now[k].total ? `- ${name}: ${now[k].total}과목 중 ${now[k].done}과목 이수, ${left(now[k])}과목 남음. 플랜대로 들으면 ${left(after[k])}과목 남음` : '';
   const basics = req.basics.filter((id) => !taken.includes(id));
-  const done = finishedReqs(taken, s.doneActs).map((id) => ACTIVITY_BY_ID[id].cat);
+  const done = completedActivityRequirements(taken, s.doneActs);
   const internNeeded = getGraduationRequirement(p.entryYear)?.internshipRequired;
   const acts = REQ_ACTS.filter((a) => a.id !== 'req_intern' || internNeeded).map(
-    (a) => `- ${a.name}: ${done.includes(a.id === 'req_intern' ? 'intern' : 'industry') ? '끝냄' : `아직 안 함. ${a.desc}`}`,
+    (a) => `- ${a.name}: ${done.includes(a.id) ? '끝냄' : `아직 안 함. ${a.desc}`}`,
   );
   const pick = (to: 'like' | 'pass') => Object.keys(s.courseReact).filter((id) => s.courseReact[id] === to);
   const fields = s.answers.fields ?? (s.answers.fieldPick ? [s.answers.fieldPick] : []);
