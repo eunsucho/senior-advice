@@ -9,7 +9,7 @@
 | `build-ai-data.d.mts` | USING | JS 생성 모듈의 TS 타입 선언 | 은수 `8cbf2c7` |
 | `build-ai-data.mjs` | USING | 웹/AI ID 매핑, Edge 데이터·프롬프트 생성 | 은수 `8cbf2c7`, 지원 `8b90281` (#2), 수진 `f5eba3f` (#11) |
 | `build-catalog.mjs` | USING | DB·웹 보충 정보 통합 및 검증 | 은수 `8cbf2c7`, 수진 `f5eba3f` (#11) |
-| `preview-ai-inputs.ts` | TEST MOCK | 실제 요청 생성 함수의 오프라인 검사 | 지원 PR #4·9 |
+| `preview-ai-inputs.mock.ts` | TEST MOCK | 실제 요청 생성 함수의 오프라인 검사 | 지원 PR #4·9 |
 | `pull-supabase-data.mjs` | USING | 공개 데이터 5개 테이블 추출 | 은수 `8cbf2c7`, 수진 `f5eba3f` (#11); 원래 export 도구 규성 `0b731ef` |
 | `test-auth-sync.cjs` | TEST MOCK | 인증·동기화·추천 요청 회귀 검증 | 은수 초기 통합, 규성 #3·6, 지원 #2·4·9·12 |
 

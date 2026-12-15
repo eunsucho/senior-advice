@@ -13,7 +13,7 @@
     "build:ai-data": "node scripts/build-ai-data.mjs",
     "data:refresh": "npm run pull:data && npm run build:catalog && npm run build:ai-data",
     "check:edge": "tsc -p supabase/tsconfig.edge.json",
-    "preview:ai-inputs": "vite-node scripts/preview-ai-inputs.ts",
+    "preview:ai-inputs": "vite-node scripts/preview-ai-inputs.mock.ts",
     "test:auth": "node scripts/test-auth-sync.cjs",
     "check": "npm test && npm run check:edge && npm run build && npm run test:auth"
   },
