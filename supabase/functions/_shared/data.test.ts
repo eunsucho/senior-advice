@@ -5,6 +5,47 @@ import { AI_BY_ID, CATALOG, COURSES, AI_TO_SLUG, mapHow, slugToAi } from './cata
 import { COURSES as WEB } from '../../../src/data/catalog';
 
 describe('생성 데이터', () => {
+
+  it('공식 학수번호와 학점은 DB 스냅샷과 일치한다', () => {
+    const snapshot = JSON.parse(fs.readFileSync(
+      new URL('../../../scripts/data/supabase_courses.json', import.meta.url),
+      'utf8'
+    ));
+
+    const dbByCode = new Map<string, {
+      name: string;
+      course_code: string;
+      credits: number;
+    }>(
+      snapshot.rows.map((row: any) => [row.course_code, row])
+    );
+
+    expect(WEB).toHaveLength(76);
+    expect(CATALOG).toHaveLength(76);
+
+    for (const course of WEB) {
+      expect(course.courseCode).toBeTruthy();
+
+      const db = dbByCode.get(course.courseCode!);
+      expect(db).toBeDefined();
+
+      const aiId = slugToAi(course.id);
+      if (!aiId) {
+        throw new Error(`AI 과목 ID 매핑 누락: ${course.id}`);
+      }
+      const ai = AI_BY_ID[aiId];
+
+      expect(ai).toBeDefined();
+      expect(course.name).toBe(db!.name);
+      expect(course.credits).toBe(db!.credits);
+      expect(ai.course_name).toBe(db!.name);
+      expect(ai.official_code).toBe(db!.course_code);
+      expect(ai.code_status).toBe('official');
+      expect(ai.credits).toBe(db!.credits);
+    }
+  });
+
+
   it('생성 파일이 입력과 같다(드리프트 방지) — 어긋나면 node scripts/build-ai-data.mjs', () => {
     const { files } = build();
     for (const [p, c] of Object.entries(files)) expect(fs.readFileSync(new URL(`../../../${p}`, import.meta.url), 'utf8'), p).toBe(c);

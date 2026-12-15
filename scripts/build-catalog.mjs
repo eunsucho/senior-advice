@@ -170,6 +170,7 @@ const courses = roadmap.map((r) => {
   c.short = w?.short ?? r.name;
   c.offered = OFFERED_STATUS.has(r.offered_status) ? r.offered_status : 'unconfirmed';
   if (r.course_code) c.courseCode = r.course_code;
+  if (typeof r.credits === 'number') c.credits = r.credits;
   if (r.description) c.description = r.description;
   if (EXCLUDE_NOTE.some((t) => (r.note ?? '').includes(t))) c.excludeFromRec = true;
   if (unknown) c.termUnknown = true;

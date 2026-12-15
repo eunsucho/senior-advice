@@ -78,10 +78,11 @@ export function build() {
     const [yy, tt] = c.term.split('-').map(Number);
     return {
       course_id: a.course_id,
-      official_code: a.official_code,
-      code_status: a.code_status,
-      course_name: a.course_name,
-      credits: a.credits,
+      // 공식 학사 정보는 DB 기반 카탈로그를 사용한다.
+      official_code: c.courseCode ?? null,
+      code_status: c.courseCode ? 'official' : 'pending',
+      course_name: c.name,
+      credits: c.credits ?? null,
       categories: a.categories,
       field_main: c.field ? FIELD_WEB_TO_AI[c.field] : null,
       modifiers: a.modifiers,
