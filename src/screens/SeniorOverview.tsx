@@ -3,7 +3,7 @@ import { flushSync } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
 import { PlanMap } from '../components/PlanMap';
 import { Avatar, Cta, Icon, Steps, TopBar } from '../components/ui';
-import { ACTIVITY_BY_ID, COURSE_BY_ID, finishedReqs } from '../data/catalog';
+import { COURSE_BY_ID, completedActivityRequirements, type ActivityRequirementId } from '../data/catalog';
 import { getGraduationRequirement } from '../data/graduation';
 import { SENIORS } from '../data/profiles';
 import { missingDetails, runAiPlan } from '../lib/aiPlan';
@@ -28,15 +28,16 @@ function Requirements({ plan }: { plan: SeniorPlan }) {
   const [open, setOpen] = useState(false);
   const items = plan.semesters.flatMap((s) => s.items);
   const g = gradStatus([...taken, ...items.filter((i) => i.kind === 'course').map((i) => i.id)], entryYear);
-  const done = finishedReqs(taken, doneActs).map((id) => ACTIVITY_BY_ID[id].cat);
-  const act = (cat: 'intern' | 'industry') => ({ done: Number(done.includes(cat) || items.some((i) => ACTIVITY_BY_ID[i.id]?.cat === cat)), total: 1 });
+  const plannedActs = items.filter((i) => i.kind === 'activity').map((i) => i.id);
+  const done = completedActivityRequirements(taken, [...doneActs, ...plannedActs]);
+  const act = (id: ActivityRequirementId) => ({ done: Number(done.includes(id)), total: 1 });
   const rows = [
     { name: '기초필수', ...g.basics },
     { name: '전공코어', ...g.core },
     { name: '전공심화', ...g.adv },
     { name: '1만라인', ...g.tenK },
-    ...(getGraduationRequirement(entryYear)?.internshipRequired ? [{ name: '인턴십', ...act('intern') }] : []),
-    ...(entryYear >= 22 ? [{ name: '산학협력', ...act('industry') }] : []),
+    ...(getGraduationRequirement(entryYear)?.internshipRequired ? [{ name: '인턴십', ...act('req_intern') }] : []),
+    ...(entryYear >= 22 ? [{ name: '산학협력', ...act('req_sanhak') }] : []),
   ].filter((r) => r.total);
   const short = rows.filter((r) => r.done < r.total);
   return (

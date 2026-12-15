@@ -26,6 +26,18 @@ describe('비교과 상담 입력 — ACT-R01/R02', () => {
     expect(prompt).toContain('현재 이수 수는 완료 과목만 센다');
     expect(prompt).toContain('마음에 든 과목: 데이터베이스개론');
   });
+  it('이전 완료 기록과 직접 입력한 졸업 요건을 카탈로그 변경 후에도 보존한다', () => {
+    const state: FactState = {
+      profile: { entryYear: 24, grade: 3, semester: 2 },
+      taken: ['req_sanhak'], doneActs: ['intern_lab'], likedActs: [], passedActs: [],
+      courseReact: {}, answers: emptyAnswers(),
+    };
+    const prompt = seniorFacts(state, plan, '남은 졸업 요건이 있나요?');
+    expect(prompt).toContain('- 인턴십: 끝냄');
+    expect(prompt).toContain('- 산학협력프로젝트: 끝냄');
+    const ordinary = seniorFacts({ ...state, taken: [], doneActs: ['P02'] }, plan, '남은 졸업 요건이 있나요?');
+    expect(ordinary).toContain('- 산학협력프로젝트: 아직 안 함');
+  });
   it('R01: 선호·비선호·실제 경험을 서로 다른 항목으로 전달한다', () => {
     expect(facts({ likedActs: ['P09'], passedActs: ['P08'], doneActs: ['P01'] }))
       .toBe('- 마음에 든 활동: 제26회 융합기초프로젝트 / 넘긴 활동: 서울 야간경제 활성화 해커톤 / 해 본 활동: 성균관대 × 한양대 CSE 교류전');
