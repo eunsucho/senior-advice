@@ -70,6 +70,9 @@ export function build() {
   // 모델이 보는 카탈로그. 정적 값만 여기서 만들고, 학생마다 달라지는 값(이수 여부 등)은 코드가 처리한다.
   const catalog = web.map((c) => {
     const a = aiById[slugToAi[c.id]];
+    if (!a) {
+      throw new Error(`AI 과목 매핑 실패: ${c.name} (${c.id})`);
+    }
     const notes = [...(a.notes ?? [])];
     if (c.subs?.length) notes.push(`세부 분야: ${c.subs.join(', ')}`);
     if (c.theory) notes.push('이론 성격 과목');
