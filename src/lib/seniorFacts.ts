@@ -1,7 +1,7 @@
 // 선배 채팅에 같이 보내는 학사 자료와 답하는 법.
 // 서버(senior-chat)는 받은 값을 프롬프트에 그대로 넣으므로, 여기서 만든 글이 곧 선배가 아는 전부다.
 // 사실은 모두 카탈로그와 졸업요건 표에서 계산한다. 모델이 세거나 짐작하게 두지 않는다.
-import { ACTIVITY_BY_ID, COURSE_BY_ID, COURSES, finishedReqs, gradReqFor, REQ_ACTS, type Course } from '../data/catalog';
+import { ACTIVITY_BY_ID, COURSE_BY_ID, COURSES, completedActivityRequirements, gradReqFor, REQ_ACTS, type Course } from '../data/catalog';
 import { getGraduationRequirement } from '../data/graduation';
 import { FIELDS } from '../data/profiles';
 import { SYLLABI } from '../data/syllabus';
@@ -50,6 +50,7 @@ export const GUIDE = `상담 범위 안에서 답하는 법 (최우선 상담 �
 - 대학원생 선배는 연구 질문·실험 방법·결과 분석을 판단 기준으로 삼고, 원리 이해와 연구 준비에 어떻게 연결되는지 설명한다.
 - 두 선배가 동일한 활동을 추천해도 된다. 활동을 억지로 다르게 추천하지 말고 관점에 따른 수행 방법과 결과물의 차이를 보여 준다. 학생 본인의 진로 선호를 존중한다.
 - 확인되지 않은 모집 일정·지원 자격·신청 링크를 지어내지 않는다. 공식 공고 자료가 없으면 확인되지 않았음을 밝히고 공식 확인 경로를 안내한다.
+- 앱의 비교과 프로그램 목록은 학과 공지에서 모은 지난 공고이다. 현재 모집 중이라고 말하지 않고, 지원 자격·일정은 학과 공지에서 다시 확인하도록 안내한다.
 - 일반적인 활동 예시와 실제 모집 공고를 구분한다. 직접 수행할 수 있는 프로젝트나 학습 활동은 구체적으로 제안하되 실제 모집 중인 프로그램처럼 설명하지 않는다.
 - 관련 없는 질문에는 비교과 선호를 억지로 연결하지 않는다. 일반 개념 설명과 교과 상담에는 질문에 필요한 정보만 활용한다.`;
 
@@ -66,10 +67,10 @@ export function seniorFacts(s: FactState, plan: SeniorPlan, text: string, refId?
   const row = (name: string, k: 'core' | 'adv' | 'tenK') =>
     now[k].total ? `- ${name}: ${now[k].total}과목 중 ${now[k].done}과목 이수, ${left(now[k])}과목 남음. 플랜대로 들으면 ${left(after[k])}과목 남음` : '';
   const basics = req.basics.filter((id) => !taken.includes(id));
-  const done = finishedReqs(taken, s.doneActs).map((id) => ACTIVITY_BY_ID[id].cat);
+  const done = completedActivityRequirements(taken, s.doneActs);
   const internNeeded = getGraduationRequirement(p.entryYear)?.internshipRequired;
   const acts = REQ_ACTS.filter((a) => a.id !== 'req_intern' || internNeeded).map(
-    (a) => `- ${a.name}: ${done.includes(a.id === 'req_intern' ? 'intern' : 'industry') ? '끝냄' : `아직 안 함. ${a.desc}`}`,
+    (a) => `- ${a.name}: ${done.includes(a.id) ? '끝냄' : `아직 안 함. ${a.desc}`}`,
   );
   const pick = (to: 'like' | 'pass') => Object.keys(s.courseReact).filter((id) => s.courseReact[id] === to);
   const fields = s.answers.fields ?? (s.answers.fieldPick ? [s.answers.fieldPick] : []);
