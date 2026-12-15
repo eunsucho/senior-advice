@@ -2,18 +2,18 @@
 
 [데이터 출처 및 분류](data/README.md) · [프롬프트 개발 기록](../docs/prompt-development.md)
 
-## 파일과 답변 담당
+## 파일별 역할 및 기여 이력
 
-| 파일 | 분류 | 역할 | 확인한 기여 근거 | 답변 권장 |
-|---|---|---|---|---|
-| `build-ai-data.d.mts` | USING | JS 생성 모듈의 TS 타입 선언 | 은수 `8cbf2c7` | 은수, 지원 |
-| `build-ai-data.mjs` | USING | 웹/AI ID 매핑, Edge 데이터·프롬프트 생성 | 은수 `8cbf2c7`, 지원 `8b90281` (#2), 수진 `f5eba3f` (#11) | 지원(교과/프롬프트), 수진(비교과), 은수(통합) |
-| `build-catalog.mjs` | USING | DB·웹 보충 정보 통합 및 검증 | 은수 `8cbf2c7`, 수진 `f5eba3f` (#11) | 은수, 수진, 규성 |
-| `preview-ai-inputs.ts` | TEST MOCK | 실제 요청 생성 함수의 오프라인 검사 | 지원 PR #4·9 | 지원 |
-| `pull-supabase-data.mjs` | USING | 공개 데이터 5개 테이블 추출 | 은수 `8cbf2c7`, 수진 `f5eba3f` (#11); 원래 export 도구 규성 `0b731ef` | 규성, 수진, 은수 |
-| `test-auth-sync.cjs` | TEST MOCK | 인증·동기화·추천 요청 회귀 검증 | 은수 초기 통합, 규성 #3·6, 지원 #2·4·9·12 | 규성(저장), 지원(AI), 은수(상태) |
+| 파일 | 분류 | 역할 | 확인한 기여 근거 |
+|---|---|---|---|
+| `build-ai-data.d.mts` | USING | JS 생성 모듈의 TS 타입 선언 | 은수 `8cbf2c7` |
+| `build-ai-data.mjs` | USING | 웹/AI ID 매핑, Edge 데이터·프롬프트 생성 | 은수 `8cbf2c7`, 지원 `8b90281` (#2), 수진 `f5eba3f` (#11) |
+| `build-catalog.mjs` | USING | DB·웹 보충 정보 통합 및 검증 | 은수 `8cbf2c7`, 수진 `f5eba3f` (#11) |
+| `preview-ai-inputs.ts` | TEST MOCK | 실제 요청 생성 함수의 오프라인 검사 | 지원 PR #4·9 |
+| `pull-supabase-data.mjs` | USING | 공개 데이터 5개 테이블 추출 | 은수 `8cbf2c7`, 수진 `f5eba3f` (#11); 원래 export 도구 규성 `0b731ef` |
+| `test-auth-sync.cjs` | TEST MOCK | 인증·동기화·추천 요청 회귀 검증 | 은수 초기 통합, 규성 #3·6, 지원 #2·4·9·12 |
 
-담당은 코드리뷰 권장 분담이다. Git 이력은 확인된 기여를 의미하며 최초 설계자나 단독 작성자를 항상 확정하지 않는다.
+PR 및 Git 이력으로 확인된 기여만 기록한다. 단독 작성자나 전체 담당자를 추정하지 않는다.
 
 ## 실행
 

@@ -20,26 +20,26 @@
 | RULE | 팀이 설계한 규칙·분류·가중치 |
 | MOCK | 가상 테스트 입력·모의 데이터 |
 
-분류는 중복 가능하다. 현재 이 폴더의 데이터는 이미 수집·가공 또는 추출되었으므로 RAW로 표시하지 않는다. 담당은 원본 구축, 저장소 통합, 코드리뷰 답변 권장 담당을 구분한다.
+분류는 중복 가능하다. 현재 이 폴더의 데이터는 이미 수집·가공 또는 추출되었으므로 RAW로 표시하지 않는다. 확인된 원본 구축 및 저장소 통합 이력만 기록한다.
 
-## 파일별 역할과 담당
+## 파일별 역할 및 기여 이력
 
-| 파일 | 분류 | 역할 | 구축 / 통합 근거 | 답변 권장 |
-|---|---|---|---|---|
-| `ai-source/courses.json` | USING INPUT GROUND | 초기 AI 교과 정보 및 내부 ID 매핑 | 지원의 AI 원본 / 은수 `8cbf2c7` | 지원, 규성 |
-| `ai-source/interest-definitions.json` | USING INPUT RULE | 관심 분야별 페르소나 관점 정의 | AI 원본 / 은수 `8cbf2c7` | 지원 |
-| `ai-source/survey.json` | USING INPUT RULE | 설문 정의 및 채점 기준(실제 응답 아님) | AI 원본 / 은수 `8cbf2c7` | 지원, 은수 |
-| `build-summary.json` | AUTO LOG | 교과 통합 결과 | 생성 스크립트 / 은수 `8cbf2c7` | 은수, 규성 |
-| `prereqs_2026_mapping.csv` | ARCHIVE LOG GROUND VERIFIED | 선수과목 연결·제외 판단 기록 | 규성 `367e079` / 은수 `8cbf2c7` | 규성 |
-| `roadmap_2026_with_homepage.json` | ARCHIVE GROUND | 초기 교과 수집·가공 자료 | 규성 `330918c` 등 / 은수 `8cbf2c7` | 규성 |
-| `supabase_courses.json` | USING INPUT AUTO GROUND | 교과 DB 스냅샷 76행 | 규성 `0b731ef` / 은수 `8cbf2c7` | 규성, 은수 |
-| `supabase_course_prerequisites.json` | USING INPUT AUTO GROUND VERIFIED | 선수과목 관계 30쌍 | 규성 `0b731ef` / 은수 `8cbf2c7` | 규성 |
-| `supabase_graduation_summary.json` | USING INPUT AUTO GROUND RULE | 학번별 졸업요건 요약 4행 | 교과 백엔드 / 은수 통합 계열, 개별 최초 작성자 미확인 | 규성 |
-| `supabase_activity_categories.json` | USING INPUT AUTO RULE | 비교과 활동 분류 5개 | 수진 PR #11 `f5eba3f` | 수진 |
-| `supabase_activity_programs.json` | USING INPUT AUTO GROUND RULE | 실제 공고 기반 프로그램 17개 | 수진 PR #11 `f5eba3f` | 수진, 경훈 |
-| `web-extra.json` | USING INPUT RULE | 기존 웹 ID, 추천 설명 및 보충 태그 | 은수 `8cbf2c7` | 은수 |
+| 파일 | 분류 | 역할 | 구축 / 통합 근거 |
+|---|---|---|---|
+| `ai-source/courses.json` | USING INPUT GROUND | 초기 AI 교과 정보 및 내부 ID 매핑 | 지원의 AI 원본 / 은수 `8cbf2c7` |
+| `ai-source/interest-definitions.json` | USING INPUT RULE | 관심 분야별 페르소나 관점 정의 | AI 원본 / 은수 `8cbf2c7` |
+| `ai-source/survey.json` | USING INPUT RULE | 설문 정의 및 채점 기준(실제 응답 아님) | AI 원본 / 은수 `8cbf2c7` |
+| `build-summary.json` | AUTO LOG | 교과 통합 결과 | 생성 스크립트 / 은수 `8cbf2c7` |
+| `prereqs_2026_mapping.csv` | ARCHIVE LOG GROUND VERIFIED | 선수과목 연결·제외 판단 기록 | 규성 `367e079` / 은수 `8cbf2c7` |
+| `roadmap_2026_with_homepage.json` | ARCHIVE GROUND | 초기 교과 수집·가공 자료 | 규성 `330918c` 등 / 은수 `8cbf2c7` |
+| `supabase_courses.json` | USING INPUT AUTO GROUND | 교과 DB 스냅샷 76행 | 규성 `0b731ef` / 은수 `8cbf2c7` |
+| `supabase_course_prerequisites.json` | USING INPUT AUTO GROUND VERIFIED | 선수과목 관계 30쌍 | 규성 `0b731ef` / 은수 `8cbf2c7` |
+| `supabase_graduation_summary.json` | USING INPUT AUTO GROUND RULE | 학번별 졸업요건 요약 4행 | 최초 작성자 미확인 |
+| `supabase_activity_categories.json` | USING INPUT AUTO RULE | 비교과 활동 분류 5개 | 수진 PR #11 `f5eba3f` |
+| `supabase_activity_programs.json` | USING INPUT AUTO GROUND RULE | 실제 공고 기반 프로그램 17개 | 수진 PR #11 `f5eba3f` |
+| `web-extra.json` | USING INPUT RULE | 기존 웹 ID, 추천 설명 및 보충 태그 | 은수 `8cbf2c7` |
 
-답변 담당은 권장 분담이며 개인의 모든 기여를 확정하는 명단이 아니다. 수진의 교과 데이터 중간 검토 여부는 확인된 Git 이력만으로 확정하지 않는다.
+확인된 기여 이력만 기록하며 불명확한 담당자는 추정하지 않는다. 수진의 교과 데이터 중간 검토 여부는 확인된 Git 이력만으로 확정하지 않는다.
 
 ## 교과 데이터의 출처와 사용
 
