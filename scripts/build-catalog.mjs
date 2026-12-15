@@ -85,7 +85,8 @@ const webExtra = JSON.parse(fs.readFileSync(D('web-extra.json'), 'utf8'));
 // 과목명 정규화: 공백·특수문자 제거 (seed SQL 의 regexp_replace(name,'[^0-9A-Za-z가-힣]','','g') 와 동일)
 const norm = (s) => s.replace(/[^0-9A-Za-z가-힣]/g, '').toLowerCase();
 
-// 웹 과목명 -> DB 과목명. 정규화만으로는 안 맞는 이름 차이. 사람 확인 필요 (INTEGRATION_REPORT.md 참고).
+// 정규화만으로 일치하지 않는 웹 과목명과 DB 과목명을 별칭으로 연결한다.
+// 과목명 변경이나 별칭 추가 시 실제 학수번호와 과목명을 확인해야 한다.
 const ALIAS = {
   컴퓨터네트웍개론: '컴퓨터네트워크개론', 객체지향설계: '객체지향설계및프로그래밍', 가상현실: '가상현실론',
   추천시스템: '추천시스템개론', 금융기계학습: '금융기계학습과인공지능', AI캡스톤: 'AI캡스톤디자인', AI윤리: '인공지능윤리',
