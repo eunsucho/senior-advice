@@ -1,6 +1,6 @@
 # DB 스키마 관리
 
-팀 Supabase의 `public` 스키마를 기준으로 관리합니다. `supabase/migrations/`의 기존 실행 파일은 변경하지 않습니다. `supabase/schema/public_schema.sql`에는 2026-12-13 운영 스키마를 데이터 없이 보관합니다. 이 파일은 자동 마이그레이션 대상이 아닙니다.
+팀 Supabase의 `public` 스키마를 기준으로 관리합니다. `supabase/migrations/`의 기존 실행 파일은 변경하지 않습니다. `supabase/schema/public_schema.sql`에는 2026-12-16 운영 스키마를 데이터 없이 보관합니다. 이 파일은 자동 마이그레이션 대상이 아닙니다.
 
 ## 현재 DB 구성
 
@@ -85,9 +85,59 @@ else
 fi
 ```
 
+### TRUNCATE 기본 권한 정규화
+
+2026-12-15~16 운영 DB에서 기존 테이블과 향후 postgres 역할이 생성할
+public 테이블의 anon, authenticated TRUNCATE 권한을 회수했습니다.
+
+스냅샷의 GRANT 문은 로컬 환경에 이미 존재하는 기본 권한을
+자동으로 회수하지 않습니다. 따라서 객체별 권한 재적용 후
+별도의 로컬 검증 DB에서 다음 명령을 실행합니다.
+
+```bash
+if [ "$PWD" = "$testdir" ] && [ "$db" = "supabase_db_$(basename "$testdir")" ]; then
+  docker exec -i "$db" psql -X -U postgres -d postgres \
+    -v ON_ERROR_STOP=1 \
+    -c 'ALTER DEFAULT PRIVILEGES FOR ROLE postgres IN SCHEMA public REVOKE TRUNCATE ON TABLES FROM anon, authenticated;'
+else
+  echo '로컬 환경 확인 실패: 실행 중단' >&2
+fi
+```
+
+기본 권한은 다음 쿼리로 확인합니다.
+
+```sql
+SELECT
+    pg_get_userbyid(d.defaclrole) AS creator,
+    COALESCE(n.nspname, '(global)') AS schema,
+    pg_get_userbyid(a.grantee) AS grantee,
+    a.privilege_type
+FROM pg_default_acl d
+LEFT JOIN pg_namespace n ON n.oid = d.defaclnamespace
+CROSS JOIN LATERAL aclexplode(d.defaclacl) a
+WHERE d.defaclobjtype = 'r'
+  AND (n.nspname = 'public' OR d.defaclnamespace = 0)
+  AND a.privilege_type = 'TRUNCATE'
+ORDER BY 1, 2, 3;
+```
+
+2026-12-16 검증 결과:
+
+| 생성 역할 | 정규화 전 | 정규화 후 | 운영 DB |
+| --- | ---: | ---: | ---: |
+| postgres | 4 | 2 | 2 |
+| supabase_admin | 4 | 4 | 4 |
+| 합계 | 8 | 6 | 6 |
+
+postgres의 anon, authenticated TRUNCATE 기본 권한이 제거되었으며,
+supabase_admin의 플랫폼 관리 권한은 유지되었습니다.
+
+이 검증은 TRUNCATE 기본 권한에 한정됩니다.
+모든 기본 권한이나 신규 테이블 생성 동작까지 검증한 것은 아닙니다.
+
 ## 검증 결과
 
-2026-12-13 별도의 로컬 Supabase에서 스키마 복원과 객체별 권한 재적용을 완료했습니다. PostgreSQL 17.12 및 vector 0.8.2 환경에서 다음 메타데이터 비교 결과가 운영 DB와 일치했습니다.
+2026-12-13 최초 복원 검증에 이어, 2026-12-16 갱신된 스키마의 로컬 복원과 객체별 권한 및 TRUNCATE 기본 권한 정규화를 완료했습니다. PostgreSQL 17.12 및 vector 0.8.2 환경에서 다음 메타데이터 비교 결과가 운영 DB와 일치했습니다.
 
 | 항목 | 비교 건수 |
 | --- | ---: |
@@ -104,7 +154,7 @@ fi
 
 ### 검증 쿼리
 
-복원 및 객체별 권한 재적용 후 같은 로컬 컨테이너에서 실행합니다. 아래 기준값은 2026-12-13 운영 DB에서 조회한 값이며, 스키마를 갱신하면 기준값도 다시 확인합니다.
+복원 및 객체별 권한 재적용 후 같은 로컬 컨테이너에서 실행합니다. 아래 기준값은 2026-12-16 운영 DB에서 조회한 값이며, 스키마를 갱신하면 기준값도 다시 확인합니다.
 
 ```bash
 docker exec -i "$db" psql -X -U postgres -d postgres -v ON_ERROR_STOP=1 <<'SQL'
@@ -148,7 +198,7 @@ SQL
 | policies | `8c967a174068315bd98aa62cb379ec28` |
 | rls | `97f96a89a9cbeee8ed91371b33fb7367` |
 | sequence_grants | `880cfe71822accc1ed543d339e25dcd8` |
-| table_grants | `da15047bdb42bba82d358c1bca657433` |
+| table_grants | `e381c5864e9e0c3d3a9c0897dd2004e3` |
 
 ## 기존 마이그레이션 기록
 
