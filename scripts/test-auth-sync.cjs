@@ -1,5 +1,6 @@
-// Offline regression test of the actual TS modules using a fake Supabase client.
-// Run: node scripts/test-auth-sync.cjs (requires project devDependency typescript).
+// 인증·상태 동기화·AI 요청 오프라인 회귀 테스트.
+// 실제 TS 모듈을 실행하고 Supabase 및 브라우저 환경은 모의 구현한다.
+// 실행: npm run test:auth
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');

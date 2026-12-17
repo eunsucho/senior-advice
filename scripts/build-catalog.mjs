@@ -85,7 +85,9 @@ const webExtra = JSON.parse(fs.readFileSync(D('web-extra.json'), 'utf8'));
 // 과목명 정규화: 공백·특수문자 제거 (seed SQL 의 regexp_replace(name,'[^0-9A-Za-z가-힣]','','g') 와 동일)
 const norm = (s) => s.replace(/[^0-9A-Za-z가-힣]/g, '').toLowerCase();
 
-// 웹 과목명 -> DB 과목명. 정규화만으로는 안 맞는 이름 차이. 사람 확인 필요 (INTEGRATION_REPORT.md 참고).
+// 초기 FE·BE 병렬 개발 과정에서 발생한 과목명 불일치를 해결하기 위한 매핑.
+// 기존 과목 ID와 부가 정보의 호환성을 위해 과도기적으로 유지한다.
+// TODO: DB 중심의 데이터 및 식별자 통합과 호환성 검증 완료 후 제거.
 const ALIAS = {
   컴퓨터네트웍개론: '컴퓨터네트워크개론', 객체지향설계: '객체지향설계및프로그래밍', 가상현실: '가상현실론',
   추천시스템: '추천시스템개론', 금융기계학습: '금융기계학습과인공지능', AI캡스톤: 'AI캡스톤디자인', AI윤리: '인공지능윤리',
@@ -170,6 +172,7 @@ const courses = roadmap.map((r) => {
   c.short = w?.short ?? r.name;
   c.offered = OFFERED_STATUS.has(r.offered_status) ? r.offered_status : 'unconfirmed';
   if (r.course_code) c.courseCode = r.course_code;
+  if (typeof r.credits === 'number') c.credits = r.credits;
   if (r.description) c.description = r.description;
   if (EXCLUDE_NOTE.some((t) => (r.note ?? '').includes(t))) c.excludeFromRec = true;
   if (unknown) c.termUnknown = true;

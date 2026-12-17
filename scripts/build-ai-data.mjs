@@ -70,6 +70,9 @@ export function build() {
   // 모델이 보는 카탈로그. 정적 값만 여기서 만들고, 학생마다 달라지는 값(이수 여부 등)은 코드가 처리한다.
   const catalog = web.map((c) => {
     const a = aiById[slugToAi[c.id]];
+    if (!a) {
+      throw new Error(`AI 과목 매핑 실패: ${c.name} (${c.id})`);
+    }
     const notes = [...(a.notes ?? [])];
     if (c.subs?.length) notes.push(`세부 분야: ${c.subs.join(', ')}`);
     if (c.theory) notes.push('이론 성격 과목');
@@ -78,10 +81,11 @@ export function build() {
     const [yy, tt] = c.term.split('-').map(Number);
     return {
       course_id: a.course_id,
-      official_code: a.official_code,
-      code_status: a.code_status,
-      course_name: a.course_name,
-      credits: a.credits,
+      // 공식 학사 정보는 DB 기반 카탈로그를 사용한다.
+      official_code: c.courseCode ?? null,
+      code_status: c.courseCode ? 'official' : 'pending',
+      course_name: c.name,
+      credits: c.credits ?? null,
       categories: a.categories,
       field_main: c.field ? FIELD_WEB_TO_AI[c.field] : null,
       modifiers: a.modifiers,

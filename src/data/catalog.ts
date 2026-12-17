@@ -34,6 +34,8 @@ export interface Course {
   offered?: Offered;
   /** GLS 학수번호 (없는 과목 있음) */
   courseCode?: string;
+  /** DB에 기록된 공식 학점 */
+  credits?: number;
   /** 교과목 개요 (학과 홈페이지) */
   description?: string;
   /** 학부생 추천 제외 과목 표시 (석박사 과정 과목). 아직 plan.ts 에서 쓰지 않는다 */
