@@ -1,10 +1,10 @@
-# 로그인·저장 오류 수정
+# 로그인 및 데이터 동기화 개선
 
 ## 문서의 목적
 
 이 문서는 개발 과정에서 발생했던 로그인 및 상태 동기화 장애의 원인과 해결 과정을 기록한 문서이다.
 
-최신 DB 구조와 재구축 절차는 [DB 재구축 가이드](docs/database.md)를 참고한다.
+DB 구조 및 마이그레이션 관리 방식은 [Supabase README](../supabase/README.md)를 참고한다.
 
 ## 당시 장애 원인: DB 권한
 
@@ -38,7 +38,7 @@ select has_table_privilege('authenticated', 'public.user_state', 'select') as st
 | 학교 계정 버튼이 항상 오류 | 서버에 Google 로그인이 꺼져 있음 | 켜져 있을 때만 버튼 표시 |
 | 모든 로그인 오류가 비밀번호 오류로 나옴 | 오류 종류를 구분하지 않음 | 비밀번호·네트워크·중복 가입 등을 구분 |
 
-## 확인
+## 검증 이력
 
 ```sh
 node scripts/test-auth-sync.cjs
@@ -47,4 +47,4 @@ npm run build
 ```
 
 가짜 서버로 로그인, 저장 거부 후 복구, 오프라인 새로 고침, 로그아웃 후 재로그인을 확인했다.
-팀 Supabase 에서 실제 계정으로는 아직 확인하지 않았다.
+이 문서의 작성 당시에는 팀 Supabase의 실제 계정 검증을 수행하지 않았다.
